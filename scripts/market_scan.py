@@ -96,7 +96,8 @@ def main():
         json.dump(payload, f, indent=2)
         f.write("\n")
     if errors and not results:
-        print(json.dumps({"assets": len(results), "errors": errors}, indent=2))\n        raise SystemExit("All market data requests failed; refusing to publish an empty scan.")
+        print(json.dumps({"assets": len(results), "errors": errors}, indent=2))
+        raise SystemExit("All market data requests failed; refusing to publish an empty scan.")
     print(json.dumps({"assets": len(results), "errors": errors}, indent=2))
 
 if __name__ == "__main__":
