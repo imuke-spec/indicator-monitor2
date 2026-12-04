@@ -9,15 +9,48 @@
 <div class="panel"><h2>Method & current scan</h2><div id="method" class="notice">Score combines trend (EMA 20/50), RSI, 4h momentum and relative volume. Signals require trend confirmation; overbought/oversold readings reduce the score. Stop distance uses ATR. This is a transparent heuristic, not a validated profitable strategy.</div><div class="row"><span>Last updated</span><b id="updated">—</b></div><div class="row"><span>Data source</span><b>Binance public market data</b></div><div class="row"><span>Coverage</span><b>BTC · ETH · SOL</b></div></div></section>
 <footer class="notice">For research and education only. Crypto is volatile; leveraged and options products can lose substantial value. Verify all figures and product terms independently.</footer></main>
 <script>
-const symbols=['BTCUSDT','ETHUSDT','SOLUSDT'];const names={BTCUSDT:'Bitcoin',ETHUSDT:'Ethereum',SOLUSDT:'Solana'};const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n);const pct=n=>(n>=0?'+':'')+n.toFixed(2)+'%';
+'use strict';
+const symbols=['BTCUSDT','ETHUSDT','SOLUSDT'];
+const names={BTCUSDT:'Bitcoin',ETHUSDT:'Ethereum',SOLUSDT:'Solana'};
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n);
+const pct=n=>(n>=0?'+':'')+Number(n).toFixed(2)+'%';
 function ema(values,period){const k=2/(period+1);let e=values.slice(0,period).reduce((a,b)=>a+b,0)/period;for(let i=period;i<values.length;i++)e=values[i]*k+e*(1-k);return e}
-function rsi(v,p=14){let gains=0,loss=0;for(let i=v.length-p;i<v.length;i++){let d=v[i]-v[i-1];if(d>0)gains+=d;else loss-=d}let rs=(gains/p)/(loss/p||1e-9);return 100-100/(1+rs)}
-function atr(k,p=14){let t=[];for(let i=k.length-p;i<k.length;i++){let x=k[i],prev=k[i-1];t.push(Math.max(+x[2]-x[3],Math.abs(+x[2]-prev[4]),Math.abs(+x[3]-prev[4])))}return t.reduce((a,b)=>a+b,0)/p}
-async function scan(sym){const res=await fetch('https://api.binance.com/api/v3/klines?symbol='+sym+'&interval=4h&limit=100');if(!res.ok)throw Error('Market data unavailable ('+res.status+')');const k=await res.json(),c=k.map(x=>+x[4]),vol=k.map(x=>+x[5]);const price=c.at(-1),e20=ema(c.slice(-60),20),e50=ema(c.slice(-80),50),rr=rsi(c),mom=(price/c.at(-7)-1)*100,avgVol=vol.slice(-21,-1).reduce((a,b)=>a+b,0)/20,relVol=vol.at(-1)/avgVol,range=atr(k);let score=50+(e20>e50?18:-18)+(price>e20?12:-12)+(mom>0?Math.min(12,mom*2):-Math.min(12,Math.abs(mom)*2))+(rr>=50&&rr<=68?10:rr>75?-12:rr<30?-8:0)+(relVol>1.2?5:0);score=Math.max(0,Math.min(100,Math.round(score)));let direction=score>=68?'Bullish setup':score<=32?'Bearish setup':'No clear edge';let stop=price-2*range;return{sym,price,score,direction,rr,mom,relVol,e20,e50,stop,atr:range,updated:new Date()}}
-function render(d){$('assets').innerHTML=d.map(x=>{let cls=x.score>=68?'green':x.score<=32?'red':'amber';return '<article class="asset"><div class="asset-top"><span class="symbol">'+x.sym.replace('USDT','')+' <small class="muted">'+names[x.sym]+'</small></span><span class="pill">4H</span></div><div class="price">$'+fmt(x.price)+'</div><div class="signal '+cls+'">'+x.direction+'</div><div class="metrics"><div class="metric"><small>Opportunity score</small><b>'+x.score+'/100</b></div><div class="metric"><small>RSI (14)</small><b>'+x.rr.toFixed(1)+'</b></div><div class="metric"><small>4h momentum</small><b>'+pct(x.mom)+'</b></div></div><div class="bar"><span style="width:'+x.score+'%"></span></div><p class="notice">EMA20 '+(x.price>x.e20?'above':'below')+' price · EMA20 '+(x.e20>x.e50?'above':'below')+' EMA50<br>Relative volume '+x.relVol.toFixed(2)+'× · Indicative 2×ATR stop $'+fmt(x.stop)+'</p></article>'}).join('');let sorted=[...d].sort((a,b)=>b.score-a.score),best=sorted[0];$('radar').innerHTML='<div class="row"><span>Highest current score</span><b>'+best.sym.replace('USDT','')+' · '+best.score+'/100</b></div>'+sorted.map(x=>'<div class="row"><span>'+x.sym.replace('USDT','')+' — '+x.direction+'</span><b class="'+(x.score>=68?'green':x.score<=32?'red':'amber')+'">'+x.score+'</b></div>').join('')+'<p class="notice">A directional candidate requires score ≥68 (bullish) or ≤32 (bearish). Wait for a fresh candle close and check spread/liquidity before paper entry. Scores are relative heuristic rankings only.</p>';$('updated').textContent=new Date().toLocaleString();$('status').textContent='Live public data · scan complete'}
-async function loadScheduledScan(){try{const r=await fetch('./data/scan.json?ts='+Date.now());if(!r.ok)throw Error('No published scan yet');const d=await r.json();const stamp=new Date(d.generated_at).toLocaleString();$('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+d.assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $('refresh').disabled=true;try{const d=await Promise.all(symbols.map(scan));render(d)}catch(e){$('status').textContent='Data unavailable';$('radar').innerHTML='<p class="error">'+e.message+'. Try again later; public endpoints may rate-limit requests.</p>'}finally{$('refresh').disabled=false}}
-$('refresh').addEventListener('click',refresh);refresh();loadScheduledScan();setInterval(refresh,15*60*1000);setInterval(loadScheduledScan,15*60*1000);
-</script></body></html>+fmt(a.price_usd)+' · '+a.signal+' · Score '+a.score+'/100<br><small>RSI '+a.rsi14+' · 24h momentum '+pct(a.momentum_24h_pct)+'</small></span><span>'+a.leverage_scenarios.map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>')+'</span></div>').join('')+(d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>'}catch(e){$('scheduledScan').textContent=e.message+'; the workflow will publish results after its first successful run.'}}
-async function refresh(){ $('status').textContent='Refreshing…';$('refresh').disabled=true;try{const d=await Promise.all(symbols.map(scan));render(d)}catch(e){$('status').textContent='Data unavailable';$('radar').innerHTML='<p class="error">'+e.message+'. Try again later; public endpoints may rate-limit requests.</p>'}finally{$('refresh').disabled=false}}
-$('refresh').addEventListener('click',refresh);refresh();setInterval(refresh,15*60*1000);
+function rsi(v,p=14){let gains=0,loss=0;for(let i=v.length-p;i<v.length;i++){const d=v[i]-v[i-1];if(d>0)gains+=d;else loss-=d}const rs=(gains/p)/(loss/p||1e-9);return 100-100/(1+rs)}
+function atr(k,p=14){const t=[];for(let i=k.length-p;i<k.length;i++){const x=k[i],prev=k[i-1];t.push(Math.max(+x[2]-x[3],Math.abs(+x[2]-prev[4]),Math.abs(+x[3]-prev[4])))}return t.reduce((a,b)=>a+b,0)/p}
+async function scan(sym){
+ const res=await fetch('https://api.binance.com/api/v3/klines?symbol='+sym+'&interval=4h&limit=100');
+ if(!res.ok)throw Error('Market data unavailable ('+res.status+')');
+ const k=await res.json(),c=k.map(x=>+x[4]),vol=k.map(x=>+x[5]);
+ const price=c[c.length-1],e20=ema(c.slice(-60),20),e50=ema(c.slice(-80),50),rr=rsi(c),mom=(price/c[c.length-7]-1)*100;
+ const avgVol=vol.slice(-21,-1).reduce((a,b)=>a+b,0)/20,relVol=avgVol?vol[vol.length-1]/avgVol:0,range=atr(k);
+ let score=50+(e20>e50?18:-18)+(price>e20?12:-12)+(mom>0?Math.min(12,mom*2):-Math.min(12,Math.abs(mom)*2))+(rr>=50&&rr<=68?10:rr>75?-12:rr<30?-8:0)+(relVol>1.2?5:0);
+ score=Math.max(0,Math.min(100,Math.round(score)));
+ return{sym,price,score,direction:score>=68?'Bullish setup':score<=32?'Bearish setup':'No clear edge',rr,mom,relVol,e20,e50,stop:price-2*range};
+}
+function render(d){
+ $('assets').innerHTML=d.map(x=>{
+  const cls=x.score>=68?'green':x.score<=32?'red':'amber';
+  return '<article class="asset"><div class="asset-top"><span class="symbol">'+x.sym.replace('USDT','')+' <small class="muted">'+names[x.sym]+'</small></span><span class="pill">4H</span></div><div class="price">$'+fmt(x.price)+'</div><div class="signal '+cls+'">'+x.direction+'</div><div class="metrics"><div class="metric"><small>Opportunity score</small><b>'+x.score+'/100</b></div><div class="metric"><small>RSI (14)</small><b>'+x.rr.toFixed(1)+'</b></div><div class="metric"><small>4h momentum</small><b>'+pct(x.mom)+'</b></div></div><div class="bar"><span style="width:'+x.score+'%"></span></div><p class="notice">EMA20 '+(x.price>x.e20?'above':'below')+' price · EMA20 '+(x.e20>x.e50?'above':'below')+' EMA50<br>Relative volume '+x.relVol.toFixed(2)+'× · Indicative 2×ATR stop $'+fmt(x.stop)+'</p></article>';
+ }).join('');
+ const sorted=[...d].sort((a,b)=>b.score-a.score),best=sorted[0];
+ $('radar').innerHTML='<div class="row"><span>Highest current score</span><b>'+best.sym.replace('USDT','')+' · '+best.score+'/100</b></div>'+sorted.map(x=>'<div class="row"><span>'+x.sym.replace('USDT','')+' — '+x.direction+'</span><b class="'+(x.score>=68?'green':x.score<=32?'red':'amber')+'">'+x.score+'</b></div>').join('')+'<p class="notice">A directional candidate requires score ≥68 (bullish) or ≤32 (bearish). Wait for a fresh candle close and check spread/liquidity before paper entry. Scores are relative heuristic rankings only.</p>';
+ $('updated').textContent=new Date().toLocaleString();$('status').textContent='Live public data · scan complete';
+}
+async function loadScheduledScan(){
+ try{
+  const r=await fetch('./data/scan.json?ts='+Date.now());if(!r.ok)throw Error('No published scan yet');
+  const d=await r.json(),stamp=new Date(d.generated_at).toLocaleString();
+  const rows=(d.assets||[]).map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+' · Score '+a.score+'/100<br><small>RSI '+a.rsi14+' · 24h momentum '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
+  $('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
+ }catch(e){$('scheduledScan').textContent=e.message+'; the workflow will publish results after its next successful run.'}
+}
+async function refresh(){
+ $('status').textContent='Refreshing…';$('refresh').disabled=true;
+ try{const d=await Promise.all(symbols.map(scan));render(d)}
+ catch(e){$('status').textContent='Data unavailable';$('radar').innerHTML='<p class="error">'+e.message+'. Try again later; public endpoints may rate-limit requests.</p>'}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').addEventListener('click',refresh);refresh();loadScheduledScan();
+setInterval(refresh,15*60*1000);setInterval(loadScheduledScan,15*60*1000);
 </script></body></html>
