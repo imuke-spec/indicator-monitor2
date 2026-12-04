@@ -1,43 +1,48 @@
 # Indicator Monitor 2
 
-A separate public research dashboard for evaluating crypto opportunities across Revolut and Toros Finance. The original `indicator-monitor` repository is not modified.
+A read-only crypto research dashboard for BTC, ETH and SOL, with a separate Toros product monitor. The original `indicator-monitor` repository is not modified.
 
-## Current MVP
+## Current features
 
-- Tracks BTC, ETH and SOL using public Binance 4-hour candles.
-- Calculates EMA20/EMA50 trend, RSI(14), 4-hour momentum, relative volume and ATR.
-- Produces a transparent 0–100 heuristic opportunity score and an indicative ATR-based stop reference.
-- Refreshes every 15 minutes and on demand.
-- Includes Revolut, Toros and DefiLlama due-diligence links.\n- Adds a dedicated Toros live monitor at `toros.html`: verified BTC1X, ETH1X and SOL1X Arbitrum vault references, public DEX market quotes/liquidity/volume where pairs are returned, and protocol-wide TVL context.
+- Tracks BTC, ETH and SOL using public 4-hour candles from Kraken in the scheduled scan and public Binance market data in the live dashboard.
+- Calculates EMA20/EMA50 trend, RSI(14), momentum, relative volume and ATR.
+- Produces a transparent 0–100 heuristic opportunity score for underlying spot-market context.
+- Runs the scheduled market scan every four hours and on workflow dispatch.
+- Includes a Toros monitor for six long products: BTC Bull 2X/3X, ETH Bull 2X/3X and SOL Bull 2X/3X.
+- Checks public Arbitrum DEX pools for product-token market quotes, pool liquidity and 24-hour volume where indexed.
+- Links each product to its Toros vault page and displays its contract address.
+- Displays protocol-wide TVL from DefiLlama as context only.
+
+## Toros data boundaries
+
+The Toros page deliberately keeps separate:
+- Underlying BTC/ETH/SOL spot prices.
+- DEX market prices for the Toros product token.
+- Individual vault NAV/redemption value.
+- Current leverage/exposure and funding/management costs.
+
+DEX prices and pool liquidity are not NAV, redemption capacity or guaranteed exit prices. Individual product NAV, live exposure and product-specific costs are not yet connected. The opportunity score for Toros products therefore remains disabled until those fields can be sourced and validated.
+
+The SOL Bull 2X vault is linked directly at `https://toros.finance/vault/0xe9a71f5230a41aa09f4099a41d24450e85462fe1`. Contract and product identity should be rechecked against the official Toros page before any use.
 
 ## Important limitations
 
-- This is a research and paper-signal dashboard, not an automated trading bot.
-- It does not connect to a Revolut account or claim to verify which assets are available to a particular UK account.
-- It does not yet ingest Toros live product NAVs, vault liquidity, fees, leverage or contract data. Check the live Toros interface and documentation before acting.
-- The scoring formula is a transparent starting hypothesis, not a proven profitable strategy. No profitability claim is made.
-- No order execution, wallet connection, private keys or account credentials are used.
+- Research and paper signals only; no trades are placed.
+- No wallet connection, private keys, or account credentials.
+- No direct Revolut account access or guarantee of UK product availability.
+- The spot-market score is a heuristic, not a validated prediction or proven profitable strategy.
+- Leveraged products can lose value rapidly. Automated rebalancing, funding, fees, slippage and tracking differences can materially change outcomes.
 
 ## Run locally
 
-Open `index.html` in a modern browser. The dashboard requests public Binance market data; network access is required. GitHub Pages can host the static site.
+Open `index.html` or `toros.html` in a modern browser. Network access is required for public data feeds.
 
-## Next research milestones
+## Data sources
 
-1. Add validated Revolut UK asset-availability and spread checks (manual confirmation until an authorised API is available).
-2. Add Toros product discovery with contract, chain, underlying, leverage, rebalance rules, TVL/liquidity, fees and audited source links.
-3. Store historical candles and implement fee/slippage-aware walk-forward backtests.
-4. Compare spot, 1x and leveraged strategies on risk-adjusted returns, drawdown and volatility.
-5. Add paper-trade tracking and alerting before considering any execution integration.
+- Kraken public OHLC: `https://api.kraken.com/0/public/OHLC`
+- Binance public market data: `https://api.binance.com/api/v3`
+- DexScreener public token-pairs endpoint: `https://api.dexscreener.com/token-pairs/v1`
+- DefiLlama Toros protocol data: `https://api.llama.fi/protocol/toros`
+- Toros product pages and documentation: `https://toros.finance/` and `https://docs.toros.finance/products`
 
-## Methodology
-
-The current score starts at 50 and adjusts for trend alignment, price vs EMA20, recent momentum, RSI regime and relative volume. Thresholds are provisional: >=68 bullish candidate, <=32 bearish candidate. A 2×ATR distance is shown as a volatility reference, not a guaranteed stop or risk limit. Re-evaluate parameters with out-of-sample tests before use.
-
-## Data
-
-- Binance public spot klines: `https://api.binance.com/api/v3/klines`
-- Toros: https://toros.finance/
-- Toros protocol metrics: https://defillama.com/protocol/toros
-
-For research and education only. Crypto assets and DeFi products are high risk.
+For research and education only. Crypto and leveraged DeFi products are high risk. Verify product terms, contract addresses, liquidity, fees and redemption conditions independently.
