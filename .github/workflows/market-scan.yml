@@ -1,0 +1,38 @@
+name: Scheduled market scan
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-scan
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run BTC ETH SOL scan
+        run: python scripts/market_scan.py
+      - name: Publish latest scan for dashboard
+        run: |
+          if git diff --quiet -- data/scan.json; then
+            echo "Scan unchanged; no commit needed."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/scan.json
+            git commit -m "Update scheduled market scan"
+            git push
+          fi
