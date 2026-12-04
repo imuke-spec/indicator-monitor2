@@ -1,6 +1,12 @@
 name: Scheduled market scan
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/market_scan.py"
+      - ".github/workflows/market-scan.yml"
+      - "index.html"
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
