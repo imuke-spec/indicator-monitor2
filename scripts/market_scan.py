@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Build a read-only BTC/ETH/SOL market scan from Coinbase public candles."""
+"""Build a read-only BTC/ETH/SOL market scan from Kraken public 4-hour candles."""
 import json, math, os, urllib.request
 from datetime import datetime, timezone
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
-BASE = "https://api.exchange.coinbase.com/products/{product}/candles?granularity=14400"
+BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval=240"
 
 def get_candles(symbol):
-    product = symbol.replace("USDT", "-USD")
-    url = BASE.format(product=product)
+    pair = {"BTCUSDT": "XBTUSD", "ETHUSDT": "ETHUSD", "SOLUSDT": "SOLUSD"}[symbol]
+    url = BASE.format(pair=pair)
     req = urllib.request.Request(url, headers={"User-Agent": "indicator-monitor2/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=25) as response:
-        rows = json.loads(response.read().decode())
-    if len(rows) < 60:
-        raise RuntimeError(f"Insufficient candles for {symbol}: received {len(rows)}")
-    # Coinbase returns [time, low, high, open, close, volume], newest first.
-    rows = sorted(rows, key=lambda x: int(x[0]))
-    return [{"open_time": int(x[0])*1000, "high": float(x[2]), "low": float(x[1]),
-             "close": float(x[4]), "volume": float(x[5])} for x in rows]
+        payload = json.loads(response.read().decode())
+    if payload.get("error"):
+        raise RuntimeError(f"Kraken API error for {symbol}: {payload['error']}")
+    series = next((value for key, value in payload["result"].items() if key != "last"), [])
+    if len(series) < 60:
+        raise RuntimeError(f"Insufficient candles for {symbol}: received {len(series)}")
+    return [{"open_time": int(x[0])*1000, "high": float(x[2]), "low": float(x[3]),
+             "close": float(x[4]), "volume": float(x[6])} for x in series]
 
 def ema(values, period):
     alpha = 2 / (period + 1)
@@ -84,7 +85,7 @@ def main():
             errors.append({"asset": name, "error": str(exc)})
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "Coinbase Exchange public 4-hour candles",
+        "source": "Kraken public 4-hour OHLC candles",
         "timeframe": "4h",
         "assets": results,
         "errors": errors,
