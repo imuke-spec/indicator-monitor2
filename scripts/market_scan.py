@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a read-only BTC/ETH/SOL market scan from public Binance spot candles."""
+"""Build a read-only BTC/ETH/SOL market scan from Coinbase public candles."""
 import json, math, os, urllib.request
 from datetime import datetime, timezone
 
@@ -7,13 +7,16 @@ ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
 BASE = "https://api.exchange.coinbase.com/products/{product}/candles?granularity=14400"
 
 def get_candles(symbol):
-    url = f"{BASE}?symbol={symbol}&interval=4h&limit=120"
-    req = urllib.request.Request(url, headers={"User-Agent": "indicator-monitor2/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as response:
+    product = symbol.replace("USDT", "-USD")
+    url = BASE.format(product=product)
+    req = urllib.request.Request(url, headers={"User-Agent": "indicator-monitor2/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=25) as response:
         rows = json.loads(response.read().decode())
     if len(rows) < 60:
-        raise RuntimeError(f"Insufficient candles for {symbol}")
-    return [{"open_time": int(x[0]), "high": float(x[2]), "low": float(x[3]),
+        raise RuntimeError(f"Insufficient candles for {symbol}: received {len(rows)}")
+    # Coinbase returns [time, low, high, open, close, volume], newest first.
+    rows = sorted(rows, key=lambda x: int(x[0]))
+    return [{"open_time": int(x[0])*1000, "high": float(x[2]), "low": float(x[1]),
              "close": float(x[4]), "volume": float(x[5])} for x in rows]
 
 def ema(values, period):
