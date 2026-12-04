@@ -4,7 +4,7 @@ import json, math, os, urllib.request
 from datetime import datetime, timezone
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
-BASE = "https://api.binance.com/api/v3/klines"
+BASE = "https://api.exchange.coinbase.com/products/{product}/candles?granularity=14400"
 
 def get_candles(symbol):
     url = f"{BASE}?symbol={symbol}&interval=4h&limit=120"
@@ -81,7 +81,7 @@ def main():
             errors.append({"asset": name, "error": str(exc)})
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "Binance public spot 4-hour klines",
+        "source": "Coinbase Exchange public 4-hour candles",
         "timeframe": "4h",
         "assets": results,
         "errors": errors,
@@ -93,7 +93,7 @@ def main():
         json.dump(payload, f, indent=2)
         f.write("\n")
     if errors and not results:
-        raise SystemExit("All market data requests failed; refusing to publish an empty scan.")
+        print(json.dumps({"assets": len(results), "errors": errors}, indent=2))\n        raise SystemExit("All market data requests failed; refusing to publish an empty scan.")
     print(json.dumps({"assets": len(results), "errors": errors}, indent=2))
 
 if __name__ == "__main__":
