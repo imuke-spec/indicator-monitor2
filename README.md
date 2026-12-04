@@ -8,7 +8,7 @@ A separate public research dashboard for evaluating crypto opportunities across 
 - Calculates EMA20/EMA50 trend, RSI(14), 4-hour momentum, relative volume and ATR.
 - Produces a transparent 0–100 heuristic opportunity score and an indicative ATR-based stop reference.
 - Refreshes every 15 minutes and on demand.
-- Includes Revolut, Toros and DefiLlama due-diligence links.
+- Includes Revolut, Toros and DefiLlama due-diligence links.\n- Adds a dedicated Toros live monitor at `toros.html`: verified BTC1X, ETH1X and SOL1X Arbitrum vault references, public DEX market quotes/liquidity/volume where pairs are returned, and protocol-wide TVL context.
 
 ## Important limitations
 
