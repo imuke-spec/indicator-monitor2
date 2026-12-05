@@ -79,6 +79,58 @@ def accumulation_signal(symbol):
         "last_completed_daily_close_utc_ms": candles[-1]["open_time"] + 24*60*60*1000
     }
 
+
+def pi_cycle_bottom():
+    """Canonical Pi Cycle Bottom: EMA150 below 0.745 * SMA471."""
+    # Kraken's public OHLC endpoint returns a rolling history; discard its
+    # final still-forming daily candle and require the full 471-day window.
+    candles = get_candles("BTCUSDT", interval=1440)[:-1]
+    closes = [x["close"] for x in candles]
+    if len(closes) < 472:
+        raise RuntimeError(f"Pi Cycle Bottom needs at least 472 completed daily closes; got {len(closes)}")
+    fast = ema_series(closes, 150)
+    events = []
+    ratios = []
+    for i in range(470, len(closes)):
+        slow = sum(closes[i-470:i+1]) / 471 * 0.745
+        ratio = fast[i] / slow
+        ratios.append({"date": datetime.fromtimestamp(candles[i]["open_time"]/1000, timezone.utc).date().isoformat(),
+                       "ratio": round(ratio, 5)})
+        if i > 470:
+            prev_slow = sum(closes[i-471:i]) / 471 * 0.745
+            if fast[i] < slow and fast[i-1] >= prev_slow:
+                events.append({
+                    "date": datetime.fromtimestamp(candles[i]["open_time"]/1000, timezone.utc).date().isoformat(),
+                    "btc_close_usd": round(closes[i], 2),
+                    "ratio": round(ratio, 5)
+                })
+    latest_fast = fast[-1]
+    latest_slow = sum(closes[-471:]) / 471 * 0.745
+    ratio = latest_fast / latest_slow
+    gap_pct = (ratio - 1) * 100
+    if ratio <= 1:
+        status, label = "green", "BOTTOM CONDITION ACTIVE"
+        explanation = "The 150-day EMA is at or below 0.745 × the 471-day SMA."
+    elif ratio <= 1.10:
+        status, label = "amber", "APPROACHING THRESHOLD"
+        explanation = "The fast average is within 10% of the adjusted 471-day average; no bottom cross yet."
+    else:
+        status, label = "red", "NO BOTTOM SIGNAL"
+        explanation = "The 150-day EMA remains more than 10% above the adjusted 471-day average."
+    return {
+        "formula": "EMA(150) / (0.745 × SMA(471)); signal when ratio crosses below 1.0",
+        "status": status, "label": label, "explanation": explanation,
+        "ratio": round(ratio, 5), "gap_to_threshold_pct": round(gap_pct, 2),
+        "ema150_usd": round(latest_fast, 2),
+        "adjusted_sma471_usd": round(latest_slow, 2),
+        "last_completed_daily_close_usd": round(closes[-1], 2),
+        "last_completed_daily_close_utc": datetime.fromtimestamp(candles[-1]["open_time"]/1000, timezone.utc).date().isoformat(),
+        "historical_crosses_in_available_data": events,
+        "history_window_start": datetime.fromtimestamp(candles[470]["open_time"]/1000, timezone.utc).date().isoformat(),
+        "history_window_end": datetime.fromtimestamp(candles[-1]["open_time"]/1000, timezone.utc).date().isoformat(),
+        "history_note": "Crosses are calculated only within the daily candle history returned by Kraken; this rolling endpoint does not provide the full 2015/2018/2022 history."
+    }
+
 def analyse(name, symbol):
     candles = get_candles(symbol)
     closes = [x["close"] for x in candles]
@@ -117,6 +169,7 @@ def analyse(name, symbol):
         "atr_reference_below_price": round(price - 2*atr, 8),
         "leverage_scenarios": leverage,
         "accumulation": accumulation_signal(symbol),
+        "pi_cycle_bottom": pi_cycle_bottom() if name == "BTC" else None,
         "candle_close_time_utc_ms": candles[-1]["open_time"] + 4*60*60*1000
     }
 
