@@ -6,6 +6,7 @@ A read-only crypto research dashboard for BTC, ETH and SOL, with a separate Toro
 
 - Tracks BTC, ETH and SOL using public 4-hour candles from Kraken in the scheduled scan and public Binance market data in the live dashboard.
 - Calculates EMA20/EMA50 trend, RSI(14), momentum, relative volume and ATR.
+- Calculates the Bitcoin Pi Cycle Bottom using the 150-day EMA against 0.745 × the 471-day SMA, with a live ratio, threshold distance, traffic-light status and historical cross-below dates from the available daily candle window.
 - Produces a transparent 0–100 heuristic opportunity score for underlying spot-market context.
 - Runs the scheduled market scan every four hours and on workflow dispatch.\n- Adds completed-daily-candle accumulation signals for BTC and ETH: first-tranche watch, add-on-dip watch, recovery confirmed, or wait.\n- Shows draft tranche references ($500/$250/$250 BTC; $200/$100/$100 ETH) and keeps a separate $600 cash reserve reference.
 - Includes a Toros monitor for six long products: BTC Bull 2X/3X, ETH Bull 2X/3X and SOL Bull 2X/3X.
@@ -30,6 +31,7 @@ The SOL Bull 2X vault is linked directly at `https://toros.finance/vault/0xe9a71
 - Research and paper signals only; no trades are placed.
 - No wallet connection, private keys, or account credentials.
 - No direct Revolut account access or guarantee of UK product availability.
+- The Pi Cycle Bottom is a slow, historically backtested heuristic, not a precise bottom timer or guarantee. Kraken's rolling OHLC endpoint limits the historical cross list to the daily data currently returned; it does not reconstruct the full 2015/2018/2022 history.
 - The spot-market score and accumulation triggers are heuristics, not validated predictions or proven profitable strategies. Daily triggers use completed Kraken candles and do not account for your actual holdings or fills.
 - Leveraged products can lose value rapidly. Automated rebalancing, funding, fees, slippage and tracking differences can materially change outcomes.
 
