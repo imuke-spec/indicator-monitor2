@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-05T08:35:04.918685+00:00",
+  "source": "Kraken public 4-hour OHLC candles",
+  "timeframe": "4h market scan + completed 1d accumulation signals",
+  "assets": [
+    {
+      "asset": "BTC",
+      "symbol": "BTCUSDT",
+      "price_usd": 44949.7,
+      "score": 0,
+      "signal": "BEARISH CANDIDATE",
+      "rsi14": 20.76,
+      "momentum_24h_pct": -11.925,
+      "relative_volume": 0.084,
+      "ema20": 51365.28853378,
+      "ema50": 55468.0549321,
+      "atr14": 2960.17142857,
+      "atr_reference_below_price": 39029.35714286,
+      "leverage_scenarios": [
+        {
+          "multiple": 2,
+          "long_reference": -23.849,
+          "short_reference": 23.849,
+          "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
+        },
+        {
+          "multiple": 3,
+          "long_reference": -35.774,
+          "short_reference": 35.774,
+          "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
+        }
+      ],
+      "candle_close_time_utc_ms": 1796472000000
+    },
+    {
+      "asset": "ETH",
+      "symbol": "ETHUSDT",
+      "price_usd": 1406.26,
+      "score": 0,
+      "signal": "BEARISH CANDIDATE",
+      "rsi14": 29.08,
+      "momentum_24h_pct": -10.165,
+      "relative_volume": 0.074,
+      "ema20": 1537.89240274,
+      "ema50": 1605.88718668,
+      "atr14": 75.97,
+      "atr_reference_below_price": 1254.32,
+      "leverage_scenarios": [
+        {
+          "multiple": 2,
+          "long_reference": -20.33,
+          "short_reference": 20.33,
+          "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
+        },
+        {
+          "multiple": 3,
+          "long_reference": -30.495,
+          "short_reference": 30.495,
+          "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
+        }
+      ],
+      "candle_close_time_utc_ms": 1796472000000
+    },
+    {
+      "asset": "SOL",
+      "symbol": "SOLUSDT",
+      "price_usd": 57.45,
+      "score": 0,
+      "signal": "BEARISH CANDIDATE",
+      "rsi14": 26.67,
+      "momentum_24h_pct": -13.661,
+      "relative_volume": 0.109,
+      "ema20": 64.54504108,
+      "ema50": 67.91868395,
+      "atr14": 3.52,
+      "atr_reference_below_price": 50.41,
+      "leverage_scenarios": [
+        {
+          "multiple": 2,
+          "long_reference": -27.322,
+          "short_reference": 27.322,
+          "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
+        },
+        {
+          "multiple": 3,
+          "long_reference": -40.983,
+          "short_reference": 40.983,
+          "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
+        }
+      ],
+      "candle_close_time_utc_ms": 1796472000000
+    }
+  ],
+  "errors": [],
+  "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
+  "accumulation_plan": {
+    "BTC": {
+      "initial_usd": 500,
+      "dip_usd": 250,
+      "recovery_usd": 250
+    },
+    "ETH": {
+      "initial_usd": 200,
+      "dip_usd": 100,
+      "recovery_usd": 100
+    },
+    "cash_reserve_usd": 600
+  },
+  "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."
+}
