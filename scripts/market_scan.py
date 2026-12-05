@@ -36,6 +36,49 @@ def rsi(values, period=14):
     rs = gains / losses
     return 100 - 100 / (1 + rs)
 
+def ema_series(values, period):
+    alpha = 2 / (period + 1)
+    value = sum(values[:period]) / period
+    out = [None] * (period - 1) + [value]
+    for item in values[period:]:
+        value = item * alpha + value * (1 - alpha)
+        out.append(value)
+    return out
+
+def accumulation_signal(symbol):
+    # Ignore Kraken's final, still-forming daily candle.
+    candles = get_candles(symbol, interval=1440)[:-1]
+    closes = [x["close"] for x in candles]
+    if len(closes) < 60:
+        raise RuntimeError(f"Insufficient completed daily candles for {symbol}")
+    price, previous = closes[-1], closes[-2]
+    rsi_now, rsi_prev = rsi(closes), rsi(closes[:-1])
+    e20 = ema_series(closes, 20)
+    ema_now, ema_prev = e20[-1], e20[-2]
+    e12, e26 = ema_series(closes, 12), ema_series(closes, 26)
+    macd = [a-b if a is not None and b is not None else None for a,b in zip(e12,e26)]
+    valid = [x for x in macd if x is not None]
+    sig = ema_series(valid, 9)
+    macd_now, macd_prev = valid[-1], valid[-2]
+    sig_now, sig_prev = sig[-1], sig[-2]
+    drawdown = (price / max(closes[-21:]) - 1) * 100
+    if price > ema_now and ema_now > ema_prev and macd_now > sig_now and macd_prev <= sig_prev:
+        status, reason, tranche = "RECOVERY CONFIRMED", "Daily close above a rising EMA20 with a fresh bullish MACD crossover.", "Recovery tranche"
+    elif drawdown <= -5 and rsi_now < 42 and rsi_now > rsi_prev and price > previous:
+        status, reason, tranche = "ADD ON DIP WATCH", "At least 5% below the 20-day high; RSI is improving and price closed higher.", "Dip tranche"
+    elif rsi_prev <= 30 and rsi_now > 30 and price > previous:
+        status, reason, tranche = "FIRST TRANCHE WATCH", "Daily RSI recovered above 30 and price closed higher; this is an early reversal signal.", "Initial tranche"
+    else:
+        status, reason, tranche = "WAIT", "No completed-daily-candle accumulation trigger is active.", "Keep reserve"
+    return {
+        "status": status, "reason": reason, "tranche": tranche,
+        "daily_close_usd": round(price, 8), "rsi14_daily": round(rsi_now, 2),
+        "rsi14_previous": round(rsi_prev, 2), "ema20_daily": round(ema_now, 8),
+        "drawdown_from_20d_high_pct": round(drawdown, 2),
+        "macd_bullish": bool(macd_now > sig_now),
+        "last_completed_daily_close_utc_ms": candles[-1]["open_time"] + 24*60*60*1000
+    }
+
 def analyse(name, symbol):
     candles = get_candles(symbol)
     closes = [x["close"] for x in candles]
