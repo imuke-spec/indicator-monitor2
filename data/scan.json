@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-05T09:45:02.966501+00:00",
+  "generated_at": "2026-12-05T09:45:32.632400+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
     {
       "asset": "BTC",
       "symbol": "BTCUSDT",
-      "price_usd": 44472.5,
+      "price_usd": 44430.1,
       "score": 0,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 19.95,
-      "momentum_24h_pct": -12.86,
+      "rsi14": 19.92,
+      "momentum_24h_pct": -12.943,
       "relative_volume": 0.305,
-      "ema20": 51319.84091473,
-      "ema50": 55449.34120661,
+      "ema20": 51315.80281949,
+      "ema50": 55447.67846151,
       "atr14": 3003.93571429,
-      "atr_reference_below_price": 38464.62857143,
+      "atr_reference_below_price": 38422.22857143,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -25.719,
-          "short_reference": 25.719,
+          "long_reference": -25.886,
+          "short_reference": 25.886,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -38.579,
-          "short_reference": 38.579,
+          "long_reference": -38.828,
+          "short_reference": 38.828,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -78,27 +78,27 @@
     {
       "asset": "ETH",
       "symbol": "ETHUSDT",
-      "price_usd": 1391.94,
+      "price_usd": 1390.91,
       "score": 0,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 28.42,
-      "momentum_24h_pct": -11.08,
-      "relative_volume": 0.352,
-      "ema20": 1536.52859322,
-      "ema50": 1605.32561805,
+      "rsi14": 28.37,
+      "momentum_24h_pct": -11.146,
+      "relative_volume": 0.353,
+      "ema20": 1536.43049798,
+      "ema50": 1605.2852259,
       "atr14": 77.82642857,
-      "atr_reference_below_price": 1236.28714286,
+      "atr_reference_below_price": 1235.25714286,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -22.159,
-          "short_reference": 22.159,
+          "long_reference": -22.291,
+          "short_reference": 22.291,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -33.239,
-          "short_reference": 33.239,
+          "long_reference": -33.437,
+          "short_reference": 33.437,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -125,7 +125,7 @@
       "signal": "BEARISH CANDIDATE",
       "rsi14": 26.18,
       "momentum_24h_pct": -14.488,
-      "relative_volume": 0.363,
+      "relative_volume": 0.364,
       "ema20": 64.49266013,
       "ema50": 67.89711532,
       "atr14": 3.57428571,
