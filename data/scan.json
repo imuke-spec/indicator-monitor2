@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-05T09:00:31.273872+00:00",
+  "generated_at": "2026-12-05T09:45:02.966501+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
     {
       "asset": "BTC",
       "symbol": "BTCUSDT",
-      "price_usd": 45119.6,
+      "price_usd": 44472.5,
       "score": 0,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 21.31,
-      "momentum_24h_pct": -11.592,
-      "relative_volume": 0.154,
-      "ema20": 51381.46948616,
-      "ema50": 55474.7176772,
-      "atr14": 2984.23571429,
-      "atr_reference_below_price": 39151.12857143,
+      "rsi14": 19.95,
+      "momentum_24h_pct": -12.86,
+      "relative_volume": 0.305,
+      "ema20": 51319.84091473,
+      "ema50": 55449.34120661,
+      "atr14": 3003.93571429,
+      "atr_reference_below_price": 38464.62857143,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -23.183,
-          "short_reference": 23.183,
+          "long_reference": -25.719,
+          "short_reference": 25.719,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -34.775,
-          "short_reference": 34.775,
+          "long_reference": -38.579,
+          "short_reference": 38.579,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -42,32 +42,63 @@
         "macd_bullish": false,
         "last_completed_daily_close_utc_ms": 1796428800000
       },
+      "pi_cycle_bottom": {
+        "formula": "EMA(150) / (0.745 \u00d7 SMA(471)); signal when ratio crosses below 1.0",
+        "status": "red",
+        "label": "NO BOTTOM SIGNAL",
+        "explanation": "The 150-day EMA remains more than 10% above the adjusted 471-day average.",
+        "ratio": 1.18477,
+        "gap_to_threshold_pct": 18.48,
+        "ema150_usd": 72228.96,
+        "adjusted_sma471_usd": 60964.32,
+        "last_completed_daily_close_usd": 45432.7,
+        "last_completed_daily_close_utc": "2026-12-05",
+        "historical_crosses_in_available_data": [],
+        "history_window_start": "2026-03-31",
+        "history_window_end": "2026-12-05",
+        "published_historical_reference_crosses": [
+          {
+            "cycle": "2015 bear-market low",
+            "approximate_cross_date": "2015-01-14"
+          },
+          {
+            "cycle": "2018 bear-market low",
+            "approximate_cross_date": "2018-12-16"
+          },
+          {
+            "cycle": "2022 bear-market low",
+            "approximate_cross_date": "2022-07-13"
+          }
+        ],
+        "historical_reference_note": "Published reference dates; exact dates vary slightly by exchange, timezone and daily-close convention. They are not recalculated from Kraken's rolling history.",
+        "history_note": "Crosses are calculated only within the daily candle history returned by Kraken; this rolling endpoint does not provide the full 2015/2018/2022 history."
+      },
       "candle_close_time_utc_ms": 1796472000000
     },
     {
       "asset": "ETH",
       "symbol": "ETHUSDT",
-      "price_usd": 1406.88,
+      "price_usd": 1391.94,
       "score": 0,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 29.11,
-      "momentum_24h_pct": -10.125,
-      "relative_volume": 0.13,
-      "ema20": 1537.95145036,
-      "ema50": 1605.91150041,
-      "atr14": 76.29928571,
-      "atr_reference_below_price": 1254.28142857,
+      "rsi14": 28.42,
+      "momentum_24h_pct": -11.08,
+      "relative_volume": 0.352,
+      "ema20": 1536.52859322,
+      "ema50": 1605.32561805,
+      "atr14": 77.82642857,
+      "atr_reference_below_price": 1236.28714286,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -20.251,
-          "short_reference": 20.251,
+          "long_reference": -22.159,
+          "short_reference": 22.159,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -30.376,
-          "short_reference": 30.376,
+          "long_reference": -33.239,
+          "short_reference": 33.239,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -83,32 +114,33 @@
         "macd_bullish": true,
         "last_completed_daily_close_utc_ms": 1796428800000
       },
+      "pi_cycle_bottom": null,
       "candle_close_time_utc_ms": 1796472000000
     },
     {
       "asset": "SOL",
       "symbol": "SOLUSDT",
-      "price_usd": 57.46,
+      "price_usd": 56.9,
       "score": 0,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 26.68,
-      "momentum_24h_pct": -13.646,
-      "relative_volume": 0.169,
-      "ema20": 64.54599346,
-      "ema50": 67.9190761,
-      "atr14": 3.525,
-      "atr_reference_below_price": 50.41,
+      "rsi14": 26.18,
+      "momentum_24h_pct": -14.488,
+      "relative_volume": 0.363,
+      "ema20": 64.49266013,
+      "ema50": 67.89711532,
+      "atr14": 3.57428571,
+      "atr_reference_below_price": 49.75142857,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -27.292,
-          "short_reference": 27.292,
+          "long_reference": -28.975,
+          "short_reference": 28.975,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -40.938,
-          "short_reference": 40.938,
+          "long_reference": -43.463,
+          "short_reference": 43.463,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -124,6 +156,7 @@
         "macd_bullish": true,
         "last_completed_daily_close_utc_ms": 1796428800000
       },
+      "pi_cycle_bottom": null,
       "candle_close_time_utc_ms": 1796472000000
     }
   ],
