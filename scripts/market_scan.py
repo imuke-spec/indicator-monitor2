@@ -72,7 +72,7 @@ def analyse(name, symbol):
         "momentum_24h_pct": round(momentum, 3), "relative_volume": round(rel_volume, 3),
         "ema20": round(e20, 8), "ema50": round(e50, 8), "atr14": round(atr, 8),
         "atr_reference_below_price": round(price - 2*atr, 8),
-        "leverage_scenarios": leverage,
+        "leverage_scenarios": leverage,\n        "accumulation": accumulation_signal(symbol),
         "candle_close_time_utc_ms": candles[-1]["open_time"] + 4*60*60*1000
     }
 
