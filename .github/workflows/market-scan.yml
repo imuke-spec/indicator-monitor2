@@ -33,12 +33,12 @@ jobs:
         run: python scripts/market_scan.py
       - name: Publish latest scan for dashboard
         run: |
-          if git diff --quiet -- data/scan.json; then
+          git add -f data/scan.json
+          if git diff --cached --quiet; then
             echo "Scan unchanged; no commit needed."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/scan.json
             git commit -m "Update scheduled market scan"
             git push
           fi
