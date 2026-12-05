@@ -4,7 +4,7 @@
 </style></head><body><main><header><div><h1>Indicator Monitor 2</h1><div class="sub">Market signals · risk scoring · Revolut & Toros research</div></div><div><a class="btn" href="./toros.html">Toros live monitor ↗</a> <span class="pill" id="status">Connecting to market data…</span> <button class="btn" id="refresh">Refresh scan</button></div></header>
 <section class="grid" id="assets"><article class="asset">Loading BTC…</article><article class="asset">Loading ETH…</article><article class="asset">Loading SOL…</article></section>
 <section class="panel" style="margin-top:14px"><h2>Scheduled scan · BTC / ETH / SOL</h2><div id="scheduledScan" class="notice">Waiting for the first GitHub Actions scan…</div><p class="notice">This is the server-generated four-hour scan. 2×/3× figures are simplified underlying-return scenarios, not live Toros token prices or verified product performance.</p></section>
-<section class="layout"><div class="panel"><h2>Strategy radar</h2><div id="radar" class="muted">Calculating signals…</div></div><div class="panel"><h2>Risk controls</h2><div class="row"><span>Maximum initial risk / trade</span><b>0.5% of paper portfolio</b></div><div class="row"><span>Maximum leverage considered</span><b>1× spot baseline</b></div><div class="row"><span>Signal timeframe</span><b>4-hour candles</b></div><div class="row"><span>Execution</span><b class="amber">Paper signals only</b></div><p class="notice">A high score is a research signal, not a prediction. No live orders are placed. Fees, spread, slippage, funding, token tracking error and tax can turn a backtest into a loss.</p></div></section>
+<section class="panel" style="margin-top:14px"><h2>12-month accumulation signals · BTC / ETH</h2><div id="accumulationSignals" class="grid"><article class="asset">Waiting for completed daily candles…</article><article class="asset">Waiting for completed daily candles…</article></div><p class="notice">Signals use completed daily Kraken candles, not the live/incomplete daily bar. They are research prompts only. Suggested tranche amounts reflect the draft $2,000 plan and must be adjusted for any purchases already made.</p></section>\n<section class="layout"><div class="panel"><h2>Strategy radar</h2><div id="radar" class="muted">Calculating signals…</div></div><div class="panel"><h2>Risk controls</h2><div class="row"><span>Maximum initial risk / trade</span><b>0.5% of paper portfolio</b></div><div class="row"><span>Maximum leverage considered</span><b>1× spot baseline</b></div><div class="row"><span>Signal timeframe</span><b>4-hour candles</b></div><div class="row"><span>Execution</span><b class="amber">Paper signals only</b></div><p class="notice">A high score is a research signal, not a prediction. No live orders are placed. Fees, spread, slippage, funding, token tracking error and tax can turn a backtest into a loss.</p></div></section>
 <section class="layout"><div class="panel"><h2>Venue checklist</h2><div class="row"><span><b>Revolut</b><br><small class="muted">Spot availability and quoted spread must be checked in your app.</small></span><a href="https://www.revolut.com/crypto/" target="_blank" rel="noopener">Open Revolut ↗</a></div><div class="row"><span><b>Toros Finance</b><br><small class="muted">Check live product, chain, liquidity, fees and contract before considering.</small></span><a href="https://toros.finance/" target="_blank" rel="noopener">Open Toros ↗</a></div><div class="row"><span><b>Toros protocol health</b><br><small class="muted">TVL and fee history as an additional due-diligence input.</small></span><a href="https://defillama.com/protocol/toros" target="_blank" rel="noopener">DefiLlama ↗</a></div><p class="notice">This version does not claim direct Revolut or Toros account/API access. It scans public market data and provides venue due-diligence links. Product availability can vary by country and change over time.</p></div>
 <div class="panel"><h2>Method & current scan</h2><div id="method" class="notice">Score combines trend (EMA 20/50), RSI, 4h momentum and relative volume. Signals require trend confirmation; overbought/oversold readings reduce the score. Stop distance uses ATR. This is a transparent heuristic, not a validated profitable strategy.</div><div class="row"><span>Last updated</span><b id="updated">—</b></div><div class="row"><span>Data source</span><b>Binance public market data</b></div><div class="row"><span>Coverage</span><b>BTC · ETH · SOL</b></div></div></section>
 <footer class="notice">For research and education only. Crypto is volatile; leveraged and options products can lose substantial value. Verify all figures and product terms independently.</footer></main>
@@ -41,7 +41,64 @@ async function loadScheduledScan(){
  try{
   const r=await fetch('./data/scan.json?ts='+Date.now());if(!r.ok)throw Error('No published scan yet');
   const d=await r.json(),stamp=new Date(d.generated_at).toLocaleString();
-  const rows=(d.assets||[]).map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+' · Score '+a.score+'/100<br><small>RSI '+a.rsi14+' · 24h momentum '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
+  const rows=(d.assets||[]).map(a=>'<div class="row"><span><b>'+a.asset+'</b> · 
+  $('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
+ }catch(e){$('scheduledScan').textContent=e.message+'; the workflow will publish results after its next successful run.'}
+}
+async function refresh(){
+ $('status').textContent='Refreshing…';$('refresh').disabled=true;
+ try{const d=await Promise.all(symbols.map(scan));render(d)}
+ catch(e){$('status').textContent='Data unavailable';$('radar').innerHTML='<p class="error">'+e.message+'. Try again later; public endpoints may rate-limit requests.</p>'}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').addEventListener('click',refresh);refresh();loadScheduledScan();
+setInterval(refresh,15*60*1000);setInterval(loadScheduledScan,15*60*1000);
+</script></body></html>+fmt(a.price_usd)+' · '+a.signal+' · Score '+a.score+'/100<br><small>RSI '+a.rsi14+' · 24h momentum '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
+  const plans={BTC:{initial:500,dip:250,recovery:250},ETH:{initial:200,dip:100,recovery:100}};
+  const accumulation=(d.assets||[]).filter(a=>plans[a.asset]&&a.accumulation).map(a=>{
+   const sig=a.accumulation,plan=plans[a.asset];
+   const amount=sig.status==='FIRST TRANCHE WATCH'?plan.initial:sig.status==='ADD ON DIP WATCH'?plan.dip:sig.status==='RECOVERY CONFIRMED'?plan.recovery:0;
+   const cls=sig.status==='RECOVERY CONFIRMED'?'green':'amber';
+   return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">1D close</span></div><div class="signal '+cls+'" style="margin-top:14px">'+sig.status+'</div><div class="price">'+(amount?'
+  $('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
+ }catch(e){$('scheduledScan').textContent=e.message+'; the workflow will publish results after its next successful run.'}
+}
+async function refresh(){
+ $('status').textContent='Refreshing…';$('refresh').disabled=true;
+ try{const d=await Promise.all(symbols.map(scan));render(d)}
+ catch(e){$('status').textContent='Data unavailable';$('radar').innerHTML='<p class="error">'+e.message+'. Try again later; public endpoints may rate-limit requests.</p>'}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').addEventListener('click',refresh);refresh();loadScheduledScan();
+setInterval(refresh,15*60*1000);setInterval(loadScheduledScan,15*60*1000);
+</script></body></html>+amount.toLocaleString('en-US')+' suggested tranche':'No new allocation')+'</div><p class="notice">'+sig.reason+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+sig.rsi14_daily+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(sig.drawdown_from_20d_high_pct)+'</b></div><div class="metric"><small>MACD</small><b>'+(sig.macd_bullish?'Bullish':'Not bullish')+'</b></div></div><p class="notice">Daily close 
+  $('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
+ }catch(e){$('scheduledScan').textContent=e.message+'; the workflow will publish results after its next successful run.'}
+}
+async function refresh(){
+ $('status').textContent='Refreshing…';$('refresh').disabled=true;
+ try{const d=await Promise.all(symbols.map(scan));render(d)}
+ catch(e){$('status').textContent='Data unavailable';$('radar').innerHTML='<p class="error">'+e.message+'. Try again later; public endpoints may rate-limit requests.</p>'}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').addEventListener('click',refresh);refresh();loadScheduledScan();
+setInterval(refresh,15*60*1000);setInterval(loadScheduledScan,15*60*1000);
+</script></body></html>+fmt(sig.daily_close_usd)+' · EMA20 
+  $('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
+ }catch(e){$('scheduledScan').textContent=e.message+'; the workflow will publish results after its next successful run.'}
+}
+async function refresh(){
+ $('status').textContent='Refreshing…';$('refresh').disabled=true;
+ try{const d=await Promise.all(symbols.map(scan));render(d)}
+ catch(e){$('status').textContent='Data unavailable';$('radar').innerHTML='<p class="error">'+e.message+'. Try again later; public endpoints may rate-limit requests.</p>'}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').addEventListener('click',refresh);refresh();loadScheduledScan();
+setInterval(refresh,15*60*1000);setInterval(loadScheduledScan,15*60*1000);
+</script></body></html>+fmt(sig.ema20_daily)+'</p></article>';
+  }).join('');
+  $('accumulationSignals').innerHTML=accumulation||'<p class="notice">Accumulation data not yet published. Wait for the next successful scheduled scan.</p>';
+
   $('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
  }catch(e){$('scheduledScan').textContent=e.message+'; the workflow will publish results after its next successful run.'}
 }
