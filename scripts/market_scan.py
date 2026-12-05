@@ -94,13 +94,13 @@ def pi_cycle_bottom():
     for i in range(470, len(closes)):
         slow = sum(closes[i-470:i+1]) / 471 * 0.745
         ratio = fast[i] / slow
-        ratios.append({"date": datetime.fromtimestamp(candles[i]["open_time"]/1000, timezone.utc).date().isoformat(),
+        ratios.append({"date": datetime.fromtimestamp((candles[i]["open_time"]+86400000)/1000, timezone.utc).date().isoformat(),
                        "ratio": round(ratio, 5)})
         if i > 470:
             prev_slow = sum(closes[i-471:i]) / 471 * 0.745
             if fast[i] < slow and fast[i-1] >= prev_slow:
                 events.append({
-                    "date": datetime.fromtimestamp(candles[i]["open_time"]/1000, timezone.utc).date().isoformat(),
+                    "date": datetime.fromtimestamp((candles[i]["open_time"]+86400000)/1000, timezone.utc).date().isoformat(),
                     "btc_close_usd": round(closes[i], 2),
                     "ratio": round(ratio, 5)
                 })
@@ -124,10 +124,16 @@ def pi_cycle_bottom():
         "ema150_usd": round(latest_fast, 2),
         "adjusted_sma471_usd": round(latest_slow, 2),
         "last_completed_daily_close_usd": round(closes[-1], 2),
-        "last_completed_daily_close_utc": datetime.fromtimestamp(candles[-1]["open_time"]/1000, timezone.utc).date().isoformat(),
+        "last_completed_daily_close_utc": datetime.fromtimestamp((candles[-1]["open_time"]+86400000)/1000, timezone.utc).date().isoformat(),
         "historical_crosses_in_available_data": events,
-        "history_window_start": datetime.fromtimestamp(candles[470]["open_time"]/1000, timezone.utc).date().isoformat(),
-        "history_window_end": datetime.fromtimestamp(candles[-1]["open_time"]/1000, timezone.utc).date().isoformat(),
+        "history_window_start": datetime.fromtimestamp((candles[470]["open_time"]+86400000)/1000, timezone.utc).date().isoformat(),
+        "history_window_end": datetime.fromtimestamp((candles[-1]["open_time"]+86400000)/1000, timezone.utc).date().isoformat(),
+        "published_historical_reference_crosses": [
+            {"cycle": "2015 bear-market low", "approximate_cross_date": "2015-01-14"},
+            {"cycle": "2018 bear-market low", "approximate_cross_date": "2018-12-16"},
+            {"cycle": "2022 bear-market low", "approximate_cross_date": "2022-07-13"}
+        ],
+        "historical_reference_note": "Published reference dates; exact dates vary slightly by exchange, timezone and daily-close convention. They are not recalculated from Kraken's rolling history.",
         "history_note": "Crosses are calculated only within the daily candle history returned by Kraken; this rolling endpoint does not provide the full 2015/2018/2022 history."
     }
 
