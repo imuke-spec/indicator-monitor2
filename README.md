@@ -7,7 +7,7 @@ A read-only crypto research dashboard for BTC, ETH and SOL, with a separate Toro
 - Tracks BTC, ETH and SOL using public 4-hour candles from Kraken in the scheduled scan and public Binance market data in the live dashboard.
 - Calculates EMA20/EMA50 trend, RSI(14), momentum, relative volume and ATR.
 - Produces a transparent 0–100 heuristic opportunity score for underlying spot-market context.
-- Runs the scheduled market scan every four hours and on workflow dispatch.
+- Runs the scheduled market scan every four hours and on workflow dispatch.\n- Adds completed-daily-candle accumulation signals for BTC and ETH: first-tranche watch, add-on-dip watch, recovery confirmed, or wait.\n- Shows draft tranche references ($500/$250/$250 BTC; $200/$100/$100 ETH) and keeps a separate $600 cash reserve reference.
 - Includes a Toros monitor for six long products: BTC Bull 2X/3X, ETH Bull 2X/3X and SOL Bull 2X/3X.
 - Checks public Arbitrum DEX pools for product-token market quotes, pool liquidity and 24-hour volume where indexed.
 - Links each product to its Toros vault page and displays its contract address.
@@ -30,7 +30,7 @@ The SOL Bull 2X vault is linked directly at `https://toros.finance/vault/0xe9a71
 - Research and paper signals only; no trades are placed.
 - No wallet connection, private keys, or account credentials.
 - No direct Revolut account access or guarantee of UK product availability.
-- The spot-market score is a heuristic, not a validated prediction or proven profitable strategy.
+- The spot-market score and accumulation triggers are heuristics, not validated predictions or proven profitable strategies. Daily triggers use completed Kraken candles and do not account for your actual holdings or fills.
 - Leveraged products can lose value rapidly. Automated rebalancing, funding, fees, slippage and tracking differences can materially change outcomes.
 
 ## Run locally
