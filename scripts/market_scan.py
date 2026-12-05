@@ -4,11 +4,11 @@ import json, math, os, urllib.request
 from datetime import datetime, timezone
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
-BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval=240"
+BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
 
-def get_candles(symbol):
+def get_candles(symbol, interval=240):
     pair = {"BTCUSDT": "XBTUSD", "ETHUSDT": "ETHUSD", "SOLUSDT": "SOLUSD"}[symbol]
-    url = BASE.format(pair=pair)
+    url = BASE.format(pair=pair, interval=interval)
     req = urllib.request.Request(url, headers={"User-Agent": "indicator-monitor2/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=25) as response:
         payload = json.loads(response.read().decode())
@@ -86,11 +86,11 @@ def main():
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "Kraken public 4-hour OHLC candles",
-        "timeframe": "4h",
+        "timeframe": "4h market scan + completed 1d accumulation signals",
         "assets": results,
         "errors": errors,
         "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
-        "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. No trades are placed."
+        "accumulation_plan": {"BTC": {"initial_usd": 500, "dip_usd": 250, "recovery_usd": 250}, "ETH": {"initial_usd": 200, "dip_usd": 100, "recovery_usd": 100}, "cash_reserve_usd": 600},\n        "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."
     }
     os.makedirs("data", exist_ok=True)
     with open("data/scan.json", "w", encoding="utf-8") as f:
