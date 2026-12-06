@@ -193,7 +193,6 @@ def main():
         "assets": results,
         "errors": errors,
         "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
-        "accumulation_plan": {"BTC": {"initial_usd": 500, "dip_usd": 250, "recovery_usd": 250}, "ETH": {"initial_usd": 200, "dip_usd": 100, "recovery_usd": 100}, "cash_reserve_usd": 600},
         "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."
     }
     os.makedirs("data", exist_ok=True)
