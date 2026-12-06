@@ -24,6 +24,13 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
 <div><a class="btn" href="./toros.html">Toros monitor ↗</a> <span class="pill" id="status">Connecting…</span> <button class="btn" id="refresh">Refresh scan</button></div></header>
 <section class="grid" id="assets"><article class="asset">Loading BTC…</article><article class="asset">Loading ETH…</article><article class="asset">Loading SOL…</article></section>
 <section class="panel" style="margin-top:14px"><h2>Scheduled scan · BTC / ETH / SOL</h2><div id="scheduledScan" class="notice">Loading latest GitHub scan…</div><p class="notice">Four-hour server scan. Leveraged figures are simplified underlying-return scenarios, not live Toros token prices, NAV or product performance.</p></section>
+<section class="panel" style="margin-top:14px" id="investmentReadiness">
+ <div class="asset-top"><h2 style="margin:0">Investment readiness · BTC / ETH</h2><span class="pill" id="readinessUpdated">Waiting for latest scan</span></div>
+ <p class="notice">A rules-based decision aid using completed daily candles and the 4-hour trend score. It never places trades. “Buy” means conditions support considering a staged entry, not an all-in recommendation.</p>
+ <div class="grid" id="readinessCards"><article class="asset">Loading BTC readiness…</article><article class="asset">Loading ETH readiness…</article></div>
+ <div class="row"><span>How the decision works</span><b>Daily confirmation + 4H trend</b></div>
+ <p class="notice">BUY / SCALE IN: daily recovery confirmed and 4H score ≥68. WATCH: early reversal or dip trigger, or improving trend without full confirmation. WAIT: neither condition is active. Pi Cycle is shown separately as long-cycle context and does not trigger a buy by itself.</p>
+</section>
 <section class="panel" style="margin-top:14px"><h2>12-month accumulation signals · BTC / ETH</h2><div id="accumulationSignals" class="grid"><article class="asset">Loading completed daily candles…</article><article class="asset">Loading completed daily candles…</article></div><p class="notice">Daily signals use completed Kraken candles. Suggested tranche amounts are references from the draft $2,000 plan; adjust for purchases already made. They are not trade instructions.</p></section>
 <section class="panel" style="margin-top:14px" id="piCyclePanel">
  <div class="asset-top"><h2 style="margin:0">Bitcoin Pi Cycle Bottom</h2><span class="pill">Daily · 150 EMA / 471 SMA</span></div>
@@ -46,8 +53,9 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
 const symbols=['BTCUSDT','ETHUSDT','SOLUSDT'];
 const names={BTCUSDT:'Bitcoin',ETHUSDT:'Ethereum',SOLUSDT:'Solana'};
 const el=id=>document.getElementById(id);
-const fmt=n=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n);
-const pct=n=>(n>=0?'+':'')+Number(n).toFixed(2)+'%';
+const fmt=n=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(Number(n)||0);
+const money=n=>'$'+fmt(n);
+const pct=n=>(Number(n)>=0?'+':'')+Number(n).toFixed(2)+'%';
 function ema(values,period){const k=2/(period+1);let v=values.slice(0,period).reduce((a,b)=>a+b,0)/period;for(let i=period;i<values.length;i++)v=values[i]*k+v*(1-k);return v;}
 function rsi(values,p=14){let gain=0,loss=0;for(let i=values.length-p;i<values.length;i++){const d=values[i]-values[i-1];if(d>0)gain+=d;else loss-=d;}if(loss===0)return 100;const rs=(gain/p)/(loss/p);return 100-100/(1+rs);}
 function atr(klines,p=14){const tr=[];for(let i=klines.length-p;i<klines.length;i++){const x=klines[i],prev=klines[i-1];tr.push(Math.max(+x[2]- +x[3],Math.abs(+x[2]- +prev[4]),Math.abs(+x[3]- +prev[4])));}return tr.reduce((a,b)=>a+b,0)/tr.length;}
@@ -68,19 +76,33 @@ function renderLive(data){
  return '<article class="asset"><div class="asset-top"><span class="symbol">'+x.sym.replace('USDT','')+' <small class="muted">'+names[x.sym]+'</small></span><span class="pill">4H</span></div><div class="price">$'+fmt(x.price)+'</div><div class="signal '+cls+'">'+x.direction+'</div><div class="metrics"><div class="metric"><small>Opportunity score</small><b>'+x.score+'/100</b></div><div class="metric"><small>RSI (14)</small><b>'+x.strength.toFixed(1)+'</b></div><div class="metric"><small>4h momentum</small><b>'+pct(x.momentum)+'</b></div></div><div class="bar"><span style="width:'+x.score+'%"></span></div><p class="notice">Price '+(x.price>x.e20?'above':'below')+' EMA20 · EMA20 '+(x.e20>x.e50?'above':'below')+' EMA50<br>Relative volume '+x.rel.toFixed(2)+'× · 2×ATR reference $'+fmt(x.price-2*x.atr)+'</p></article>';
  }).join('');
  const sorted=[...data].sort((a,b)=>b.score-a.score);
- el('radar').innerHTML=sorted.map(x=>'<div class="row"><span>'+x.sym.replace('USDT','')+' — '+x.direction+'</span><b class="'+(x.score>=68?'green':x.score<=32?'red':'amber')+'">'+x.score+'/100</b></div>').join('')+'<p class="notice">Bullish candidate ≥68; bearish candidate ≤32. These are heuristic classifications, not trade signals.</p>';
+ el('radar').innerHTML=sorted.map(x=>'<div class="row"><span>'+x.sym.replace('USDT','')+' — '+x.direction+'</span><b class="'+(x.score>=68?'green':x.score<=32?'red':'amber')+'">'+x.score+'/100</b></div>').join('')+'<p class="notice">Bullish candidate ≥68; bearish candidate ≤32. Heuristic classification, not a guaranteed signal.</p>';
  el('updated').textContent=new Date().toLocaleString();el('status').textContent='Live public data · updated';
+}
+function readinessCard(a){
+ const s=a.accumulation||{},score=Number(a.score)||0,status=s.status||'WAIT';
+ const recovery=status==='RECOVERY CONFIRMED',early=status==='FIRST TRANCHE WATCH'||status==='ADD ON DIP WATCH';
+ let state='WAIT',cls='red',detail='No daily accumulation trigger is active and the market trend is not sufficiently strong. Preserve cash and wait for confirmation.';
+ if(recovery&&score>=68){state='BUY / SCALE IN';cls='green';detail='Daily recovery confirmed and 4H trend score is strong. Conditions support considering a staged entry; avoid deploying the full reserve at once.';}
+ else if(recovery||early||score>=50){state='WATCH';cls='amber';detail=recovery?'Daily recovery has appeared, but the 4H trend score has not confirmed it.':(s.reason||'Some market conditions are improving, but full confirmation is missing.');}
+ const pi=a.pi_cycle_bottom;
+ const piText=pi?(pi.status==='green'?'Pi Cycle bottom condition active':pi.status==='amber'?'Pi Cycle approaching threshold':'Pi Cycle bottom condition not active'):'Pi Cycle context unavailable';
+ const rsiText=s.rsi14_daily==null?'—':Number(s.rsi14_daily).toFixed(1);
+ return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">Daily + 4H</span></div><div class="signal '+cls+'" style="margin-top:14px">'+state+'</div><div class="price">'+score+'/100 <span class="small">4H trend score</span></div><p class="notice">'+detail+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+rsiText+'</b></div><div class="metric"><small>Daily accumulation</small><b>'+status+'</b></div><div class="metric"><small>Daily close</small><b>$'+fmt(s.daily_close_usd||a.price_usd)+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(s.drawdown_from_20d_high_pct||0)+'</b></div></div><p class="notice">'+piText+'. This is long-cycle context, not a standalone entry signal.</p></article>';
 }
 function renderPiCycle(pi){
  const target=el('piCycleContent');
- if(!pi){target.innerHTML='<p class="error">Pi Cycle Bottom data is not present in the latest scheduled scan. Run the market-scan workflow.</p>';return;}
+ if(!target)return;
+ if(!pi){target.innerHTML='<p class="error">Pi Cycle data unavailable in latest scheduled scan.</p>';return;}
  const cls=pi.status==='green'?'green':pi.status==='amber'?'amber':'red';
- const gap=Number(pi.gap_to_threshold_pct);
+ const gap=Number(pi.gap_to_threshold_pct)||0;
  const crosses=Array.isArray(pi.historical_crosses_in_available_data)?pi.historical_crosses_in_available_data:[];
- const rows=crosses.length?crosses.slice().reverse().map(x=>'<div class="row"><span>'+x.date+' · BTC close $'+fmt(x.btc_close_usd)+'</span><b>'+Number(x.ratio).toFixed(3)+'</b></div>').join(''):'<p class="notice">No cross-below events found in the currently available Kraken daily history.</p>';
+ const rows=crosses.length?crosses.slice().reverse().map(x=>'<div class="row"><span>'+x.date+' · BTC close $'+fmt(x.btc_close_usd)+'</span><b>'+Number(x.ratio).toFixed(3)+'</b></div>').join(''):'<p class="notice">No cross-below events in the currently available Kraken daily history.</p>';
  const refs=Array.isArray(pi.published_historical_reference_crosses)?pi.published_historical_reference_crosses:[];
  const refRows=refs.map(x=>'<div class="row"><span>'+x.cycle+'</span><b>'+x.approximate_cross_date+'</b></div>').join('');
- target.innerHTML='<div class="asset-top"><div><div class="signal '+cls+'">'+pi.label+'</div><div class="price">'+Number(pi.ratio).toFixed(3)+'×</div><div class="notice">'+(gap>=0?gap.toFixed(1)+'% above':' '+Math.abs(gap).toFixed(1)+'% below')+' the cross threshold (ratio 1.000)</div></div><div class="pill">Last daily close: '+pi.last_completed_daily_close_utc+'</div></div><div class="metrics"><div class="metric"><small>150-day EMA</small><b>
+ target.innerHTML='<div class="asset-top"><div><div class="signal '+cls+'">'+pi.label+'</div><div class="price">'+Number(pi.ratio).toFixed(3)+'×</div><div class="notice">'+(gap>=0?gap.toFixed(1)+'% above':Math.abs(gap).toFixed(1)+'% below')+' threshold (1.000)</div></div><div class="pill">Daily close: '+pi.last_completed_daily_close_utc+'</div></div><div class="metrics"><div class="metric"><small>150-day EMA</small><b>$'+fmt(pi.ema150_usd)+'</b></div><div class="metric"><small>0.745 × 471-day SMA</small><b>$'+fmt(pi.adjusted_sma471_usd)+'</b></div><div class="metric"><small>BTC daily close</small><b>$'+fmt(pi.last_completed_daily_close_usd)+'</b></div></div><p class="notice">'+pi.explanation+'</p><h3 style="font-size:14px;margin:18px 0 6px">Historical crosses in available data</h3>'+rows+'<h3 style="font-size:14px;margin:18px 0 6px">Published reference dates</h3>'+refRows+'<p class="notice">'+(pi.historical_reference_note||'')+'</p><p class="notice">Available history: '+pi.history_window_start+' to '+pi.history_window_end+'. '+(pi.history_note||'')+'</p>';
+}
+async function loadScheduled(){
  try{
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
@@ -88,6 +110,9 @@ function renderPiCycle(pi){
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
   el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
+  const btc=assets.find(a=>a.asset==='BTC'),eth=assets.find(a=>a.asset==='ETH');
+  el('readinessCards').innerHTML=[btc,eth].filter(Boolean).map(readinessCard).join('')||'<p class="notice">BTC/ETH scan data unavailable.</p>';
+  el('readinessUpdated').textContent='Scan: '+stamp;
   const plans={BTC:{initial:500,dip:250,recovery:250},ETH:{initial:200,dip:100,recovery:100}};
   const cards=assets.filter(a=>plans[a.asset]&&a.accumulation).map(a=>{
    const s=a.accumulation,p=plans[a.asset];
@@ -96,9 +121,12 @@ function renderPiCycle(pi){
    return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">1D completed</span></div><div class="signal '+cls+'" style="margin-top:14px">'+s.status+'</div><div class="price">'+(amount?'$'+amount.toLocaleString('en-US')+' suggested tranche':'No new allocation')+'</div><p class="notice">'+s.reason+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+s.rsi14_daily+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(s.drawdown_from_20d_high_pct)+'</b></div><div class="metric"><small>MACD</small><b>'+(s.macd_bullish?'Bullish':'Not bullish')+'</b></div></div><p class="notice">Daily close $'+fmt(s.daily_close_usd)+' · EMA20 $'+fmt(s.ema20_daily)+'</p></article>';
   }).join('');
   el('accumulationSignals').innerHTML=cards||'<p class="notice">No BTC/ETH accumulation fields found in the published scan.</p>';
+  if(btc)renderPiCycle(btc.pi_cycle_bottom);
  }catch(error){
   el('scheduledScan').innerHTML='<p class="error">'+error.message+'. Check the GitHub Actions market-scan workflow.</p>';
   el('accumulationSignals').innerHTML='<p class="notice">Accumulation data could not be loaded until a successful scan is published.</p>';
+  el('readinessCards').innerHTML='<p class="error">Investment readiness unavailable until the scheduled scan publishes successfully.</p>';
+  el('readinessUpdated').textContent='Scan unavailable';
  }
 }
 async function refresh(){
