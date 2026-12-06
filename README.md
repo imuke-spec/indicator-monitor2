@@ -8,8 +8,7 @@ A read-only crypto research dashboard for BTC, ETH and SOL, with a separate Toro
 - Calculates EMA20/EMA50 trend, RSI(14), momentum, relative volume and ATR.
 - Calculates the Bitcoin Pi Cycle Bottom using the 150-day EMA against 0.745 × the 471-day SMA, with a live ratio, threshold distance, traffic-light status and historical cross-below dates from the available daily candle window.
 - Produces a transparent 0–100 heuristic opportunity score for underlying spot-market context.
-- Runs the scheduled market scan every four hours and on workflow dispatch.\n- Adds completed-daily-candle accumulation signals for BTC and ETH: first-tranche watch, add-on-dip watch, recovery confirmed, or wait.\n- Shows draft tranche references ($500/$250/$250 BTC; $200/$100/$100 ETH) and keeps a separate $600 cash reserve reference.
-- Includes a Toros monitor for six long products: BTC Bull 2X/3X, ETH Bull 2X/3X and SOL Bull 2X/3X.
+- Runs the scheduled market scan every four hours and on workflow dispatch.\n- Adds completed-daily-candle accumulation signals for BTC and ETH: first-tranche watch, add-on-dip watch, recovery confirmed, or wait.\n- Includes a Toros monitor for six long products: BTC Bull 2X/3X, ETH Bull 2X/3X and SOL Bull 2X/3X.
 - Checks public Arbitrum DEX pools for product-token market quotes, pool liquidity and 24-hour volume where indexed.
 - Links each product to its Toros vault page and displays its contract address.
 - Displays protocol-wide TVL from DefiLlama as context only.
