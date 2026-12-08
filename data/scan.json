@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-07T08:31:33.190841+00:00",
+  "generated_at": "2026-12-08T02:16:12.881749+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
     {
       "asset": "BTC",
       "symbol": "BTCUSDT",
-      "price_usd": 48362.9,
-      "score": 56,
-      "signal": "NO CLEAR EDGE",
-      "rsi14": 70.51,
-      "momentum_24h_pct": 7.607,
-      "relative_volume": 0.064,
-      "ema20": 47566.92507127,
-      "ema50": 51617.1864557,
-      "atr14": 1940.80714286,
-      "atr_reference_below_price": 44481.28571429,
+      "price_usd": 47195.9,
+      "score": 8,
+      "signal": "BEARISH CANDIDATE",
+      "rsi14": 81.09,
+      "momentum_24h_pct": 0.061,
+      "relative_volume": 0.218,
+      "ema20": 47470.48718714,
+      "ema50": 50984.62753494,
+      "atr14": 1555.78571429,
+      "atr_reference_below_price": 44084.32857143,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": 15.215,
-          "short_reference": -15.215,
+          "long_reference": 0.123,
+          "short_reference": -0.123,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": 22.822,
-          "short_reference": -22.822,
+          "long_reference": 0.184,
+          "short_reference": -0.184,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -34,28 +34,28 @@
         "status": "ADD ON DIP WATCH",
         "reason": "At least 5% below the 20-day high; RSI is improving and price closed higher.",
         "tranche": "Dip tranche",
-        "daily_close_usd": 46385.8,
-        "rsi14_daily": 19.91,
-        "rsi14_previous": 11.72,
-        "ema20_daily": 57412.97908307,
-        "drawdown_from_20d_high_pct": -28.5,
+        "daily_close_usd": 47400.0,
+        "rsi14_daily": 22.95,
+        "rsi14_previous": 19.91,
+        "ema20_daily": 56459.36202754,
+        "drawdown_from_20d_high_pct": -26.94,
         "macd_bullish": false,
-        "last_completed_daily_close_utc_ms": 1796601600000
+        "last_completed_daily_close_utc_ms": 1796688000000
       },
       "pi_cycle_bottom": {
         "formula": "EMA(150) / (0.745 \u00d7 SMA(471)); signal when ratio crosses below 1.0",
         "status": "red",
         "label": "NO BOTTOM SIGNAL",
         "explanation": "The 150-day EMA remains more than 10% above the adjusted 471-day average.",
-        "ratio": 1.17717,
-        "gap_to_threshold_pct": 17.72,
-        "ema150_usd": 71504.87,
-        "adjusted_sma471_usd": 60743.09,
-        "last_completed_daily_close_usd": 46385.8,
-        "last_completed_daily_close_utc": "2026-12-07",
+        "ratio": 1.17399,
+        "gap_to_threshold_pct": 17.4,
+        "ema150_usd": 71185.52,
+        "adjusted_sma471_usd": 60635.62,
+        "last_completed_daily_close_usd": 47400.0,
+        "last_completed_daily_close_utc": "2026-12-08",
         "historical_crosses_in_available_data": [],
-        "history_window_start": "2026-04-02",
-        "history_window_end": "2026-12-07",
+        "history_window_start": "2026-04-03",
+        "history_window_end": "2026-12-08",
         "published_historical_reference_crosses": [
           {
             "cycle": "2015 bear-market low",
@@ -73,32 +73,32 @@
         "historical_reference_note": "Published reference dates; exact dates vary slightly by exchange, timezone and daily-close convention. They are not recalculated from Kraken's rolling history.",
         "history_note": "Crosses are calculated only within the daily candle history returned by Kraken; this rolling endpoint does not provide the full 2015/2018/2022 history."
       },
-      "candle_close_time_utc_ms": 1796644800000
+      "candle_close_time_utc_ms": 1796702400000
     },
     {
       "asset": "ETH",
       "symbol": "ETHUSDT",
-      "price_usd": 1504.5,
-      "score": 66,
-      "signal": "NO CLEAR EDGE",
-      "rsi14": 64.7,
-      "momentum_24h_pct": 7.165,
-      "relative_volume": 0.078,
-      "ema20": 1461.04345572,
-      "ema50": 1530.82849893,
-      "atr14": 54.34,
-      "atr_reference_below_price": 1395.82,
+      "price_usd": 1438.56,
+      "score": 16,
+      "signal": "BEARISH CANDIDATE",
+      "rsi14": 74.03,
+      "momentum_24h_pct": -1.949,
+      "relative_volume": 0.29,
+      "ema20": 1455.7261725,
+      "ema50": 1518.09179422,
+      "atr14": 40.91714286,
+      "atr_reference_below_price": 1356.72571429,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": 14.33,
-          "short_reference": -14.33,
+          "long_reference": -3.899,
+          "short_reference": 3.899,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": 21.495,
-          "short_reference": -21.495,
+          "long_reference": -5.848,
+          "short_reference": 5.848,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -106,58 +106,58 @@
         "status": "ADD ON DIP WATCH",
         "reason": "At least 5% below the 20-day high; RSI is improving and price closed higher.",
         "tranche": "Dip tranche",
-        "daily_close_usd": 1430.68,
-        "rsi14_daily": 23.88,
-        "rsi14_previous": 14.08,
-        "ema20_daily": 1654.68815995,
-        "drawdown_from_20d_high_pct": -21.52,
+        "daily_close_usd": 1442.16,
+        "rsi14_daily": 26.01,
+        "rsi14_previous": 23.88,
+        "ema20_daily": 1634.44738281,
+        "drawdown_from_20d_high_pct": -20.89,
         "macd_bullish": false,
-        "last_completed_daily_close_utc_ms": 1796601600000
+        "last_completed_daily_close_utc_ms": 1796688000000
       },
       "pi_cycle_bottom": null,
-      "candle_close_time_utc_ms": 1796644800000
+      "candle_close_time_utc_ms": 1796702400000
     },
     {
       "asset": "SOL",
       "symbol": "SOLUSDT",
-      "price_usd": 62.66,
-      "score": 53,
-      "signal": "NO CLEAR EDGE",
-      "rsi14": 71.11,
-      "momentum_24h_pct": 4.538,
-      "relative_volume": 0.121,
-      "ema20": 61.61232376,
-      "ema50": 64.7388772,
-      "atr14": 2.13714286,
-      "atr_reference_below_price": 58.38571429,
+      "price_usd": 59.45,
+      "score": 24,
+      "signal": "BEARISH CANDIDATE",
+      "rsi14": 64.84,
+      "momentum_24h_pct": -3.16,
+      "relative_volume": 0.176,
+      "ema20": 60.96837908,
+      "ema50": 64.01634801,
+      "atr14": 1.70571429,
+      "atr_reference_below_price": 56.03857143,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": 9.076,
-          "short_reference": -9.076,
+          "long_reference": -6.32,
+          "short_reference": 6.32,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": 13.614,
-          "short_reference": -13.614,
+          "long_reference": -9.48,
+          "short_reference": 9.48,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
       "accumulation": {
-        "status": "ADD ON DIP WATCH",
-        "reason": "At least 5% below the 20-day high; RSI is improving and price closed higher.",
-        "tranche": "Dip tranche",
-        "daily_close_usd": 61.14,
-        "rsi14_daily": 33.84,
-        "rsi14_previous": 23.01,
-        "ema20_daily": 69.75154984,
-        "drawdown_from_20d_high_pct": -18.6,
+        "status": "WAIT",
+        "reason": "No completed-daily-candle accumulation trigger is active.",
+        "tranche": "Keep reserve",
+        "daily_close_usd": 59.09,
+        "rsi14_daily": 28.61,
+        "rsi14_previous": 33.84,
+        "ema20_daily": 68.73616414,
+        "drawdown_from_20d_high_pct": -21.33,
         "macd_bullish": false,
-        "last_completed_daily_close_utc_ms": 1796601600000
+        "last_completed_daily_close_utc_ms": 1796688000000
       },
       "pi_cycle_bottom": null,
-      "candle_close_time_utc_ms": 1796644800000
+      "candle_close_time_utc_ms": 1796702400000
     }
   ],
   "errors": [],
