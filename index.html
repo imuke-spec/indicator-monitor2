@@ -116,8 +116,8 @@ async function loadScheduled(){
   const cards=assets.filter(a=>(a.asset==='BTC'||a.asset==='ETH')&&a.accumulation).map(a=>{
    const s=a.accumulation;
    const cls=s.status==='RECOVERY CONFIRMED'?'green':s.status==='WAIT'?'red':'amber';
-   return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">1D completed</span></div><div class="signal '+cls+'" style="margin-top:14px">'+s.status+'</div><p class="notice">'+s.reason+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+s.rsi14_daily+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(s.drawdown_from_20d_high_pct)+'</b></div><div class="metric"><small>MACD</small><b>'+(s.macd_bullish?'Bullish':'Not bullish')+'</b></div></div><p class="notice">Daily close 
-  el('accumulationSignals').innerHTML=cards||'<p class="notice">No BTC/ETH accumulation fields found in the published scan.</p>';
+   return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">1D completed</span></div><div class="signal '+cls+'" style="margin-top:14px">'+s.status+'</div><p class="notice">'+s.reason+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+s.rsi14_daily+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(s.drawdown_from_20d_high_pct)+'</b></div><div class="metric"><small>MACD</small><b>'+(s.macd_bullish?'Bullish':'Not bullish')+'</b></div></div><p class="notice">Daily close $'+fmt(s.daily_close_usd)+' · EMA20 $'+fmt(s.ema20_daily)+'</p></article>';
+  }).join('');
   if(btc)renderPiCycle(btc.pi_cycle_bottom);
  }catch(error){
   el('scheduledScan').innerHTML='<p class="error">'+error.message+'. Check the GitHub Actions market-scan workflow.</p>';
