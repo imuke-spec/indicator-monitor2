@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-11T23:09:53.042377+00:00",
+  "generated_at": "2026-12-11T23:17:14.542540+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
     {
       "asset": "BTC",
       "symbol": "BTCUSDT",
-      "price_usd": 46770.9,
+      "price_usd": 46843.5,
       "score": 12,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 22.65,
-      "momentum_24h_pct": -0.204,
-      "relative_volume": 0.444,
-      "ema20": 47442.15684354,
-      "ema50": 49612.27859846,
+      "rsi14": 23.45,
+      "momentum_24h_pct": -0.049,
+      "relative_volume": 0.456,
+      "ema20": 47449.07112926,
+      "ema50": 49615.12565728,
       "atr14": 1089.85,
-      "atr_reference_below_price": 44591.2,
+      "atr_reference_below_price": 44663.8,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -0.408,
-          "short_reference": 0.408,
+          "long_reference": -0.099,
+          "short_reference": 0.099,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -0.613,
-          "short_reference": 0.613,
+          "long_reference": -0.148,
+          "short_reference": 0.148,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -78,27 +78,27 @@
     {
       "asset": "ETH",
       "symbol": "ETHUSDT",
-      "price_usd": 1444.15,
-      "score": 19,
+      "price_usd": 1445.97,
+      "score": 20,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 30.19,
-      "momentum_24h_pct": -0.258,
-      "relative_volume": 0.306,
-      "ema20": 1454.93611937,
-      "ema50": 1491.43939362,
+      "rsi14": 30.8,
+      "momentum_24h_pct": -0.132,
+      "relative_volume": 0.309,
+      "ema20": 1455.10945271,
+      "ema50": 1491.51076616,
       "atr14": 34.77357143,
-      "atr_reference_below_price": 1374.60285714,
+      "atr_reference_below_price": 1376.42285714,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -0.515,
-          "short_reference": 0.515,
+          "long_reference": -0.264,
+          "short_reference": 0.264,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -0.773,
-          "short_reference": 0.773,
+          "long_reference": -0.396,
+          "short_reference": 0.396,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -120,27 +120,27 @@
     {
       "asset": "SOL",
       "symbol": "SOLUSDT",
-      "price_usd": 57.14,
-      "score": 9,
+      "price_usd": 57.24,
+      "score": 10,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 24.89,
-      "momentum_24h_pct": -1.381,
-      "relative_volume": 0.415,
-      "ema20": 58.78641824,
-      "ema50": 61.64008354,
-      "atr14": 1.49214286,
-      "atr_reference_below_price": 54.15571429,
+      "rsi14": 25.55,
+      "momentum_24h_pct": -1.208,
+      "relative_volume": 0.422,
+      "ema20": 58.79594205,
+      "ema50": 61.64400511,
+      "atr14": 1.49428571,
+      "atr_reference_below_price": 54.25142857,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -2.761,
-          "short_reference": 2.761,
+          "long_reference": -2.416,
+          "short_reference": 2.416,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -4.142,
-          "short_reference": 4.142,
+          "long_reference": -3.624,
+          "short_reference": 3.624,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
