@@ -4,10 +4,11 @@
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--muted:#9aabc2;--line:#26364d;--green:#42d392;--amber:#f4c66a;--blue:#7bb6ff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101b2d);color:#edf4ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1100px;margin:auto;padding:26px 18px 50px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}h1{font-size:clamp(25px,4vw,35px);margin:0}h2{font-size:18px;margin:0 0 12px}.muted,.note{color:var(--muted)}.muted{margin-top:5px}.btn{display:inline-block;background:#203654;color:#eaf3ff;border:1px solid #38577d;padding:9px 13px;border-radius:9px;text-decoration:none;cursor:pointer}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}.panel,.card{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:15px;padding:17px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0}.price{font-size:25px;font-weight:750;margin:12px 0 4px}.note{font-size:13px;line-height:1.55}.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}a{color:var(--blue)}.amber{color:var(--amber)}.green{color:var(--green)}.product{font-size:17px;font-weight:750}.small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.metric{background:#0c1627;border-radius:9px;padding:9px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:14px}.tag{font-size:11px;border:1px solid #35516f;border-radius:99px;padding:4px 7px;color:#bcd8fa}@media(max-width:740px){.grid{grid-template-columns:1fr}.row{align-items:flex-start}}
 </style></head><body><main>
 <header><div><h1>Toros product monitor</h1><div class="muted">BTC · ETH · SOL | 2× and 3× long vaults</div></div><div><span class="pill" id="status">Loading product markets…</span> <button class="btn" id="refresh">Refresh</button></div></header>
-<section class="panel"><h2>Product verification</h2><p class="note">Six Toros vault pages and contract addresses are registered below. The page checks public DEX pools for each token and displays market price, liquidity and 24-hour volume when available. A DEX price is not the vault's NAV or redemption quote. Product-level NAV, current exposure, funding and management fees are deliberately shown as unavailable until a dependable product-specific source is connected. No wallet connection or trading is used.</p><p class="note">Toros says leveraged tokens use automated rebalancing; actual token performance can therefore differ from a simple multiple of spot returns. <a href="https://docs.toros.finance/products" target="_blank" rel="noopener">Toros product documentation ↗</a></p></section>
+<section class="panel"><h2>Product verification</h2><p class="note">Six Toros vault pages and contract addresses are registered below. The page reads each Arbitrum vault's on-chain tokenPrice() and getFundSummary() values for the vault token price, total vault value and token supply. DexScreener is used only as secondary market liquidity and volume context. Effective leverage and underlying funding costs remain unavailable until product-specific position data is verified. No wallet connection or trading is used.</p><p class="note">Toros says leveraged tokens use automated rebalancing; actual token performance can therefore differ from a simple multiple of spot returns. <a href="https://docs.toros.finance/products" target="_blank" rel="noopener">Toros product documentation ↗</a></p></section>
 <section class="grid" id="products"></section>
 <section class="panel"><h2>Protocol context</h2><div class="row"><span>Toros protocol TVL (all chains)</span><b id="tvl">Loading…</b></div><div class="row"><span>Product NAV / redemption quote</span><b class="amber">Not connected</b></div><div class="row"><span>Current product exposure / leverage</span><b class="amber">Not connected</b></div><div class="row"><span>Funding / borrowing costs</span><b class="amber">Not verified per product</b></div><div class="row"><span>Management / streaming fees</span><b class="green">None stated by Toros</b></div><div class="row"><span>Opportunity score</span><b class="amber">Disabled pending verified product economics</b></div><div class="row"><span>Trading</span><b class="green">Read-only · no wallet connection</b></div><p class="note">Protocol TVL is not individual vault liquidity. DEX pool liquidity is not guaranteed redemption capacity. Do not use either as a substitute for the vault's own NAV or exit quote.</p></section>
 <p class="note" style="margin-top:16px">Market data: DexScreener public token-pairs endpoint. Protocol TVL: DefiLlama. Last checked: <span id="updated">—</span>.</p><footer style="margin-top:18px"><a href="./">← Back to Indicator Monitor 2</a></footer></main>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -26,25 +27,58 @@ function json(url){return fetch(url,{headers:{'accept':'application/json'}}).the
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function card(p){
  var url='https://toros.finance/vault/'+p.address;
- return '<article class="card" id="p-'+p.asset+p.multiple+'"><div class="row"><span class="product">'+p.name+'</span><span class="tag">'+p.multiple+'× target</span></div><div class="price" id="price-'+p.asset+p.multiple+'">Checking DEX pools…</div><div class="note">DEX market quote · not NAV</div><div class="metrics"><div class="metric"><small>Pool liquidity</small><b id="liq-'+p.asset+p.multiple+'">—</b></div><div class="metric"><small>24h DEX volume</small><b id="vol-'+p.asset+p.multiple+'">—</b></div></div><div class="row"><span>Product / contract</span><a href="'+url+'" target="_blank" rel="noopener">Open Toros vault ↗</a></div><div class="small">'+p.address+'</div><div class="row"><span>Live NAV / current exposure</span><b class="amber">Not yet connected</b></div><div class="row"><span>Published trading fee</span><b>0.2% buy · 0.2% sell</b></div><div class="note" id="pool-'+p.asset+p.multiple+'">Checking public market data…</div></article>';
+ return '<article class="card" id="p-'+p.asset+p.multiple+'"><div class="row"><span class="product">'+p.name+'</span><span class="tag">'+p.multiple+'× target</span></div><div class="price" id="price-'+p.asset+p.multiple+'">Checking on-chain vault…</div><div class="note">On-chain vault token price · Arbitrum · USD</div><div class="metrics"><div class="metric"><small>Total vault value</small><b id="nav-'+p.asset+p.multiple+'">—</b></div><div class="metric"><small>Vault token supply</small><b id="supply-'+p.asset+p.multiple+'">—</b></div></div><div class="metrics"><div class="metric"><small>DEX pool liquidity</small><b id="liq-'+p.asset+p.multiple+'">—</b></div><div class="metric"><small>24h DEX volume</small><b id="vol-'+p.asset+p.multiple+'">—</b></div></div><div class="note" id="dex-price-'+p.asset+p.multiple+'">DEX comparison: checking…</div><div class="row"><span>Product / contract</span><a href="'+url+'" target="_blank" rel="noopener">Open Toros vault ↗</a></div><div class="small">'+p.address+'</div><div class="row"><span>Effective leverage / current exposure</span><b class="amber">Not yet connected</b></div><div class="row"><span>Published trading fee</span><b>0.2% buy · 0.2% sell</b></div><div class="note" id="pool-'+p.asset+p.multiple+'">Checking public market data…</div></article>';
 }
-function loadProduct(p){
+var rpc = null;
+function getProvider(){
+ if(!window.ethers)throw new Error('On-chain library unavailable');
+ if(!rpc)rpc=new ethers.JsonRpcProvider('https://arb1.arbitrum.io/rpc',42161,{staticNetwork:true});
+ return rpc;
+}
+function loadOnchain(p){
+ var id=p.asset+p.multiple;
+ try{
+  var provider=getProvider();
+  var abi=[
+   'function tokenPrice() view returns (uint256)',
+   'function getFundSummary() view returns (tuple(string name,uint256 totalSupply,uint256 totalFundValue,address manager,string managerName,uint256 creationTime,bool privatePool,uint256 performanceFeeNumerator,uint256 managerFeeNumerator,uint256 managerFeeDenominator,uint256 exitFeeNumerator,uint256 exitFeeDenominator,uint256 entryFeeNumerator))'
+  ];
+  var vault=new ethers.Contract(p.address,abi,provider);
+  return Promise.all([vault.tokenPrice(),vault.getFundSummary(),provider.getBlockNumber()]).then(function(v){
+   var price=Number(ethers.formatUnits(v[0],18));
+   var summary=v[1];
+   var supply=Number(ethers.formatUnits(summary.totalSupply,18));
+   var fundValue=Number(ethers.formatUnits(summary.totalFundValue,18));
+   if(!Number.isFinite(price)||price<=0)throw new Error('Vault returned an invalid token price');
+   $('price-'+id).textContent=fmtUSD(price);
+   $('nav-'+id).textContent=compact(fundValue);
+   $('supply-'+id).textContent=compact(supply);
+   $('pool-'+id).textContent='On-chain Arbitrum vault read · block '+v[2]+'. Token price is the vault valuation, not a DEX execution quote.';
+  }).catch(function(e){
+   $('price-'+id).textContent='On-chain price unavailable';
+   $('nav-'+id).textContent='—';$('supply-'+id).textContent='—';
+   $('pool-'+id).textContent='On-chain read failed: '+e.message+'. DEX data is shown separately where available.';
+  });
+ }catch(e){
+  $('price-'+id).textContent='On-chain price unavailable';
+  $('pool-'+id).textContent='On-chain read failed: '+e.message+'. DEX data is shown separately where available.';
+  return Promise.resolve();
+ }
+}
+function loadDex(p){
  var id=p.asset+p.multiple;
  return json('https://api.dexscreener.com/token-pairs/v1/arbitrum/'+p.address).then(function(pairs){
   if(!Array.isArray(pairs)||!pairs.length)throw new Error('No indexed DEX pool');
   pairs.sort(function(a,b){return Number(b.liquidity&&b.liquidity.usd||0)-Number(a.liquidity&&a.liquidity.usd||0)});
   var pair=pairs[0],price=Number(pair.priceUsd),liq=Number(pair.liquidity&&pair.liquidity.usd||0),vol=Number(pair.volume&&pair.volume.h24||0);
-  if(!Number.isFinite(price)||price<=0)throw new Error('No valid market quote');
-  $('price-'+id).textContent=fmtUSD(price);
-  $('liq-'+id).textContent=compact(liq);
-  $('vol-'+id).textContent=compact(vol);
-  $('pool-'+id).textContent='Largest indexed pool: '+(pair.dexId||'DEX')+' · '+(pair.pairAddress||'pair address unavailable')+'. Pool quote only; not vault NAV.';
+  $('liq-'+id).textContent=compact(liq);$('vol-'+id).textContent=compact(vol);
+  $('dex-price-'+id).textContent='DEX quote: '+(Number.isFinite(price)&&price>0?fmtUSD(price):'unavailable')+' · '+(pair.dexId||'DEX');
  }).catch(function(e){
-  $('price-'+id).textContent='No DEX quote';
   $('liq-'+id).textContent='—';$('vol-'+id).textContent='—';
-  $('pool-'+id).textContent='Market data unavailable: '+e.message+'. The Toros vault link remains available.';
+  $('dex-price-'+id).textContent='DEX comparison unavailable: '+e.message;
  });
 }
+function loadProduct(p){return Promise.all([loadOnchain(p),loadDex(p)]);}
 function loadTVL(){
  return json('https://api.llama.fi/protocol/toros').then(function(d){
   var v=Number(d.currentChainTvls&&d.currentChainTvls.TOTAL);
