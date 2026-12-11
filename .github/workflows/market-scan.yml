@@ -7,6 +7,7 @@ on:
       - "scripts/market_scan.py"
       - ".github/workflows/market-scan.yml"
       - "index.html"
+      - "toros.html"
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
