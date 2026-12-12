@@ -15,7 +15,7 @@ class StrategyEngineTests(unittest.TestCase):
         result = accumulation_score({
             "exchange_netflow_z": -2,
             "whale_net_accumulation_z": 2,
-            "spot_cvd_change_pct": 1,
+            "spot_taker_imbalance_pct": 1,
             "spot_relative_volume": 1.5,
         })
         self.assertIsNotNone(result.score)
@@ -53,14 +53,14 @@ class StrategyEngineTests(unittest.TestCase):
 
     def test_combiner_requires_all_three_strategies(self):
         a = accumulation_score({"exchange_netflow_z": -2, "whale_net_accumulation_z": 2,
-                                "spot_cvd_change_pct": 1})
+                                "spot_taker_imbalance_pct": 1})
         s = squeeze_score({"funding_rate_pct": -0.03, "open_interest_change_pct": 8,
                            "long_liquidation_usd": 100, "short_liquidation_usd": 900})
         self.assertIsNone(combine_strategies({"accumulation": a, "squeeze": s})["opportunity_score"])
 
     def test_combiner_equal_weights_and_flags_conflict(self):
         bullish = accumulation_score({"exchange_netflow_z": -2, "whale_net_accumulation_z": 2,
-                                      "spot_cvd_change_pct": 1})
+                                      "spot_taker_imbalance_pct": 1})
         bearish = reversal_score({"rsi_change": -8, "macd_histogram_change_pct": -1.5,
                                   "price_change_pct": -1})
         squeeze = squeeze_score({"funding_rate_pct": -0.03, "open_interest_change_pct": 8,
