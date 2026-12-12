@@ -1,0 +1,80 @@
+{
+  "observations": 1,
+  "assets": {
+    "BTC": {
+      "observations": 1,
+      "horizons": {
+        "4h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        },
+        "24h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        },
+        "72h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        }
+      }
+    },
+    "ETH": {
+      "observations": 1,
+      "horizons": {
+        "4h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        },
+        "24h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        },
+        "72h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        }
+      }
+    },
+    "SOL": {
+      "observations": 1,
+      "horizons": {
+        "4h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        },
+        "24h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        },
+        "72h": {
+          "matured": 0,
+          "mean_forward_return_pct": null,
+          "positive_return_pct": null,
+          "directional": {}
+        }
+      }
+    }
+  },
+  "horizons": [
+    "4h",
+    "24h",
+    "72h"
+  ],
+  "method": "Forward returns use the first subsequent scheduled scan at/after each horizon (within 1.75\u00d7 target). Sparse sampled observations, not intrabar paths or a backtest."
+}
