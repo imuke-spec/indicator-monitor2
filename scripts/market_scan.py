@@ -3,7 +3,8 @@
 import json, math, os, urllib.request
 from datetime import datetime, timezone
 
-from scripts.intelligence_primitives import completed_candles, validate_candles\nfrom scripts.public_market_data import fetch_market_snapshots
+from scripts.intelligence_primitives import completed_candles, validate_candles
+from scripts.public_market_data import fetch_market_snapshots
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
 BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
