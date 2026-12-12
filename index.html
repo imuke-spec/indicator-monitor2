@@ -133,34 +133,38 @@ function renderPublicMarketData(bundle,coinalyze){
   const spot=features.spot_taker_imbalance_pct,spotObs=obs.spot_taker_imbalance_pct;
   const binanceFunding=features.funding_rate_pct,binanceFundingObs=obs.funding_rate_pct;
   const binanceOi=features.open_interest_change_pct,binanceOiObs=obs.open_interest_change_pct;
-  const usingBinanceFunding=binanceFunding!=null;
-  const usingBinanceOi=binanceOi!=null;
+  const usingBinanceFunding=binanceFunding!=null,usingBinanceOi=binanceOi!=null;
   const funding=usingBinanceFunding?binanceFunding:(cf.funding_rate!=null?cf.funding_rate*100:null);
   const fundingSource=usingBinanceFunding?'Binance Futures':'Coinalyze '+(ca.exchange||'perpetual');
-  const fundingAge=usingBinanceFunding?(binanceFundingObs?binanceFundingObs.age_seconds:null):(updates.funding_rate?Math.max(0,Date.now()-updates.funding_rate)/1000:null);
+  const fundingAge=usingBinanceFunding?(binanceFundingObs?binanceFundingObs.age_seconds:null):(updates.funding_rate?Math.max(0,Date.now()-updates.funding_rate*1000)/1000:null);
   const oi=usingBinanceOi?binanceOi:(cf.open_interest_usd!=null?cf.open_interest_usd:null);
   const oiLabel=usingBinanceOi?'4h open-interest change':'Open-interest notional';
   const oiUnit=usingBinanceOi?'%':' USD';
   const oiSource=usingBinanceOi?'Binance Futures 4h':'Coinalyze '+(ca.exchange||'perpetual');
-  const oiAge=usingBinanceOi?(binanceOiObs?binanceOiObs.age_seconds:null):(updates.open_interest_usd?Math.max(0,Date.now()-updates.open_interest_usd)/1000:null);
-  const spotAge=spotObs?spotObs.age_seconds:null;
+  const oiAge=usingBinanceOi?(binanceOiObs?binanceOiObs.age_seconds:null):(updates.open_interest_usd?Math.max(0,Date.now()-updates.open_interest_usd*1000)/1000:null);
   const unavailable=row.unavailable||{},caUnavailable=ca.unavailable||{};
   const fundingReason=unavailable.funding_rate_pct||caUnavailable['funding-rate']||'No fresh provider observation';
   const oiReason=unavailable.open_interest_change_pct||caUnavailable['open-interest']||'No fresh provider observation';
-  const backup=ca.available?'Coinalyze backup: '+(ca.exchange||'selected venue'):'No Coinalyze backup';
+  const backup=ca.available?'Coinalyze primary: '+(ca.exchange||'selected venue'):'No Coinalyze data';
   const next=obs.next_funding_time_utc;
   const spotPeriod=spotObs&&spotObs.source&&spotObs.source.includes('completed 4h bars')?'last completed 4h bar':'';
   const status=row.coverage||'Binance coverage unavailable';
-  const venueRows=(ca.venues||[]).filter(v=>['BINANCE','BYBIT','OKX'].includes(v.exchange));
-  const venueSummary=venueRows.map(v=>{
-   const f=v.features||{},h=v.histories||{},ratioRows=h.long_short_ratio_history_4h||[];
-   const latest=ratioRows.length?ratioRows[ratioRows.length-1]:null;
+  const venues=(ca.venues||[]).filter(v=>['BINANCE','BYBIT','OKX'].includes(v.exchange));
+  const venueLines=venues.map(v=>{
+   const f=v.features||{},hist=v.histories||{},ratios=hist.long_short_ratio_history_4h||[];
+   const latest=ratios.length?ratios[ratios.length-1]:null;
    const ratio=latest&&Number.isFinite(Number(latest.r))?' · L/S '+Number(latest.r).toFixed(2):'';
    const rate=f.funding_rate==null?'funding —':'funding '+(f.funding_rate*100).toFixed(4)+'%';
-   const oiValue=f.open_interest_usd==null?'OI —':'OI   notes.push('Displayed values use the source named under each metric; '+backup+' is not used unless Binance data is unavailable.');
-  notes.push('Each venue is a separate perpetual contract; coverage is not a whole-market aggregate.');
+   const oiText=f.open_interest_usd==null?'OI —':'OI $'+fmt(f.open_interest_usd);
+   return '<small>'+v.exchange+': '+rate+' · '+oiText+ratio+'</small>';
+  }).join('<br>');
+  const notes=[];
+  if(next)notes.push('Next Binance funding '+new Date(next).toLocaleString());
+  notes.push(venues.length+' / 3 supported derivatives venues returned market contracts.');
+  notes.push(venueLines||'No per-venue observations returned.');
+  notes.push('Perpetual contracts remain venue-specific; no whole-market aggregate is implied.');
   return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+status+' · '+backup+'</span></div><div class="metrics">'+
-   metric('Spot taker imbalance',spot,'%','Binance Spot'+(spotPeriod?' · '+spotPeriod:''),spotAge,unavailable.spot_taker_imbalance_pct,'standard')+
+   metric('Spot taker imbalance',spot,'%','Binance Spot'+(spotPeriod?' · '+spotPeriod:''),spotObs?spotObs.age_seconds:null,unavailable.spot_taker_imbalance_pct,'standard')+
    metric('Perpetual funding',funding,'% per interval',fundingSource,fundingAge,fundingReason,'funding')+
    metric(oiLabel,oi,oiUnit,oiSource,oiAge,oiReason,'standard')+
    '</div><p class="notice">'+notes.join(' · ')+'</p></article>';
