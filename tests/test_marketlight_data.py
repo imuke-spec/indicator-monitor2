@@ -2,20 +2,45 @@ import unittest
 from scripts.marketlight_data import fetch_marketlight_snapshots
 
 class MarketlightTests(unittest.TestCase):
-    def test_parses_btc_eth_sol_liquidation_summary(self):
-        def transport(url, headers=None, timeout=15):
+    def fixture(self, url, headers=None, timeout=15):
+        if "/liquidations/summary" in url:
             return {"fromMs":1000,"toMs":2000,"bySymbol":[{"symbol":"BTCUSDT","long":100,"short":200},{"symbol":"ETHUSDT","long":300,"short":400},{"symbol":"SOLUSDT","long":500,"short":600}]}
-        result=fetch_marketlight_snapshots(transport)
+        if "/api/public/derivatives" in url:
+            asset=url.split("base=")[1]
+            return {"base":asset,"updatedMs":2000,
+                "oi":{"total":1000,"change1h":0.01,"change4h":0.02,"change24h":0.03,"asOfMs":1900,
+                      "byExchange":[{"exchange":"binance","symbol":asset+"USDT","usd":1000,"change1h":0.01,"change4h":0.02,"change24h":0.03,"asOfMs":1900}]},
+                "funding":{"byExchange":[{"exchange":"binance","symbol":asset+"USDT","rate":0.0001,"intervalHours":8,"nextFundingMs":3000,"avg24h":0.0002}]}}
+        if "/long-short" in url:
+            return {"updatedMs":2000,"bases":{a:{"byExchange":[{"exchange":"binance","symbol":a+"USDT","ratio":1.5,"longPct":60,"t":1900,"change24h":0.1}]} for a in ("BTC","ETH","SOL")}}
+        raise AssertionError(url)
+
+    def test_parses_all_assets_and_derivatives_feeds(self):
+        result=fetch_marketlight_snapshots(self.fixture)
         self.assertEqual(result["assets"]["BTC"]["liquidations_4h"]["total_usd"],300)
-        self.assertEqual(result["assets"]["ETH"]["liquidations_4h"]["long_usd"],300)
-        self.assertEqual(result["assets"]["SOL"]["liquidations_4h"]["short_usd"],600)
+        self.assertEqual(result["assets"]["ETH"]["open_interest"]["total_usd"],1000)
+        self.assertEqual(result["assets"]["SOL"]["funding"]["by_exchange"][0]["interval_hours"],8)
+        self.assertEqual(result["assets"]["BTC"]["long_short"]["by_exchange"][0]["ratio"],1.5)
+        self.assertEqual(result["request_count"],5)
         self.assertEqual(result["license"],"CC BY 4.0")
-    def test_missing_asset_is_not_zero(self):
-        result=fetch_marketlight_snapshots(lambda *a,**k:{"bySymbol":[{"symbol":"BTCUSDT","long":1,"short":2}]})
+
+    def test_missing_rows_are_unavailable_not_zero(self):
+        def sparse(url, headers=None, timeout=15):
+            if "/liquidations/summary" in url: return {"bySymbol":[{"symbol":"BTCUSDT","long":1,"short":2}]}
+            if "/derivatives" in url: return {"oi":{"byExchange":[]},"funding":{"byExchange":[]}}
+            return {"bases":{"BTC":{"byExchange":[]},"ETH":{"byExchange":[]},"SOL":{"byExchange":[]}}}
+        result=fetch_marketlight_snapshots(sparse)
         self.assertFalse(result["assets"]["ETH"]["available"])
-        self.assertIn("liquidations_4h",result["assets"]["ETH"]["unavailable"])
-    def test_provider_error_is_visible(self):
-        result=fetch_marketlight_snapshots(lambda *a,**k:{"error":"busy","message":"retry later"})
-        self.assertIn("Marketlight busy",result["assets"]["BTC"]["unavailable"]["liquidations_4h"])
+        self.assertIsNone(result["assets"]["ETH"]["open_interest"])
+        self.assertIn("long_short",result["assets"]["ETH"]["unavailable"])
+
+    def test_provider_errors_are_visible_without_breaking_other_feeds(self):
+        def busy(url, headers=None, timeout=15):
+            if "/derivatives" in url: return {"error":"busy","message":"retry later"}
+            if "/long-short" in url: return {"bases":{}}
+            return {"bySymbol":[]}
+        result=fetch_marketlight_snapshots(busy)
+        self.assertIn("Marketlight busy",result["assets"]["BTC"]["unavailable"]["derivatives"])
+        self.assertFalse(result["assets"]["BTC"]["available"])
 
 if __name__=="__main__": unittest.main()
