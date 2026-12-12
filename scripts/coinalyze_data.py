@@ -6,6 +6,7 @@ of strategy scores until coverage and semantics are validated.
 """
 from __future__ import annotations
 import json, os, time
+from urllib.error import HTTPError
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -14,6 +15,8 @@ from typing import Any, Callable
 BASE_URL = "https://api.coinalyze.net/v1"
 ASSETS = ("BTC", "ETH", "SOL")
 EXCHANGE_PRIORITY = ("BINANCE", "BYBIT", "OKX")
+RETRY_DELAYS = (3.0, 8.0, 15.0)
+_sleep = time.sleep
 
 def _http_get(url: str, headers: dict[str, str], timeout: float = 15.0) -> Any:
     req = Request(url, headers=headers)
@@ -22,7 +25,20 @@ def _http_get(url: str, headers: dict[str, str], timeout: float = 15.0) -> Any:
 
 def _get(path: str, params: dict[str, Any], api_key: str, transport: Callable[..., Any]) -> Any:
     url = f"{BASE_URL}/{path}?{urlencode(params)}"
-    payload = transport(url, headers={"api_key": api_key, "Accept": "application/json"}, timeout=15.0)
+    payload = None
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            payload = transport(url, headers={"api_key": api_key, "Accept": "application/json"}, timeout=15.0)
+            break
+        except HTTPError as exc:
+            # Coinalyze rate-limits (HTTP 429): back off, honouring Retry-After, then retry.
+            if exc.code != 429 or attempt >= len(RETRY_DELAYS):
+                raise
+            try:
+                wait = float((exc.headers or {}).get("Retry-After", ""))
+            except (TypeError, ValueError):
+                wait = RETRY_DELAYS[attempt]
+            _sleep(min(max(wait, RETRY_DELAYS[attempt]), 30.0))
     if not isinstance(payload, (list, dict)):
         raise ValueError(f"Coinalyze {path}: unexpected response type")
     return payload

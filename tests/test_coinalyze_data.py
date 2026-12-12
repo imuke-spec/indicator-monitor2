@@ -49,4 +49,37 @@ class CoinalyzeTests(unittest.TestCase):
         self.assertIn("open-interest",result["unavailable"])
         self.assertEqual(result["assets"]["BTC"]["features"],{})
 
+class CoinalyzeRetryTests(unittest.TestCase):
+    def test_429_is_retried_with_backoff_then_succeeds(self):
+        from urllib.error import HTTPError
+        from scripts import coinalyze_data as cz
+        calls, sleeps = [], []
+        def transport(url, headers=None, timeout=15):
+            calls.append(url)
+            if len(calls) < 3:
+                raise HTTPError(url, 429, "Too Many Requests", {}, None)
+            return []
+        old = cz._sleep
+        cz._sleep = sleeps.append
+        try:
+            self.assertEqual(cz._get("exchanges", {}, "k", transport), [])
+        finally:
+            cz._sleep = old
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(sleeps, [3.0, 8.0])
+
+    def test_persistent_429_gives_up(self):
+        from urllib.error import HTTPError
+        from scripts import coinalyze_data as cz
+        def transport(url, headers=None, timeout=15):
+            raise HTTPError(url, 429, "Too Many Requests", {}, None)
+        old = cz._sleep
+        cz._sleep = lambda s: None
+        try:
+            with self.assertRaises(HTTPError):
+                cz._get("exchanges", {}, "k", transport)
+        finally:
+            cz._sleep = old
+
+
 if __name__=="__main__": unittest.main()
