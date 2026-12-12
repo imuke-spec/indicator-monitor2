@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:57:58.912572+00:00",
+  "generated_at": "2026-12-12T09:11:43.609491+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
@@ -161,13 +161,13 @@
     }
   ],
   "public_market_data": {
-    "generated_at_utc": "2026-12-12T08:58:01.323000+00:00",
+    "generated_at_utc": "2026-12-12T09:11:39.713000+00:00",
     "source": "Binance public Spot and USD-M Futures REST market data",
     "assets": {
       "BTC": {
         "asset": "BTC",
         "symbol": "BTCUSDT",
-        "generated_at_utc": "2026-12-12T08:57:58.912000+00:00",
+        "generated_at_utc": "2026-12-12T09:11:38.216000+00:00",
         "features": {
           "spot_taker_imbalance_pct": -6.8725
         },
@@ -176,7 +176,7 @@
             "value": -6.8725,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 3478.9,
+            "age_seconds": 4298.2,
             "stale": false,
             "units": "% of base volume"
           }
@@ -196,7 +196,7 @@
       "ETH": {
         "asset": "ETH",
         "symbol": "ETHUSDT",
-        "generated_at_utc": "2026-12-12T08:57:59.836000+00:00",
+        "generated_at_utc": "2026-12-12T09:11:38.745000+00:00",
         "features": {
           "spot_taker_imbalance_pct": -0.7645
         },
@@ -205,7 +205,7 @@
             "value": -0.7645,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 3479.8,
+            "age_seconds": 4298.7,
             "stale": false,
             "units": "% of base volume"
           }
@@ -225,7 +225,7 @@
       "SOL": {
         "asset": "SOL",
         "symbol": "SOLUSDT",
-        "generated_at_utc": "2026-12-12T08:58:00.591000+00:00",
+        "generated_at_utc": "2026-12-12T09:11:39.221000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 2.2333
         },
@@ -234,7 +234,7 @@
             "value": 2.2333,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 3480.6,
+            "age_seconds": 4299.2,
             "stale": false,
             "units": "% of base volume"
           }
@@ -256,14 +256,14 @@
   },
   "coinglass_data": {
     "provider": "CoinGlass public API v4",
-    "generated_at_utc": "2026-12-12T08:58:01.323000+00:00",
+    "generated_at_utc": "2026-12-12T09:11:39.713000+00:00",
     "configured": true,
     "read_only": true,
     "assets": {
       "BTC": {
         "asset": "BTC",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T08:58:01.323000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:11:39.713000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -283,7 +283,7 @@
       "ETH": {
         "asset": "ETH",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T08:58:01.323000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:11:39.713000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -303,7 +303,7 @@
       "SOL": {
         "asset": "SOL",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T08:58:01.323000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:11:39.713000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -324,7 +324,7 @@
   },
   "blockmetric_data": {
     "provider": "Blockmetric API v1",
-    "generated_at_utc": "2026-12-12T08:58:03.017707+00:00",
+    "generated_at_utc": "2026-12-12T09:11:43.609506+00:00",
     "configured": false,
     "access_mode": "disabled",
     "request_count": 0,
@@ -378,7 +378,7 @@
   },
   "coinalyze_data": {
     "provider": "Coinalyze",
-    "generated_at_utc": "2026-12-12T08:58:03.017719+00:00",
+    "generated_at_utc": "2026-12-12T09:11:41.126392+00:00",
     "configured": true,
     "authenticated": true,
     "read_only": true,
@@ -405,9 +405,9 @@
         "symbol": "BTCUSDT.6",
         "exchange": "BYBIT",
         "features": {
-          "open_interest_usd": 3274435647.6024003,
+          "open_interest_usd": 3282358692.0415998,
           "funding_rate": 0.005265,
-          "predicted_funding_rate": 0.00194
+          "predicted_funding_rate": 0.001747
         },
         "histories": {
           "liquidation_history_4h": [
@@ -438,8 +438,8 @@
             },
             {
               "t": 1797062400,
-              "l": 9982.055999999999,
-              "s": 47.5336
+              "l": 10010.007,
+              "s": 282901.8645
             }
           ],
           "long_short_ratio_history_4h": [
@@ -482,9 +482,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797065883052,
-          "funding_rate": 1797065881569,
-          "predicted_funding_rate": 1797065883440
+          "open_interest_usd": 1797066703572,
+          "funding_rate": 1797066700448,
+          "predicted_funding_rate": 1797066703915
         },
         "unavailable": {},
         "limitations": [
@@ -515,9 +515,9 @@
         "symbol": "ETHUSDT.6",
         "exchange": "BYBIT",
         "features": {
-          "open_interest_usd": 1064814062.3244,
+          "open_interest_usd": 1065668883.3884,
           "funding_rate": 0.001577,
-          "predicted_funding_rate": 0.003291
+          "predicted_funding_rate": 0.004404
         },
         "histories": {
           "liquidation_history_4h": [
@@ -548,8 +548,8 @@
             },
             {
               "t": 1797062400,
-              "l": 190.1133,
-              "s": 0
+              "l": 190.5202,
+              "s": 38602.323599999996
             }
           ],
           "long_short_ratio_history_4h": [
@@ -592,9 +592,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797065883094,
-          "funding_rate": 1797065881821,
-          "predicted_funding_rate": 1797065883524
+          "open_interest_usd": 1797066703554,
+          "funding_rate": 1797066700700,
+          "predicted_funding_rate": 1797066703879
         },
         "unavailable": {},
         "limitations": [
@@ -625,9 +625,9 @@
         "symbol": "SOLUSDT_PERP.A",
         "exchange": "BINANCE",
         "features": {
-          "open_interest_usd": 578865941.115,
+          "open_interest_usd": 579936436.3859999,
           "funding_rate": 0.003311,
-          "predicted_funding_rate": 0.004548
+          "predicted_funding_rate": 0.005046
         },
         "histories": {
           "liquidation_history_4h": [
@@ -658,8 +658,8 @@
             },
             {
               "t": 1797062400,
-              "l": 6827.782500000001,
-              "s": 2524.83
+              "l": 11535.417000000001,
+              "s": 3886.248
             }
           ],
           "long_short_ratio_history_4h": [
@@ -702,9 +702,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797065883634,
-          "funding_rate": 1797065881582,
-          "predicted_funding_rate": 1797065883560
+          "open_interest_usd": 1797066701739,
+          "funding_rate": 1797066698259,
+          "predicted_funding_rate": 1797066702237
         },
         "unavailable": {},
         "limitations": [
@@ -719,6 +719,179 @@
     "request_count": 7,
     "market_catalogue_count": 5712,
     "attribution": "Data by Coinalyze \u00b7 https://coinalyze.net/"
+  },
+  "shadow_signals": {
+    "generated_at_utc": "2026-12-12T09:11:43.609524+00:00",
+    "mode": "shadow_only",
+    "scores_influenced": false,
+    "assets": {
+      "BTC": {
+        "accumulation": {
+          "status": "INSUFFICIENT DATA",
+          "direction": "unavailable",
+          "evidence": [],
+          "missing": [
+            "Timestamped exchange-flow / labelled whale evidence"
+          ],
+          "coverage": 0,
+          "required_coverage": 1,
+          "notes": []
+        },
+        "squeeze": {
+          "status": "POSITIONING WATCH",
+          "direction": "Long-liquidation risk elevated; short-squeeze risk comparatively lower",
+          "evidence": [
+            "Selected venue long/short ratio is 2.26:1, indicating crowded long positioning.",
+            "Selected venue funding is 0.005265 in provider decimal units.",
+            "Recent same-venue 4h liquidation observations exist; these are realised liquidations, not future liquidation levels."
+          ],
+          "missing": [],
+          "coverage": 3,
+          "required_coverage": 2,
+          "notes": [
+            "One selected perpetual market only; not a whole-market aggregate.",
+            "Long/short ratios describe account positioning, not leverage or notional exposure."
+          ]
+        },
+        "reversal": {
+          "status": "EARLY DIVERGENCE WATCH",
+          "direction": "bearish divergence watch",
+          "evidence": [
+            "Fresh spot taker imbalance proxy: -6.87% of base volume.",
+            "Completed 4h-candle 24h price momentum: +2.62%.",
+            "4h RSI(14): 48.7."
+          ],
+          "missing": [],
+          "coverage": 3,
+          "required_coverage": 3,
+          "notes": [
+            "Spot taker imbalance is a Binance-local proxy, not whole-market CVD.",
+            "Divergence is speculative and requires price-structure confirmation."
+          ]
+        },
+        "data_quality": {
+          "coinalyze_market": "BTCUSDT.6",
+          "coinalyze_exchange": "BYBIT",
+          "coinalyze_funding_age_minutes": 0.1,
+          "coinalyze_long_short_age_minutes": 71.7,
+          "spot_taker_age_minutes": 71.6,
+          "coinalyze_configured": true,
+          "spot_taker_available": true,
+          "coinglass_configured": true
+        }
+      },
+      "ETH": {
+        "accumulation": {
+          "status": "INSUFFICIENT DATA",
+          "direction": "unavailable",
+          "evidence": [],
+          "missing": [
+            "Timestamped exchange-flow / labelled whale evidence"
+          ],
+          "coverage": 0,
+          "required_coverage": 1,
+          "notes": []
+        },
+        "squeeze": {
+          "status": "POSITIONING WATCH",
+          "direction": "Long-liquidation risk elevated; short-squeeze risk comparatively lower",
+          "evidence": [
+            "Selected venue long/short ratio is 2.88:1, indicating crowded long positioning.",
+            "Selected venue funding is 0.001577 in provider decimal units.",
+            "Recent same-venue 4h liquidation observations exist; these are realised liquidations, not future liquidation levels."
+          ],
+          "missing": [],
+          "coverage": 3,
+          "required_coverage": 2,
+          "notes": [
+            "One selected perpetual market only; not a whole-market aggregate.",
+            "Long/short ratios describe account positioning, not leverage or notional exposure."
+          ]
+        },
+        "reversal": {
+          "status": "EARLY DIVERGENCE WATCH",
+          "direction": "bearish divergence watch",
+          "evidence": [
+            "Fresh spot taker imbalance proxy: -0.76% of base volume.",
+            "Completed 4h-candle 24h price momentum: +1.83%.",
+            "4h RSI(14): 50.1."
+          ],
+          "missing": [],
+          "coverage": 3,
+          "required_coverage": 3,
+          "notes": [
+            "Spot taker imbalance is a Binance-local proxy, not whole-market CVD.",
+            "Divergence is speculative and requires price-structure confirmation."
+          ]
+        },
+        "data_quality": {
+          "coinalyze_market": "ETHUSDT.6",
+          "coinalyze_exchange": "BYBIT",
+          "coinalyze_funding_age_minutes": 0.0,
+          "coinalyze_long_short_age_minutes": 71.7,
+          "spot_taker_age_minutes": 71.6,
+          "coinalyze_configured": true,
+          "spot_taker_available": true,
+          "coinglass_configured": true
+        }
+      },
+      "SOL": {
+        "accumulation": {
+          "status": "INSUFFICIENT DATA",
+          "direction": "unavailable",
+          "evidence": [],
+          "missing": [
+            "Timestamped exchange-flow / labelled whale evidence"
+          ],
+          "coverage": 0,
+          "required_coverage": 1,
+          "notes": []
+        },
+        "squeeze": {
+          "status": "POSITIONING WATCH",
+          "direction": "Long-liquidation risk elevated; short-squeeze risk comparatively lower",
+          "evidence": [
+            "Selected venue long/short ratio is 3.27:1, indicating crowded long positioning.",
+            "Selected venue funding is 0.003311 in provider decimal units.",
+            "Recent same-venue 4h liquidation observations exist; these are realised liquidations, not future liquidation levels."
+          ],
+          "missing": [],
+          "coverage": 3,
+          "required_coverage": 2,
+          "notes": [
+            "One selected perpetual market only; not a whole-market aggregate.",
+            "Long/short ratios describe account positioning, not leverage or notional exposure."
+          ]
+        },
+        "reversal": {
+          "status": "EARLY DIVERGENCE WATCH",
+          "direction": "mixed",
+          "evidence": [
+            "Fresh spot taker imbalance proxy: +2.23% of base volume.",
+            "Completed 4h-candle 24h price momentum: +2.12%.",
+            "4h RSI(14): 43.8."
+          ],
+          "missing": [],
+          "coverage": 3,
+          "required_coverage": 3,
+          "notes": [
+            "Spot taker imbalance is a Binance-local proxy, not whole-market CVD.",
+            "Divergence is speculative and requires price-structure confirmation."
+          ]
+        },
+        "data_quality": {
+          "coinalyze_market": "SOLUSDT_PERP.A",
+          "coinalyze_exchange": "BINANCE",
+          "coinalyze_funding_age_minutes": 0.1,
+          "coinalyze_long_short_age_minutes": 71.7,
+          "spot_taker_age_minutes": 71.7,
+          "coinalyze_configured": true,
+          "spot_taker_available": true,
+          "coinglass_configured": true
+        }
+      }
+    },
+    "method_note": "Evidence coverage is not predictive confidence. Exploratory signals are excluded from all existing scores."
   },
   "errors": [],
   "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
