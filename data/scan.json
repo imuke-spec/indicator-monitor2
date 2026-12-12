@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-12T01:37:42.712751+00:00",
+  "generated_at": "2026-12-12T06:01:00.124341+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
     {
       "asset": "BTC",
       "symbol": "BTCUSDT",
-      "price_usd": 47408.8,
-      "score": 23,
+      "price_usd": 47434.0,
+      "score": 24,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 31.93,
-      "momentum_24h_pct": 1.706,
-      "relative_volume": 0.542,
-      "ema20": 47455.6960634,
-      "ema50": 49542.45455992,
+      "rsi14": 48.53,
+      "momentum_24h_pct": 1.76,
+      "relative_volume": 0.961,
+      "ema20": 47458.0960634,
+      "ema50": 49543.44279522,
       "atr14": 1003.91428571,
-      "atr_reference_below_price": 45400.97142857,
+      "atr_reference_below_price": 45426.17142857,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": 3.411,
-          "short_reference": -3.411,
+          "long_reference": 3.52,
+          "short_reference": -3.52,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": 5.117,
-          "short_reference": -5.117,
+          "long_reference": 5.279,
+          "short_reference": -5.279,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -35,8 +35,8 @@
         "reason": "At least 5% below the 20-day high; RSI is improving and price closed higher.",
         "tranche": "Dip tranche",
         "daily_close_usd": 46932.7,
-        "rsi14_daily": 28.12,
-        "rsi14_previous": 27.37,
+        "rsi14_daily": 30.36,
+        "rsi14_previous": 30.18,
         "ema20_daily": 53608.28955523,
         "drawdown_from_20d_high_pct": -23.33,
         "macd_bullish": false,
@@ -78,27 +78,27 @@
     {
       "asset": "ETH",
       "symbol": "ETHUSDT",
-      "price_usd": 1456.48,
+      "price_usd": 1456.73,
       "score": 45,
       "signal": "NO CLEAR EDGE",
-      "rsi14": 40.21,
-      "momentum_24h_pct": 0.575,
-      "relative_volume": 0.227,
-      "ema20": 1455.57166528,
-      "ema50": 1490.41377217,
+      "rsi14": 49.68,
+      "momentum_24h_pct": 0.592,
+      "relative_volume": 0.376,
+      "ema20": 1455.59547481,
+      "ema50": 1490.4235761,
       "atr14": 31.33785714,
-      "atr_reference_below_price": 1393.80428571,
+      "atr_reference_below_price": 1394.05428571,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": 1.15,
-          "short_reference": -1.15,
+          "long_reference": 1.185,
+          "short_reference": -1.185,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": 1.726,
-          "short_reference": -1.726,
+          "long_reference": 1.777,
+          "short_reference": -1.777,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -107,8 +107,8 @@
         "reason": "At least 5% below the 20-day high; RSI is improving and price closed higher.",
         "tranche": "Dip tranche",
         "daily_close_usd": 1448.8,
-        "rsi14_daily": 33.44,
-        "rsi14_previous": 32.01,
+        "rsi14_daily": 33.75,
+        "rsi14_previous": 33.65,
         "ema20_daily": 1576.43793592,
         "drawdown_from_20d_high_pct": -15.84,
         "macd_bullish": true,
@@ -120,27 +120,27 @@
     {
       "asset": "SOL",
       "symbol": "SOLUSDT",
-      "price_usd": 57.57,
+      "price_usd": 57.66,
       "score": 19,
       "signal": "BEARISH CANDIDATE",
-      "rsi14": 30.77,
-      "momentum_24h_pct": -0.639,
-      "relative_volume": 0.344,
-      "ema20": 58.6871315,
-      "ema50": 61.49977604,
+      "rsi14": 42.98,
+      "momentum_24h_pct": -0.483,
+      "relative_volume": 0.613,
+      "ema20": 58.69570293,
+      "ema50": 61.50330546,
       "atr14": 1.37142857,
-      "atr_reference_below_price": 54.82714286,
+      "atr_reference_below_price": 54.91714286,
       "leverage_scenarios": [
         {
           "multiple": 2,
-          "long_reference": -1.277,
-          "short_reference": 1.277,
+          "long_reference": -0.967,
+          "short_reference": 0.967,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         },
         {
           "multiple": 3,
-          "long_reference": -1.916,
-          "short_reference": 1.916,
+          "long_reference": -1.45,
+          "short_reference": 1.45,
           "warning": "Simple 7-candle spot-return multiplication; excludes compounding, fees, funding, slippage, liquidation and vault mechanics."
         }
       ],
@@ -149,8 +149,8 @@
         "reason": "No completed-daily-candle accumulation trigger is active.",
         "tranche": "Keep reserve",
         "daily_close_usd": 57.29,
-        "rsi14_daily": 28.93,
-        "rsi14_previous": 30.9,
+        "rsi14_daily": 31.08,
+        "rsi14_previous": 31.72,
         "ema20_daily": 65.57832831,
         "drawdown_from_20d_high_pct": -20.96,
         "macd_bullish": false,
@@ -160,6 +160,168 @@
       "candle_close_time_utc_ms": 1797048000000
     }
   ],
+  "public_market_data": {
+    "generated_at_utc": "2026-12-12T06:01:01.540000+00:00",
+    "source": "Binance public Spot and USD-M Futures REST market data",
+    "assets": {
+      "BTC": {
+        "asset": "BTC",
+        "symbol": "BTCUSDT",
+        "generated_at_utc": "2026-12-12T06:01:00.124000+00:00",
+        "features": {
+          "spot_taker_imbalance_pct": -4.1628
+        },
+        "observations": {
+          "spot_taker_imbalance_pct": {
+            "value": -4.1628,
+            "source": "Binance Spot klines (last 24h, completed 4h bars)",
+            "observed_at_utc": "2026-12-12T03:59:59.999000+00:00",
+            "age_seconds": 7260.1,
+            "stale": false,
+            "units": "% of base volume"
+          }
+        },
+        "unavailable": {
+          "funding_rate_pct": "HTTP Error 451: ",
+          "open_interest_change_pct": "HTTP Error 451: "
+        },
+        "coverage": "1/3 public Binance feature families fresh",
+        "limitations": [
+          "Spot taker imbalance is an exchange-local aggressor-flow proxy, not whole-market CVD.",
+          "Open interest is context, not directional evidence by itself.",
+          "Exchange netflow, whale accumulation and liquidation totals are not supplied by this adapter.",
+          "Funding is a snapshot; it is not a forecast of the next funding payment."
+        ]
+      },
+      "ETH": {
+        "asset": "ETH",
+        "symbol": "ETHUSDT",
+        "generated_at_utc": "2026-12-12T06:01:00.632000+00:00",
+        "features": {
+          "spot_taker_imbalance_pct": -2.2785
+        },
+        "observations": {
+          "spot_taker_imbalance_pct": {
+            "value": -2.2785,
+            "source": "Binance Spot klines (last 24h, completed 4h bars)",
+            "observed_at_utc": "2026-12-12T03:59:59.999000+00:00",
+            "age_seconds": 7260.6,
+            "stale": false,
+            "units": "% of base volume"
+          }
+        },
+        "unavailable": {
+          "funding_rate_pct": "HTTP Error 451: ",
+          "open_interest_change_pct": "HTTP Error 451: "
+        },
+        "coverage": "1/3 public Binance feature families fresh",
+        "limitations": [
+          "Spot taker imbalance is an exchange-local aggressor-flow proxy, not whole-market CVD.",
+          "Open interest is context, not directional evidence by itself.",
+          "Exchange netflow, whale accumulation and liquidation totals are not supplied by this adapter.",
+          "Funding is a snapshot; it is not a forecast of the next funding payment."
+        ]
+      },
+      "SOL": {
+        "asset": "SOL",
+        "symbol": "SOLUSDT",
+        "generated_at_utc": "2026-12-12T06:01:01.083000+00:00",
+        "features": {
+          "spot_taker_imbalance_pct": 2.798
+        },
+        "observations": {
+          "spot_taker_imbalance_pct": {
+            "value": 2.798,
+            "source": "Binance Spot klines (last 24h, completed 4h bars)",
+            "observed_at_utc": "2026-12-12T03:59:59.999000+00:00",
+            "age_seconds": 7261.1,
+            "stale": false,
+            "units": "% of base volume"
+          }
+        },
+        "unavailable": {
+          "funding_rate_pct": "HTTP Error 451: ",
+          "open_interest_change_pct": "HTTP Error 451: "
+        },
+        "coverage": "1/3 public Binance feature families fresh",
+        "limitations": [
+          "Spot taker imbalance is an exchange-local aggressor-flow proxy, not whole-market CVD.",
+          "Open interest is context, not directional evidence by itself.",
+          "Exchange netflow, whale accumulation and liquidation totals are not supplied by this adapter.",
+          "Funding is a snapshot; it is not a forecast of the next funding payment."
+        ]
+      }
+    },
+    "read_only": true
+  },
+  "coinglass_data": {
+    "provider": "CoinGlass public API v4",
+    "generated_at_utc": "2026-12-12T06:01:01.540000+00:00",
+    "configured": true,
+    "read_only": true,
+    "assets": {
+      "BTC": {
+        "asset": "BTC",
+        "configured": true,
+        "retrieved_at_utc": "2026-12-12T06:01:01.540000+00:00",
+        "features": {},
+        "observations": {},
+        "unavailable": {
+          "liquidations_4h": "CoinGlass returned an unsuccessful or unexpected response",
+          "exchange_netflow_1d": "CoinGlass returned an unsuccessful or unexpected response",
+          "whale_transfers_24h": "CoinGlass returned an unsuccessful or unexpected response"
+        },
+        "whale_transfers": [],
+        "limitations": [
+          "Exchange balance change sums only the provider's labelled exchange set; it is not total network netflow.",
+          "Exchange balance endpoint refreshes hourly and does not return a source timestamp; retrieval time is not observation time.",
+          "Large transfers are not proof of buying, selling or accumulation; internal exchange and custodian transfers can mislead.",
+          "Only explicitly labelled exchange endpoints are classified as exchange inflow/outflow; unknown labels remain unclassified.",
+          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze."
+        ]
+      },
+      "ETH": {
+        "asset": "ETH",
+        "configured": true,
+        "retrieved_at_utc": "2026-12-12T06:01:01.540000+00:00",
+        "features": {},
+        "observations": {},
+        "unavailable": {
+          "liquidations_4h": "CoinGlass returned an unsuccessful or unexpected response",
+          "exchange_netflow_1d": "CoinGlass returned an unsuccessful or unexpected response",
+          "whale_transfers_24h": "CoinGlass returned an unsuccessful or unexpected response"
+        },
+        "whale_transfers": [],
+        "limitations": [
+          "Exchange balance change sums only the provider's labelled exchange set; it is not total network netflow.",
+          "Exchange balance endpoint refreshes hourly and does not return a source timestamp; retrieval time is not observation time.",
+          "Large transfers are not proof of buying, selling or accumulation; internal exchange and custodian transfers can mislead.",
+          "Only explicitly labelled exchange endpoints are classified as exchange inflow/outflow; unknown labels remain unclassified.",
+          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze."
+        ]
+      },
+      "SOL": {
+        "asset": "SOL",
+        "configured": true,
+        "retrieved_at_utc": "2026-12-12T06:01:01.540000+00:00",
+        "features": {},
+        "observations": {},
+        "unavailable": {
+          "liquidations_4h": "CoinGlass returned an unsuccessful or unexpected response",
+          "exchange_netflow_1d": "CoinGlass exchange-balance documentation does not currently list SOL as a supported symbol.",
+          "whale_transfers_24h": "CoinGlass returned an unsuccessful or unexpected response"
+        },
+        "whale_transfers": [],
+        "limitations": [
+          "Exchange balance change sums only the provider's labelled exchange set; it is not total network netflow.",
+          "Exchange balance endpoint refreshes hourly and does not return a source timestamp; retrieval time is not observation time.",
+          "Large transfers are not proof of buying, selling or accumulation; internal exchange and custodian transfers can mislead.",
+          "Only explicitly labelled exchange endpoints are classified as exchange inflow/outflow; unknown labels remain unclassified.",
+          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze."
+        ]
+      }
+    }
+  },
   "errors": [],
   "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
   "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."
