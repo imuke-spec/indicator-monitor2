@@ -61,6 +61,32 @@ def _choose_markets(rows: Any, exchanges: Any = None) -> dict[str, dict[str, Any
             and str(row.get("margined", "")).upper() in ("STABLE", "USDT", "USDC")):
             selected[asset] = {**row, "exchange_code": code, "exchange": exchange_name}
     return selected
+
+def _all_supported_markets(rows: Any, exchanges: Any = None) -> dict[str, list[dict[str, Any]]]:
+    """Return every supported stable-margined perpetual, grouped by base asset."""
+    if not isinstance(rows, list):
+        raise ValueError("Coinalyze future-markets response is not a list")
+    names = {str(x.get("code", "")).upper(): str(x.get("name", "")).upper()
+             for x in (exchanges or []) if isinstance(x, dict) and x.get("code") and x.get("name")}
+    result = {asset: [] for asset in ASSETS}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        asset = str(row.get("base_asset", "")).upper()
+        code = str(row.get("exchange", "")).upper()
+        venue = names.get(code, code)
+        if (asset in result and venue in EXCHANGE_PRIORITY
+            and row.get("is_perpetual") is True
+            and str(row.get("quote_asset", "")).upper() in ("USDT", "USDC")
+            and str(row.get("margined", "")).upper() in ("STABLE", "USDT", "USDC")):
+            result[asset].append({**row, "exchange_code": code, "exchange": venue})
+    for asset in result:
+        result[asset].sort(key=lambda x: (EXCHANGE_PRIORITY.index(x["exchange"]), str(x.get("symbol", ""))))
+        # Keep one canonical stable-margined contract per venue, not every quote variant.
+        seen = set()
+        result[asset] = [row for row in result[asset] if not (row["exchange"] in seen or seen.add(row["exchange"]))]
+    return result
+
 def _by_symbol(rows: Any) -> dict[str, dict[str, Any]]:
     if not isinstance(rows, list):
         raise ValueError("Coinalyze endpoint response is not a list")
@@ -87,13 +113,18 @@ def fetch_coinalyze_snapshots(now_utc: str | None = None,
         result["request_count"] += 1
         markets = _get("future-markets", {}, api_key, transport)
         result["request_count"] += 1
-        selected = _choose_markets(markets, exchanges)
+        all_markets = _all_supported_markets(markets, exchanges)
+        selected = {asset: rows[0] for asset, rows in all_markets.items() if rows}
         result["authenticated"] = True
         result["market_catalogue_count"] = len(markets)
+        result["venue_market_counts"] = {asset: len(rows) for asset, rows in all_markets.items()}
     except Exception as exc:
         result["unavailable"]["future_markets"] = str(exc)
         selected = {}
-    symbols = [selected[a]["symbol"] for a in ASSETS if a in selected]
+        all_markets = {asset: [] for asset in ASSETS}
+    symbols = list(dict.fromkeys(
+        market["symbol"] for asset in ASSETS for market in all_markets.get(asset, [])
+    ))
     def fetch(path: str, params: dict[str, Any]) -> dict[str, dict[str, Any]]:
         try:
             rows = _get(path, params, api_key, transport)
@@ -137,18 +168,44 @@ def fetch_coinalyze_snapshots(now_utc: str | None = None,
                 histories[key] = row.get("history", [])
         for endpoint, error in endpoint_errors.items():
             result["assets"].setdefault(asset, {})
+        venue_rows = []
+        for venue_market in all_markets.get(asset, []):
+            venue_symbol = venue_market["symbol"]
+            venue_features = {}
+            venue_updates = {}
+            for key, mapping in (("open_interest_usd", oi), ("funding_rate", funding),
+                                 ("predicted_funding_rate", predicted)):
+                observation = mapping.get(venue_symbol)
+                if observation:
+                    number = _finite(observation.get("value"))
+                    if number is not None:
+                        venue_features[key] = number
+                    venue_updates[key] = observation.get("update")
+            venue_histories = {}
+            for key, mapping in (("liquidation_history_4h", liqs),
+                                 ("long_short_ratio_history_4h", ls)):
+                observation = mapping.get(venue_symbol)
+                if observation:
+                    venue_histories[key] = observation.get("history", [])
+            venue_rows.append({
+                "exchange": venue_market["exchange"], "symbol": venue_symbol,
+                "features": venue_features, "histories": venue_histories,
+                "source_updates": venue_updates
+            })
         result["assets"][asset] = {
             "asset": asset, "available": bool(market), "market": market,
             "symbol": symbol, "exchange": market.get("exchange") if market else None,
             "features": features, "histories": histories, "source_updates": source_updates,
+            "venues": venue_rows,
             "unavailable": {
                 **({"market": "No supported stable-margined perpetual found in Binance/Bybit/OKX catalogue."} if not market else {}),
                 **{endpoint: error for endpoint, error in endpoint_errors.items()}
             },
             "limitations": [
-                "One selected perpetual market per asset, not a whole-market aggregate.",
+                "One canonical stable-margined perpetual contract per supported venue and asset; not a whole-market aggregate.",
                 "Open interest converted to USD where supported; funding rates retain provider units (decimal rate).",
                 "Liquidation history fields and long/short ratio fields are preserved as supplied; do not assume venue-wide completeness.",
+                "Venue rows are independent perpetual contracts; compare only like-for-like fields and timestamps.",
                 "No Coinalyze fields are used in strategy scores until venue coverage and field semantics are validated."
             ]
         }
