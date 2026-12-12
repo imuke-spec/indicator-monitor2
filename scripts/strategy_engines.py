@@ -1,8 +1,7 @@
 """Transparent, read-only strategy scanners for Indicator Monitor 2.
 
-These functions score supplied, timestamped features. They do not fetch data,
-place orders, or infer missing observations. Feature values must be calculated
-by trusted adapters and carry source provenance at the integration layer.
+These functions score supplied features. They do not fetch data or place orders.
+Missing or invalid observations remain unavailable rather than becoming zero.
 """
 from __future__ import annotations
 
@@ -46,8 +45,8 @@ def _finite(value: Any) -> float | None:
     return number
 
 
-def _clamp(value: float, low: float = -1.0, high: float = 1.0) -> float:
-    return max(low, min(high, value))
+def _clamp(value: float) -> float:
+    return max(-1.0, min(1.0, value))
 
 
 def _feature_points(value: Any, transform) -> float | None:
@@ -60,12 +59,12 @@ def _result(name: str, components: Mapping[str, float | None],
     observed = [(key, value) for key, value in components.items() if value is not None]
     missing = tuple(key for key, value in components.items() if value is None)
     if len(observed) < required:
-        return StrategyResult(name, None, "unavailable", len(observed), required,
-                              (), missing, notes + ("Insufficient independent feature coverage; no score published.",))
-    # Positive values support bullish opportunity; negative values support bearish.
+        return StrategyResult(
+            name, None, "unavailable", len(observed), required, (), missing,
+            notes + ("Insufficient feature coverage; no score published.",)
+        )
     signed_mean = sum(value for _, value in observed) / len(observed)
     intensity = sum(abs(value) for _, value in observed) / len(observed)
-    # Score expresses strength of the opportunity, while bias carries direction.
     score = round(intensity * 100.0, 2)
     if abs(signed_mean) < 0.15:
         bias = "mixed"
@@ -77,90 +76,95 @@ def _result(name: str, components: Mapping[str, float | None],
 
 
 def accumulation_score(features: Mapping[str, Any]) -> StrategyResult:
-    """Score evidence consistent with accumulation/distribution.
+    """Score accumulation/distribution evidence.
 
-    Expected features:
-      exchange_netflow_z: negative means net exchange outflow (bullish proxy)
-      whale_net_accumulation_z: positive means large-holder accumulation
-      spot_cvd_change_pct: positive means aggressive spot buying
-      higher_lows: boolean/0-1 structure confirmation
-    Spot relative volume is contextual confirmation and is deliberately not
-    assigned a directional vote.
+    Inputs: exchange_netflow_z (negative = outflow), whale_net_accumulation_z
+    (positive = accumulation), spot_cvd_change_pct (positive = aggressive
+    buying), higher_lows (1 = higher-low structure, 0 = absent).
+    Volume is contextual confirmation and does not vote on direction.
     """
-    netflow = _feature_points(features.get("exchange_netflow_z"),
-                              lambda x: -x / 2.0)
-    whale = _feature_points(features.get("whale_net_accumulation_z"),
-                            lambda x: x / 2.0)
-    cvd = _feature_points(features.get("spot_cvd_change_pct"),
-                          lambda x: x / 2.0)
-     structure_raw = _finite(features.get("higher_lows"))
-    structure = None if structure_raw is None else _clamp(2 * structure_raw - 1)
-    return _result("accumulation", {
-        "exchange_netflow_z": netflow,
-        "whale_net_accumulation_z": whale,
-        "spot_cvd_change_pct": cvd,
-         "higher_lows": structure,
-    }, 3, ("Exchange outflow is a proxy, not proof of cold-storage accumulation.",
-           "Whale labels and entity clustering depend on provider methodology."))
+    netflow = _feature_points(features.get("exchange_netflow_z"), lambda x: -x / 2.0)
+    whale = _feature_points(features.get("whale_net_accumulation_z"), lambda x: x / 2.0)
+    cvd = _feature_points(features.get("spot_cvd_change_pct"), lambda x: x / 2.0)
+    structure_raw = _finite(features.get("higher_lows"))
+    structure = None if structure_raw is None else _clamp(2.0 * structure_raw - 1.0)
+    return _result(
+        "accumulation",
+        {
+            "exchange_netflow_z": netflow,
+            "whale_net_accumulation_z": whale,
+            "spot_cvd_change_pct": cvd,
+            "higher_lows": structure,
+        },
+        3,
+        (
+            "Exchange outflow is a proxy, not proof of cold-storage accumulation.",
+            "Whale labels and entity clustering depend on provider methodology.",
+        ),
+    )
 
 
 def squeeze_score(features: Mapping[str, Any]) -> StrategyResult:
-    """Score squeeze potential from crowding, OI, liquidations and price confirmation.
+    """Score squeeze potential using crowding, liquidation and price evidence.
 
-    Expected features:
-      funding_rate_pct: positive crowded longs; negative crowded shorts
-      long_liquidation_usd, short_liquidation_usd: same-window liquidation values
-      price_breakout_atr: signed distance beyond a defined range in ATR units
-    Open-interest expansion and volume are context/confirmation only; they
-    do not cast a directional vote in this score.
+    Inputs: funding_rate_pct (positive = crowded longs, negative = crowded
+    shorts), long_liquidation_usd and short_liquidation_usd from the same
+    window, and signed price_breakout_atr. Open interest and volume are
+    context/confirmation only; they do not vote on direction.
     """
-    funding = _feature_points(features.get("funding_rate_pct"),
-                              lambda x: -x / 0.03)
-     long_liq = _finite(features.get("long_liquidation_usd"))
+    funding = _feature_points(features.get("funding_rate_pct"), lambda x: -x / 0.03)
+    long_liq = _finite(features.get("long_liquidation_usd"))
     short_liq = _finite(features.get("short_liquidation_usd"))
     liquidation = None
     if long_liq is not None and short_liq is not None and min(long_liq, short_liq) >= 0:
         total = long_liq + short_liq
         liquidation = 0.0 if total == 0 else _clamp((short_liq - long_liq) / total)
-    breakout = _feature_points(features.get("price_breakout_atr"),
-                               lambda x: x / 1.5)
-     return _result("squeeze", {
-        "funding_rate_pct": funding,
-        "liquidation_imbalance": liquidation,
-        "price_breakout_atr": breakout,
-    }, 3, ("Funding is interpreted contrarily: positive funding leans bearish; negative leans bullish.",
-           "Liquidation imbalance is directional context, not a standalone squeeze trigger.",
-           "OI expansion alone is not directional; combine with price and liquidation evidence."))
+    breakout = _feature_points(features.get("price_breakout_atr"), lambda x: x / 1.5)
+    return _result(
+        "squeeze",
+        {
+            "funding_rate_pct": funding,
+            "liquidation_imbalance": liquidation,
+            "price_breakout_atr": breakout,
+        },
+        3,
+        (
+            "Funding is interpreted contrarily: positive funding leans bearish; negative leans bullish.",
+            "Liquidation imbalance is directional context, not a standalone squeeze trigger.",
+            "Open-interest expansion alone is not directional.",
+        ),
+    )
 
 
 def reversal_score(features: Mapping[str, Any]) -> StrategyResult:
     """Score early reversal evidence across momentum and market structure.
 
-    Expected features:
-      rsi_change: RSI-point change over a fixed, documented lookback
-      macd_histogram_change_pct: signed change scaled by adapter to percent
-      price_change_pct: signed return over matching lookback
-      reclaim_ema20: boolean/0-1 close reclaim
-      divergence: +1 bullish divergence, -1 bearish divergence, 0 none
-    Volume impulse is contextual confirmation and is not directional.
+    Inputs: rsi_change (RSI points), macd_histogram_change_pct, price_change_pct,
+    reclaim_ema20 (1 = reclaimed, 0 = not reclaimed), and divergence
+    (+1 bullish, -1 bearish, 0 none). Volume is contextual, not directional.
     """
     rsi = _feature_points(features.get("rsi_change"), lambda x: x / 10.0)
-    macd = _feature_points(features.get("macd_histogram_change_pct"),
-                           lambda x: x / 2.0)
-    price = _feature_points(features.get("price_change_pct"),
-                            lambda x: x / 2.0)
+    macd = _feature_points(features.get("macd_histogram_change_pct"), lambda x: x / 2.0)
+    price = _feature_points(features.get("price_change_pct"), lambda x: x / 2.0)
     reclaim_raw = _finite(features.get("reclaim_ema20"))
-    reclaim = None if reclaim_raw is None else _clamp(2 * reclaim_raw - 1)
-     divergence_raw = _finite(features.get("divergence"))
+    reclaim = None if reclaim_raw is None else _clamp(2.0 * reclaim_raw - 1.0)
+    divergence_raw = _finite(features.get("divergence"))
     divergence = None if divergence_raw is None else _clamp(divergence_raw)
-    return _result("reversal", {
-        "rsi_change": rsi,
-        "macd_histogram_change_pct": macd,
-        "price_change_pct": price,
-        "reclaim_ema20": reclaim,
-        "divergence": divergence,
-    }, 3, ("Feature lookbacks and units must be consistent across assets and runs.",
-           "A reversal score does not establish that a new trend has been confirmed."))
+    return _result(
+        "reversal",
+        {
+            "rsi_change": rsi,
+            "macd_histogram_change_pct": macd,
+            "price_change_pct": price,
+            "reclaim_ema20": reclaim,
+            "divergence": divergence,
+        },
+        3,
+        (
+            "Feature lookbacks and units must be consistent across assets and runs.",
+            "A reversal score does not establish that a new trend has been confirmed.",
+        ),
+    )
 
 
 def combine_strategies(results: Mapping[str, StrategyResult]) -> dict[str, Any]:
