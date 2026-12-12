@@ -10,6 +10,8 @@ on:
       - "scripts/public_market_data.py"
       - "scripts/coinglass_data.py"
       - "scripts/blockmetric_data.py"
+      - "scripts/coinalyze_data.py"
+      - "tests/test_coinalyze_data.py"
       - "index.html"
       - "tests/**"
       - "docs/**"
@@ -43,6 +45,26 @@ jobs:
           python-version: "3.12"
       - name: Run deterministic unit tests
         run: python -m unittest discover -s tests -v
+      - name: Check Coinalyze API key without exposing it
+        if: github.event_name == 'pull_request'
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          key = os.getenv("COINALYZE_API_KEY")
+          if not key:
+              print("COINALYZE_API_KEY_MISSING")
+          else:
+              req = urllib.request.Request("https://api.coinalyze.net/v1/assets", headers={"api_key": key, "Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      data = json.loads(response.read().decode())
+                      print(f"COINALYZE_API_KEY_VALID assets_returned={len(data) if isinstance(data, list) else 0}")
+              except Exception as exc:
+                  print(f"COINALYZE_API_KEY_CHECK_FAILED {type(exc).__name__}: {exc}")
+                  raise SystemExit(1)
+          PY
       - name: Validate dashboard JavaScript syntax
         run: |
           python - <<'PY'
