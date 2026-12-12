@@ -3,6 +3,8 @@
 import json, math, os, urllib.request
 from datetime import datetime, timezone
 
+from scripts.intelligence_primitives import completed_candles, validate_candles
+
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
 BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
 
@@ -15,10 +17,28 @@ def get_candles(symbol, interval=240):
     if payload.get("error"):
         raise RuntimeError(f"Kraken API error for {symbol}: {payload['error']}")
     series = next((value for key, value in payload["result"].items() if key != "last"), [])
-    if len(series) < 60:
-        raise RuntimeError(f"Insufficient candles for {symbol}: received {len(series)}")
-    return [{"open_time": int(x[0])*1000, "high": float(x[2]), "low": float(x[3]),
-             "close": float(x[4]), "volume": float(x[6])} for x in series]
+    rows = [{
+        "open_time": int(x[0]) * 1000,
+        "open": float(x[1]),
+        "high": float(x[2]),
+        "low": float(x[3]),
+        "close": float(x[4]),
+        "volume": float(x[6]),
+    } for x in series]
+    checked = validate_candles(rows)
+    if checked.rejected:
+        raise RuntimeError(
+            f"Rejected {checked.rejected} invalid/duplicate/out-of-order candles for {symbol}"
+        )
+    interval_ms = interval * 60 * 1000
+    completed = completed_candles(
+        checked.valid, interval_ms, int(datetime.now(timezone.utc).timestamp() * 1000)
+    )
+    if len(completed) < 60:
+        raise RuntimeError(
+            f"Insufficient completed candles for {symbol}: received {len(completed)}"
+        )
+    return completed
 
 def ema(values, period):
     alpha = 2 / (period + 1)
@@ -28,12 +48,22 @@ def ema(values, period):
     return value
 
 def rsi(values, period=14):
-    changes = [values[i] - values[i-1] for i in range(len(values)-period, len(values))]
-    gains = sum(max(x, 0) for x in changes) / period
-    losses = sum(max(-x, 0) for x in changes) / period
-    if losses == 0:
-        return 100.0
-    rs = gains / losses
+    """Wilder RSI using an initial simple-average seed and recursive smoothing."""
+    if period <= 0 or len(values) < period + 1:
+        raise ValueError(f"RSI({period}) needs at least {period + 1} closes")
+    changes = [values[i] - values[i - 1] for i in range(1, len(values))]
+    gains = [max(change, 0.0) for change in changes]
+    losses = [max(-change, 0.0) for change in changes]
+    avg_gain = sum(gains[:period]) / period
+    avg_loss = sum(losses[:period]) / period
+    for gain, loss in zip(gains[period:], losses[period:]):
+        avg_gain = ((period - 1) * avg_gain + gain) / period
+        avg_loss = ((period - 1) * avg_loss + loss) / period
+    if avg_loss == 0:
+        return 100.0 if avg_gain > 0 else 50.0
+    if avg_gain == 0:
+        return 0.0
+    rs = avg_gain / avg_loss
     return 100 - 100 / (1 + rs)
 
 def ema_series(values, period):
@@ -47,7 +77,7 @@ def ema_series(values, period):
 
 def accumulation_signal(symbol):
     # Ignore Kraken's final, still-forming daily candle.
-    candles = get_candles(symbol, interval=1440)[:-1]
+    candles = get_candles(symbol, interval=1440)
     closes = [x["close"] for x in candles]
     if len(closes) < 60:
         raise RuntimeError(f"Insufficient completed daily candles for {symbol}")
@@ -84,7 +114,7 @@ def pi_cycle_bottom():
     """Canonical Pi Cycle Bottom: EMA150 below 0.745 * SMA471."""
     # Kraken's public OHLC endpoint returns a rolling history; discard its
     # final still-forming daily candle and require the full 471-day window.
-    candles = get_candles("BTCUSDT", interval=1440)[:-1]
+    candles = get_candles("BTCUSDT", interval=1440)
     closes = [x["close"] for x in candles]
     if len(closes) < 472:
         raise RuntimeError(f"Pi Cycle Bottom needs at least 472 completed daily closes; got {len(closes)}")
