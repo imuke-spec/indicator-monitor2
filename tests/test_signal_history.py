@@ -16,7 +16,7 @@ class SignalHistoryTests(unittest.TestCase):
             write("2026-01-01T00:00:00Z",100)
             summary=write("2026-01-01T04:00:00Z",102)
             rows=[json.loads(x) for x in history.read_text().splitlines()]
-            self.assertEqual(rows[0]["outcomes"]["4h"]["forward_return_pct"],2.0)
+            self.assertEqual(rows[0]["assets"]["BTC"]["outcomes"]["4h"]["forward_return_pct"],2.0)
             self.assertEqual(summary["assets"]["BTC"]["horizons"]["4h"]["directional"]["reversal"]["hit_rate_pct"],100.0)
     def test_duplicate_scan_is_idempotent(self):
         with tempfile.TemporaryDirectory() as directory:
