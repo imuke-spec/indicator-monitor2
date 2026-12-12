@@ -10,6 +10,7 @@ on:
       - "scripts/coinglass_data.py"
       - "scripts/marketlight_data.py"
       - "scripts/shadow_signals.py"
+      - "scripts/signal_history.py"
       - ".github/workflows/market-scan.yml"
       - "index.html"
       - "toros.html"
@@ -44,9 +45,11 @@ jobs:
           BLOCKMETRIC_PUBLIC_DISPLAY_ALLOWED: ${{ vars.BLOCKMETRIC_PUBLIC_DISPLAY_ALLOWED }}
           COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
         run: python -m scripts.market_scan
-      - name: Publish latest scan for dashboard
+      - name: Record shadow-signal observations and mature outcomes
+        run: python -m scripts.signal_history
+      - name: Publish latest scan and validation history
         run: |
-          git add -f data/scan.json
+          git add -f data/scan.json data/signal_history.jsonl data/signal_history_summary.json
           if git diff --cached --quiet; then
             echo "Scan unchanged; no commit needed."
           else

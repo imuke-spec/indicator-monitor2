@@ -37,6 +37,11 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
  <div class="grid" id="shadowSignalCards"><article class="asset">Loading shadow signals…</article></div>
  <p class="notice" id="shadowSignalUpdated">Waiting for scheduled scan.</p>
 </section>
+<section class="panel" style="margin-top:14px" id="signalValidation">
+ <div class="asset-top"><h2 style="margin:0">Shadow signal validation · forward outcomes</h2><span class="pill" id="validationUpdated">Collecting observations</span></div>
+ <p class="notice">Tracks what happened after scheduled signal snapshots. Results are descriptive, sampled every four hours, and are not a backtest or proof of predictive edge.</p>
+ <div class="grid" id="validationCards"><article class="asset">Waiting for validation history…</article></div>
+</section>
 <section class="panel" style="margin-top:14px" id="investmentReadiness">
  <div class="asset-top"><h2 style="margin:0">Investment readiness · BTC / ETH</h2><span class="pill" id="readinessUpdated">Waiting for latest scan</span></div>
  <p class="notice">A rules-based decision aid using completed daily candles and the 4-hour trend score. It never places trades. “Buy” means conditions support considering a staged entry, not an all-in recommendation.</p>
@@ -93,6 +98,19 @@ function renderLive(data){
  const sorted=[...data].sort((a,b)=>b.score-a.score);
  el('radar').innerHTML=sorted.map(x=>'<div class="row"><span>'+x.sym.replace('USDT','')+' — '+x.direction+'</span><b class="'+(x.score>=68?'green':x.score<=32?'red':'amber')+'">'+x.score+'/100</b></div>').join('')+'<p class="notice">Bullish candidate ≥68; bearish candidate ≤32. Heuristic classification, not a guaranteed signal.</p>';
  el('updated').textContent=new Date().toLocaleString();el('status').textContent='Live public data · updated';
+}
+function renderSignalValidation(summary){
+ const target=el('validationCards'),updated=el('validationUpdated');
+ if(!summary||!summary.assets){target.innerHTML='<p class="notice">No validation history published yet.</p>';return;}
+ updated.textContent=(summary.observations||0)+' scan observations';
+ target.innerHTML=['BTC','ETH','SOL'].map(asset=>{
+  const row=summary.assets[asset]||{},h=row.horizons||{};
+  const cells=['4h','24h','72h'].map(period=>{
+   const x=h[period]||{};
+   return '<div class="metric"><small>'+period+' · matured '+(x.matured||0)+'</small><b>'+(x.mean_forward_return_pct==null?'—':pct(x.mean_forward_return_pct))+' avg</b><small>'+(x.positive_return_pct==null?'—':x.positive_return_pct+'% positive')+'</small></div>';
+  }).join('');
+  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+(row.observations||0)+' observations</span></div><div class="metrics">'+cells+'</div></article>';
+ }).join('');
 }
 function readinessCard(a){
  const s=a.accumulation||{},score=Number(a.score)||0,status=s.status||'WAIT';
@@ -210,6 +228,7 @@ async function loadScheduled(){
   renderPublicMarketData(d.public_market_data,d.coinalyze_data);
   renderCoinGlassData(d.coinglass_data,d.marketlight_data);
   renderShadowSignals(d.shadow_signals);
+  try{const history=await fetch('./data/signal_history_summary.json?ts='+Date.now(),{cache:'no-store'});if(history.ok)renderSignalValidation(await history.json());else renderSignalValidation(null);}catch(_){renderSignalValidation(null);}
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
   el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
