@@ -11,6 +11,7 @@ on:
       - "scripts/coinglass_data.py"
       - "index.html"
       - "tests/**"
+      - "docs/**"
       - ".github/workflows/test-intelligence.yml"
   pull_request:
     paths:
