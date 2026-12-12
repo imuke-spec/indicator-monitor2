@@ -5,6 +5,8 @@ on:
     branches: ["feature/combined-intelligence-foundation"]
     paths:
       - "scripts/intelligence_primitives.py"
+      - "scripts/market_scan.py"
+      - "index.html"
       - "tests/**"
       - ".github/workflows/test-intelligence.yml"
   pull_request:
