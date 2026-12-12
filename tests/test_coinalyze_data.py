@@ -1,0 +1,47 @@
+import unittest
+from scripts.coinalyze_data import fetch_coinalyze_snapshots
+
+class CoinalyzeTests(unittest.TestCase):
+    def test_selects_supported_markets_and_parses_all_feeds(self):
+        calls=[]
+        def transport(url, headers=None, timeout=15):
+            calls.append((url,headers))
+            if "future-markets" in url:
+                return [
+                    {"symbol":"BTCUSDT_PERP.BINANCE","base_asset":"BTC","quote_asset":"USDT","exchange":"BINANCE","is_perpetual":True,"margined":"STABLE"},
+                    {"symbol":"ETHUSDT_PERP.BYBIT","base_asset":"ETH","quote_asset":"USDT","exchange":"BYBIT","is_perpetual":True,"margined":"STABLE"},
+                    {"symbol":"SOLUSDT_PERP.OKX","base_asset":"SOL","quote_asset":"USDT","exchange":"OKX","is_perpetual":True,"margined":"STABLE"}]
+            if "open-interest" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":1000000,"update":1797060000}]
+            if "funding-rate" in url and "predicted" not in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":0.0001,"update":1797060000}]
+            if "predicted-funding-rate" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":0.0002,"update":1797060000}]
+            if "liquidation-history" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","history":[{"t":1797060000,"l":100,"s":200}]}]
+            if "long-short-ratio-history" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","history":[{"t":1797060000,"r":1.2,"l":0.55,"s":0.45}]}]
+            raise AssertionError(url)
+        result=fetch_coinalyze_snapshots("2026-12-12T07:00:00Z","fixture-key",transport)
+        self.assertTrue(result["authenticated"])
+        self.assertEqual(result["request_count"],6)
+        self.assertEqual(result["assets"]["BTC"]["exchange"],"BINANCE")
+        self.assertEqual(result["assets"]["ETH"]["exchange"],"BYBIT")
+        self.assertEqual(result["assets"]["SOL"]["exchange"],"OKX")
+        self.assertEqual(result["assets"]["BTC"]["features"]["open_interest_usd"],1000000)
+        self.assertEqual(result["assets"]["BTC"]["features"]["funding_rate"],0.0001)
+        self.assertEqual(len(calls),6)
+        self.assertTrue(all(x[1]["api_key"]=="fixture-key" for x in calls))
+
+    def test_missing_key_makes_no_calls(self):
+        def forbidden(*a,**k): raise AssertionError("must not call")
+        result=fetch_coinalyze_snapshots("2026-12-12T07:00:00Z",None,forbidden)
+        self.assertFalse(result["configured"])
+        self.assertEqual(result["assets"]["BTC"]["available"],False)
+
+    def test_failed_endpoint_is_isolated(self):
+        def transport(url,headers=None,timeout=15):
+            if "future-markets" in url:
+                return [{"symbol":"BTCUSDT_PERP.BINANCE","base_asset":"BTC","quote_asset":"USDT","exchange":"BINANCE","is_perpetual":True,"margined":"STABLE"}]
+            if "open-interest" in url: raise RuntimeError("401 invalid key")
+            return []
+        result=fetch_coinalyze_snapshots("2026-12-12T07:00:00Z","fixture-key",transport)
+        self.assertIn("open-interest",result["unavailable"])
+        self.assertEqual(result["assets"]["BTC"]["features"],{})
+
+if __name__=="__main__": unittest.main()
