@@ -33,5 +33,8 @@ The keyless Blockmetric trial is personal, non-commercial only; the free API key
 - Do not interpret exchange inflows as automatic selling or outflows as automatic accumulation.
 - Do not enable strategy-score inputs until units, coverage, source semantics and staleness limits are tested.
 
+## Coinalyze adapter
+A read-only adapter is implemented in `scripts/coinalyze_data.py`. It queries the supported futures-market catalogue, selects one stable-margined perpetual per asset (Binance, then Bybit, then OKX), and requests current USD open interest, current funding, predicted funding, 24-hour 4h liquidation history and long/short ratio history. The API key is sent only in the `api_key` request header. Data is stored in `coinalyze_data` in `data/scan.json` and is not used by strategy scores. The scheduled workflow reads `COINALYZE_API_KEY` from repository Actions secrets. A CI smoke check reports only valid/missing/failed and never prints the key.
+
 ## Next phase
-Add Coinalyze as an optional secondary derivatives adapter after COINALYZE_API_KEY is configured as a repository secret. Compare overlapping observations over a shadow period. Evaluate CryptoQuant only if its on-chain plan economics are justified. Keep CoinGlass isolated until its real provider error is diagnosed; do not remove it merely because a replacement is being evaluated.
+After the correctly named repository secret is available, verify live BTC/ETH/SOL market selection and provider response freshness. Compare overlapping observations over a shadow period before considering score inputs. Evaluate CryptoQuant only if its on-chain plan economics are justified. Keep CoinGlass isolated until its real provider error is diagnosed; do not remove it merely because a replacement is being evaluated.
