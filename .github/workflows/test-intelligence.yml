@@ -9,6 +9,7 @@ on:
       - "scripts/strategy_engines.py"
       - "scripts/public_market_data.py"
       - "scripts/coinglass_data.py"
+      - "scripts/blockmetric_data.py"
       - "index.html"
       - "tests/**"
       - "docs/**"
