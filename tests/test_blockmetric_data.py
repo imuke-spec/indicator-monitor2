@@ -26,7 +26,7 @@ class BlockmetricAdapterTests(unittest.TestCase):
                     {"id": "m3", "ts": "2026-12-12T05:20:00Z", "type": "exchange_in", "asset": "ETH", "usd": 1000000, "title": "ETH to exchange"}],
                     "meta": {"updatedAt": "2026-12-12T06:00:00Z"}}
             raise AssertionError(url)
-        result = fetch_blockmetric_snapshots("2026-12-12T06:01:00Z", transport)
+        result = fetch_blockmetric_snapshots("2026-12-12T06:01:00Z", transport, api_key="fixture-key", allow_public_display=True)
         self.assertEqual(len(calls), 3)
         btc = result["assets"]["BTC"]
         self.assertEqual(btc["features"]["oiUsd"], 1000000)
@@ -50,8 +50,15 @@ class BlockmetricAdapterTests(unittest.TestCase):
         self.assertIsNone(result["assets"]["BTC"]["screener"])
         self.assertIsNotNone(result["assets"]["BTC"]["liquidation_summary_24h"])
 
+    def test_no_key_never_calls_provider(self):
+        def forbidden(*_args, **_kwargs):
+            raise AssertionError("provider must not be called without a key")
+        result = fetch_blockmetric_snapshots("2026-12-12T06:01:00Z", forbidden)
+        self.assertEqual(result["request_count"], 0)
+        self.assertIn("BLOCKMETRIC_API_KEY", result["unavailable"]["provider"])
+
     def test_invalid_envelope_is_reported(self):
-        result = fetch_blockmetric_snapshots("2026-12-12T06:01:00Z", lambda *_a, **_k: {"data": []})
+        result = fetch_blockmetric_snapshots("2026-12-12T06:01:00Z", lambda *_a, **_k: {"data": []}, api_key="fixture-key", allow_public_display=True)
         self.assertIn("meta envelope", result["unavailable"]["screener"])
 
 if __name__ == "__main__":
