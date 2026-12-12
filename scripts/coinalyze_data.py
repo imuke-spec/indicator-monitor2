@@ -36,23 +36,31 @@ def _finite(value: Any) -> float | None:
         return None
     return n if n == n and n not in (float("inf"), float("-inf")) else None
 
-def _choose_markets(rows: Any) -> dict[str, dict[str, Any]]:
+def _choose_markets(rows: Any, exchanges: Any = None) -> dict[str, dict[str, Any]]:
     if not isinstance(rows, list):
         raise ValueError("Coinalyze future-markets response is not a list")
+    # future-markets uses compact exchange codes; resolve them via /exchanges.
+    exchange_names = {}
+    if isinstance(exchanges, list):
+        exchange_names = {
+            str(item.get("code", "")).upper(): str(item.get("name", "")).upper()
+            for item in exchanges
+            if isinstance(item, dict) and item.get("code") and item.get("name")
+        }
     selected: dict[str, dict[str, Any]] = {}
-    for exchange in EXCHANGE_PRIORITY:
-        for row in rows:
-            if not isinstance(row, dict):
-                continue
-            asset = str(row.get("base_asset", "")).upper()
-            if (asset in ASSETS and asset not in selected
-                and str(row.get("exchange", "")).upper() == exchange
-                and row.get("is_perpetual") is True
-                and str(row.get("quote_asset", "")).upper() in ("USDT", "USDC")
-                and row.get("margined") in ("STABLE", "USDT", "USDC")):
-                selected[asset] = row
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        asset = str(row.get("base_asset", "")).upper()
+        code = str(row.get("exchange", "")).upper()
+        exchange_name = exchange_names.get(code, code)
+        if (asset in ASSETS and asset not in selected
+            and exchange_name in EXCHANGE_PRIORITY
+            and row.get("is_perpetual") is True
+            and str(row.get("quote_asset", "")).upper() in ("USDT", "USDC")
+            and str(row.get("margined", "")).upper() in ("STABLE", "USDT", "USDC")):
+            selected[asset] = {**row, "exchange_code": code, "exchange": exchange_name}
     return selected
-
 def _by_symbol(rows: Any) -> dict[str, dict[str, Any]]:
     if not isinstance(rows, list):
         raise ValueError("Coinalyze endpoint response is not a list")
@@ -75,9 +83,11 @@ def fetch_coinalyze_snapshots(now_utc: str | None = None,
         "assets": {}, "unavailable": {}, "request_count": 0}
     endpoint_errors: dict[str, str] = {}
     try:
+        exchanges = _get("exchanges", {}, api_key, transport)
+        result["request_count"] += 1
         markets = _get("future-markets", {}, api_key, transport)
         result["request_count"] += 1
-        selected = _choose_markets(markets)
+        selected = _choose_markets(markets, exchanges)
         result["authenticated"] = True
         result["market_catalogue_count"] = len(markets)
     except Exception as exc:
