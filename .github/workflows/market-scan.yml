@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "scripts/market_scan.py"
+      - "scripts/blockmetric_data.py"
       - ".github/workflows/market-scan.yml"
       - "index.html"
       - "toros.html"
