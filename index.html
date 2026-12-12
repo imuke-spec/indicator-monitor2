@@ -122,9 +122,10 @@ function renderPublicMarketData(bundle,coinalyze){
  if(!target)return;
  if(!bundle||!bundle.assets){target.innerHTML='<p class="notice">Positioning data is not present in this scheduled scan yet.</p>';return;}
  const fmtAge=seconds=>Number.isFinite(Number(seconds))?(Number(seconds)<60?Math.round(Number(seconds))+'s ago':Math.round(Number(seconds)/60)+'m ago'):'age unknown';
- const metric=(label,value,unit,source,age,reason)=>{
+ const precise=(value,kind)=>kind==='funding'?Number(value).toFixed(6):Number(value).toFixed(2);
+ const metric=(label,value,unit,source,age,reason,kind)=>{
   if(value==null)return '<div class="metric"><small>'+label+'</small><b class="amber">UNAVAILABLE</b><small>'+(reason||'No fresh observation')+'</small></div>';
-  return '<div class="metric"><small>'+label+'</small><b>'+fmt(value)+unit+'</b><small>'+source+' · '+fmtAge(age)+'</small></div>';
+  return '<div class="metric"><small>'+label+'</small><b>'+precise(value,kind)+unit+'</b><small>'+source+' · '+fmtAge(age)+'</small></div>';
  };
  target.innerHTML=['BTC','ETH','SOL'].map(asset=>{
   const row=bundle.assets[asset]||{},features=row.features||{},obs=row.observations||{};
@@ -132,26 +133,33 @@ function renderPublicMarketData(bundle,coinalyze){
   const spot=features.spot_taker_imbalance_pct,spotObs=obs.spot_taker_imbalance_pct;
   const binanceFunding=features.funding_rate_pct,binanceFundingObs=obs.funding_rate_pct;
   const binanceOi=features.open_interest_change_pct,binanceOiObs=obs.open_interest_change_pct;
-  const funding=binanceFunding!=null?binanceFunding:(cf.funding_rate!=null?cf.funding_rate*100:null);
-  const fundingSource=binanceFunding!=null?'Binance Futures':'Coinalyze '+(ca.exchange||'perpetual');
-  const fundingAge=binanceFundingObs?binanceFundingObs.age_seconds:(updates.funding_rate?Math.max(0,Date.now()-updates.funding_rate)/1000:null);
-  const oi=binanceOi!=null?binanceOi:(cf.open_interest_usd!=null?cf.open_interest_usd:null);
-  const oiLabel=binanceOi!=null?'4h open-interest change':'Open-interest notional';
-  const oiUnit=binanceOi!=null?'%':' USD';
-  const oiSource=binanceOi!=null?'Binance Futures 4h':'Coinalyze '+(ca.exchange||'perpetual');
-  const oiAge=binanceOiObs?binanceOiObs.age_seconds:(updates.open_interest_usd?Math.max(0,Date.now()-updates.open_interest_usd)/1000:null);
+  const usingBinanceFunding=binanceFunding!=null;
+  const usingBinanceOi=binanceOi!=null;
+  const funding=usingBinanceFunding?binanceFunding:(cf.funding_rate!=null?cf.funding_rate*100:null);
+  const fundingSource=usingBinanceFunding?'Binance Futures':'Coinalyze '+(ca.exchange||'perpetual');
+  const fundingAge=usingBinanceFunding?(binanceFundingObs?binanceFundingObs.age_seconds:null):(updates.funding_rate?Math.max(0,Date.now()-updates.funding_rate)/1000:null);
+  const oi=usingBinanceOi?binanceOi:(cf.open_interest_usd!=null?cf.open_interest_usd:null);
+  const oiLabel=usingBinanceOi?'4h open-interest change':'Open-interest notional';
+  const oiUnit=usingBinanceOi?'%':' USD';
+  const oiSource=usingBinanceOi?'Binance Futures 4h':'Coinalyze '+(ca.exchange||'perpetual');
+  const oiAge=usingBinanceOi?(binanceOiObs?binanceOiObs.age_seconds:null):(updates.open_interest_usd?Math.max(0,Date.now()-updates.open_interest_usd)/1000:null);
   const spotAge=spotObs?spotObs.age_seconds:null;
-  const unavailable=row.unavailable||{};
-  const caUnavailable=ca.unavailable||{};
+  const unavailable=row.unavailable||{},caUnavailable=ca.unavailable||{};
   const fundingReason=unavailable.funding_rate_pct||caUnavailable['funding-rate']||'No fresh provider observation';
   const oiReason=unavailable.open_interest_change_pct||caUnavailable['open-interest']||'No fresh provider observation';
-  const venue=ca.available?'Coinalyze '+(ca.exchange||'perpetual')+' fallback available':'No derivatives fallback';
+  const backup=ca.available?'Coinalyze backup: '+(ca.exchange||'selected venue'):'No Coinalyze backup';
   const next=obs.next_funding_time_utc;
-  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+(row.coverage||'0/3 Binance')+' · '+venue+'</span></div><div class="metrics">'+
-   metric('Spot taker imbalance',spot,'%','Binance Spot',spotAge,unavailable.spot_taker_imbalance_pct)+
-   metric('Perpetual funding',funding,'% per interval',fundingSource,fundingAge,fundingReason)+
-   metric(oiLabel,oi,oiUnit,oiSource,oiAge,oiReason)+
-   '</div><p class="notice">'+(next?'Next Binance funding '+new Date(next).toLocaleString()+' · ':'')+'Binance derivatives HTTP 451 is shown as a source failure; Coinalyze values are a single selected venue, not a market-wide aggregate.</p></article>';
+  const spotPeriod=spotObs&&spotObs.source&&spotObs.source.includes('completed 4h bars')?'last completed 4h bar':'';
+  const status=row.coverage||'Binance coverage unavailable';
+  const notes=[];
+  if(next)notes.push('Next Binance funding '+new Date(next).toLocaleString());
+  notes.push('Displayed values use the source named under each metric; '+backup+' is not used unless Binance data is unavailable.');
+  notes.push('Coinalyze covers one selected perpetual venue per asset, not the whole market.');
+  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+status+' · '+backup+'</span></div><div class="metrics">'+
+   metric('Spot taker imbalance',spot,'%','Binance Spot'+(spotPeriod?' · '+spotPeriod:''),spotAge,unavailable.spot_taker_imbalance_pct,'standard')+
+   metric('Perpetual funding',funding,'% per interval',fundingSource,fundingAge,fundingReason,'funding')+
+   metric(oiLabel,oi,oiUnit,oiSource,oiAge,oiReason,'standard')+
+   '</div><p class="notice">'+notes.join(' · ')+'</p></article>';
  }).join('');
 }
 function renderCoinGlassData(bundle){
