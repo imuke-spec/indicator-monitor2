@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:20:37.927447+00:00",
+  "generated_at": "2026-12-12T09:24:58.355847+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
@@ -161,47 +161,31 @@
     }
   ],
   "public_market_data": {
-    "generated_at_utc": "2026-12-12T09:20:33.799000+00:00",
+    "generated_at_utc": "2026-12-12T09:24:54.270000+00:00",
     "source": "Binance public Spot and USD-M Futures REST market data",
     "assets": {
       "BTC": {
         "asset": "BTC",
         "symbol": "BTCUSDT",
-        "generated_at_utc": "2026-12-12T09:20:30.401000+00:00",
+        "generated_at_utc": "2026-12-12T09:24:52.190000+00:00",
         "features": {
-          "spot_taker_imbalance_pct": -6.8725,
-          "funding_rate_pct": 0.001426,
-          "open_interest_change_pct": -0.0711
+          "spot_taker_imbalance_pct": -6.8725
         },
         "observations": {
           "spot_taker_imbalance_pct": {
             "value": -6.8725,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 4830.4,
+            "age_seconds": 5092.2,
             "stale": false,
             "units": "% of base volume"
-          },
-          "funding_rate_pct": {
-            "value": 0.001426,
-            "source": "Binance USD-M Futures premiumIndex",
-            "observed_at_utc": "2026-12-12T09:20:31+00:00",
-            "age_seconds": 0.0,
-            "stale": false,
-            "units": "% per funding interval"
-          },
-          "next_funding_time_utc": "2026-12-12T16:00:00+00:00",
-          "open_interest_change_pct": {
-            "value": -0.0711,
-            "source": "Binance USD-M Futures openInterestHist (4h)",
-            "observed_at_utc": "2026-12-12T08:00:00+00:00",
-            "age_seconds": 4830.4,
-            "stale": false,
-            "units": "% change in USDT notional"
           }
         },
-        "unavailable": {},
-        "coverage": "3/3 public Binance feature families fresh",
+        "unavailable": {
+          "funding_rate_pct": "HTTP Error 451: ",
+          "open_interest_change_pct": "HTTP Error 451: "
+        },
+        "coverage": "1/3 public Binance feature families fresh",
         "limitations": [
           "Spot taker imbalance is an exchange-local aggressor-flow proxy, not whole-market CVD.",
           "Open interest is context, not directional evidence by itself.",
@@ -212,41 +196,25 @@
       "ETH": {
         "asset": "ETH",
         "symbol": "ETHUSDT",
-        "generated_at_utc": "2026-12-12T09:20:31.586000+00:00",
+        "generated_at_utc": "2026-12-12T09:24:52.920000+00:00",
         "features": {
-          "spot_taker_imbalance_pct": -0.7645,
-          "funding_rate_pct": -0.000615,
-          "open_interest_change_pct": 0.3208
+          "spot_taker_imbalance_pct": -0.7645
         },
         "observations": {
           "spot_taker_imbalance_pct": {
             "value": -0.7645,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 4831.6,
+            "age_seconds": 5092.9,
             "stale": false,
             "units": "% of base volume"
-          },
-          "funding_rate_pct": {
-            "value": -0.000615,
-            "source": "Binance USD-M Futures premiumIndex",
-            "observed_at_utc": "2026-12-12T09:20:32.001000+00:00",
-            "age_seconds": 0.0,
-            "stale": false,
-            "units": "% per funding interval"
-          },
-          "next_funding_time_utc": "2026-12-12T16:00:00+00:00",
-          "open_interest_change_pct": {
-            "value": 0.3208,
-            "source": "Binance USD-M Futures openInterestHist (4h)",
-            "observed_at_utc": "2026-12-12T08:00:00+00:00",
-            "age_seconds": 4831.6,
-            "stale": false,
-            "units": "% change in USDT notional"
           }
         },
-        "unavailable": {},
-        "coverage": "3/3 public Binance feature families fresh",
+        "unavailable": {
+          "funding_rate_pct": "HTTP Error 451: ",
+          "open_interest_change_pct": "HTTP Error 451: "
+        },
+        "coverage": "1/3 public Binance feature families fresh",
         "limitations": [
           "Spot taker imbalance is an exchange-local aggressor-flow proxy, not whole-market CVD.",
           "Open interest is context, not directional evidence by itself.",
@@ -257,41 +225,25 @@
       "SOL": {
         "asset": "SOL",
         "symbol": "SOLUSDT",
-        "generated_at_utc": "2026-12-12T09:20:32.761000+00:00",
+        "generated_at_utc": "2026-12-12T09:24:53.594000+00:00",
         "features": {
-          "spot_taker_imbalance_pct": 2.2333,
-          "funding_rate_pct": 0.00518,
-          "open_interest_change_pct": -0.8849
+          "spot_taker_imbalance_pct": 2.2333
         },
         "observations": {
           "spot_taker_imbalance_pct": {
             "value": 2.2333,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 4832.8,
+            "age_seconds": 5093.6,
             "stale": false,
             "units": "% of base volume"
-          },
-          "funding_rate_pct": {
-            "value": 0.00518,
-            "source": "Binance USD-M Futures premiumIndex",
-            "observed_at_utc": "2026-12-12T09:20:33+00:00",
-            "age_seconds": 0.0,
-            "stale": false,
-            "units": "% per funding interval"
-          },
-          "next_funding_time_utc": "2026-12-12T16:00:00+00:00",
-          "open_interest_change_pct": {
-            "value": -0.8849,
-            "source": "Binance USD-M Futures openInterestHist (4h)",
-            "observed_at_utc": "2026-12-12T08:00:00+00:00",
-            "age_seconds": 4832.8,
-            "stale": false,
-            "units": "% change in USDT notional"
           }
         },
-        "unavailable": {},
-        "coverage": "3/3 public Binance feature families fresh",
+        "unavailable": {
+          "funding_rate_pct": "HTTP Error 451: ",
+          "open_interest_change_pct": "HTTP Error 451: "
+        },
+        "coverage": "1/3 public Binance feature families fresh",
         "limitations": [
           "Spot taker imbalance is an exchange-local aggressor-flow proxy, not whole-market CVD.",
           "Open interest is context, not directional evidence by itself.",
@@ -304,14 +256,14 @@
   },
   "coinglass_data": {
     "provider": "CoinGlass public API v4",
-    "generated_at_utc": "2026-12-12T09:20:33.799000+00:00",
+    "generated_at_utc": "2026-12-12T09:24:54.270000+00:00",
     "configured": true,
     "read_only": true,
     "assets": {
       "BTC": {
         "asset": "BTC",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T09:20:33.799000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:24:54.270000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -331,7 +283,7 @@
       "ETH": {
         "asset": "ETH",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T09:20:33.799000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:24:54.270000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -351,7 +303,7 @@
       "SOL": {
         "asset": "SOL",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T09:20:33.799000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:24:54.270000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -372,7 +324,7 @@
   },
   "blockmetric_data": {
     "provider": "Blockmetric API v1",
-    "generated_at_utc": "2026-12-12T09:20:37.927472+00:00",
+    "generated_at_utc": "2026-12-12T09:24:58.355863+00:00",
     "configured": false,
     "access_mode": "disabled",
     "request_count": 0,
@@ -426,7 +378,7 @@
   },
   "coinalyze_data": {
     "provider": "Coinalyze",
-    "generated_at_utc": "2026-12-12T09:20:35.983541+00:00",
+    "generated_at_utc": "2026-12-12T09:24:56.288066+00:00",
     "configured": true,
     "authenticated": true,
     "read_only": true,
@@ -453,9 +405,9 @@
         "symbol": "BTCUSDT.6",
         "exchange": "BYBIT",
         "features": {
-          "open_interest_usd": 3274702372.7109995,
+          "open_interest_usd": 3276154323.2245,
           "funding_rate": 0.005265,
-          "predicted_funding_rate": 0.001296
+          "predicted_funding_rate": 0.00079
         },
         "histories": {
           "liquidation_history_4h": [
@@ -486,8 +438,8 @@
             },
             {
               "t": 1797062400,
-              "l": 11459.791,
-              "s": 1067377.297
+              "l": 11460.6827,
+              "s": 1067460.3509
             }
           ],
           "long_short_ratio_history_4h": [
@@ -530,9 +482,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797067235943,
-          "funding_rate": 1797067234153,
-          "predicted_funding_rate": 1797067237736
+          "open_interest_usd": 1797067497565,
+          "funding_rate": 1797067494854,
+          "predicted_funding_rate": 1797067497957
         },
         "unavailable": {},
         "limitations": [
@@ -563,9 +515,9 @@
         "symbol": "ETHUSDT.6",
         "exchange": "BYBIT",
         "features": {
-          "open_interest_usd": 1063573780.4046999,
+          "open_interest_usd": 1063578083.8165,
           "funding_rate": 0.001577,
-          "predicted_funding_rate": 0.003
+          "predicted_funding_rate": 0.00226
         },
         "histories": {
           "liquidation_history_4h": [
@@ -596,8 +548,8 @@
             },
             {
               "t": 1797062400,
-              "l": 190.0301,
-              "s": 73643.97260000001
+              "l": 190.05220000000003,
+              "s": 73652.5372
             }
           ],
           "long_short_ratio_history_4h": [
@@ -640,9 +592,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797067235927,
-          "funding_rate": 1797067234405,
-          "predicted_funding_rate": 1797067237814
+          "open_interest_usd": 1797067497469,
+          "funding_rate": 1797067495106,
+          "predicted_funding_rate": 1797067497765
         },
         "unavailable": {},
         "limitations": [
@@ -673,9 +625,9 @@
         "symbol": "SOLUSDT_PERP.A",
         "exchange": "BINANCE",
         "features": {
-          "open_interest_usd": 577248557.752,
+          "open_interest_usd": 576073620.3254,
           "funding_rate": 0.003311,
-          "predicted_funding_rate": 0.00518
+          "predicted_funding_rate": 0.005212
         },
         "histories": {
           "liquidation_history_4h": [
@@ -706,8 +658,8 @@
             },
             {
               "t": 1797062400,
-              "l": 13616.046000000002,
-              "s": 4638.503000000001
+              "l": 13597.1676,
+              "s": 4632.0718
             }
           ],
           "long_short_ratio_history_4h": [
@@ -750,9 +702,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797067232646,
-          "funding_rate": 1797067234144,
-          "predicted_funding_rate": 1797067236620
+          "open_interest_usd": 1797067492342,
+          "funding_rate": 1797067493865,
+          "predicted_funding_rate": 1797067497345
         },
         "unavailable": {},
         "limitations": [
@@ -769,7 +721,7 @@
     "attribution": "Data by Coinalyze \u00b7 https://coinalyze.net/"
   },
   "shadow_signals": {
-    "generated_at_utc": "2026-12-12T09:20:37.927495+00:00",
+    "generated_at_utc": "2026-12-12T09:24:58.355880+00:00",
     "mode": "shadow_only",
     "scores_influenced": false,
     "assets": {
@@ -821,8 +773,8 @@
           "coinalyze_market": "BTCUSDT.6",
           "coinalyze_exchange": "BYBIT",
           "coinalyze_funding_age_minutes": 0.1,
-          "coinalyze_long_short_age_minutes": 80.6,
-          "spot_taker_age_minutes": 80.5,
+          "coinalyze_long_short_age_minutes": 85.0,
+          "spot_taker_age_minutes": 84.9,
           "coinalyze_configured": true,
           "spot_taker_available": true,
           "coinglass_configured": true
@@ -876,8 +828,8 @@
           "coinalyze_market": "ETHUSDT.6",
           "coinalyze_exchange": "BYBIT",
           "coinalyze_funding_age_minutes": 0.1,
-          "coinalyze_long_short_age_minutes": 80.6,
-          "spot_taker_age_minutes": 80.5,
+          "coinalyze_long_short_age_minutes": 85.0,
+          "spot_taker_age_minutes": 84.9,
           "coinalyze_configured": true,
           "spot_taker_available": true,
           "coinglass_configured": true
@@ -931,8 +883,8 @@
           "coinalyze_market": "SOLUSDT_PERP.A",
           "coinalyze_exchange": "BINANCE",
           "coinalyze_funding_age_minutes": 0.1,
-          "coinalyze_long_short_age_minutes": 80.6,
-          "spot_taker_age_minutes": 80.5,
+          "coinalyze_long_short_age_minutes": 85.0,
+          "spot_taker_age_minutes": 84.9,
           "coinalyze_configured": true,
           "spot_taker_available": true,
           "coinglass_configured": true
