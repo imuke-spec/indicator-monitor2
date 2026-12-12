@@ -8,6 +8,7 @@ from scripts.public_market_data import fetch_market_snapshots
 from scripts.coinglass_data import fetch_coinglass_snapshots
 from scripts.blockmetric_data import fetch_blockmetric_snapshots
 from scripts.coinalyze_data import fetch_coinalyze_snapshots
+from scripts.shadow_signals import build_shadow_signals
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
 BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
@@ -220,15 +221,24 @@ def main():
             results.append(analyse(name, symbol))
         except Exception as exc:
             errors.append({"asset": name, "error": str(exc)})
+    public_market_data = fetch_market_snapshots()
+    coinglass_data = fetch_coinglass_snapshots()
+    coinalyze_data = fetch_coinalyze_snapshots()
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "Kraken public 4-hour OHLC candles",
         "timeframe": "4h market scan + completed 1d accumulation signals",
         "assets": results,
-        "public_market_data": fetch_market_snapshots(),
-        "coinglass_data": fetch_coinglass_snapshots(),
+        "public_market_data": public_market_data,
+        "coinglass_data": coinglass_data,
         "blockmetric_data": fetch_blockmetric_snapshots(),
-        "coinalyze_data": fetch_coinalyze_snapshots(),
+        "coinalyze_data": coinalyze_data,
+        "shadow_signals": build_shadow_signals({
+            "assets": results,
+            "public_market_data": public_market_data,
+            "coinglass_data": coinglass_data,
+            "coinalyze_data": coinalyze_data,
+        }),
         "errors": errors,
         "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
         "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."

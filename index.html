@@ -31,6 +31,12 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
  <div class="grid" id="onchainCards"><article class="asset">Waiting for optional CoinGlass data…</article></div>
  <p class="notice">Spot imbalance is Binance-only taker-flow context, not whole-market CVD. Funding and open interest describe positioning, not a directional signal by themselves. Whale exchange flows and liquidation totals are not connected yet.</p>
 </section>
+<section class="panel" style="margin-top:14px" id="aggressiveSignals">
+ <div class="asset-top"><h2 style="margin:0">Aggressive intelligence · shadow signals</h2><span class="pill">Shadow only · scores unchanged</span></div>
+ <p class="notice">Exploratory evidence for accumulation, crowded positioning / squeeze risk and early reversals. Coverage is data completeness, not probability. Unavailable inputs are not treated as neutral.</p>
+ <div class="grid" id="shadowSignalCards"><article class="asset">Loading shadow signals…</article></div>
+ <p class="notice" id="shadowSignalUpdated">Waiting for scheduled scan.</p>
+</section>
 <section class="panel" style="margin-top:14px" id="investmentReadiness">
  <div class="asset-top"><h2 style="margin:0">Investment readiness · BTC / ETH</h2><span class="pill" id="readinessUpdated">Waiting for latest scan</span></div>
  <p class="notice">A rules-based decision aid using completed daily candles and the 4-hour trend score. It never places trades. “Buy” means conditions support considering a staged entry, not an all-in recommendation.</p>
@@ -157,6 +163,25 @@ function renderCoinGlassData(bundle){
  };
  target.innerHTML=['BTC','ETH','SOL'].map(asset=>card(asset,bundle.assets[asset]||{})).join('');
 }
+function renderShadowSignals(bundle){
+ const target=el('shadowSignalCards'),stamp=el('shadowSignalUpdated');
+ if(!target)return;
+ if(!bundle||bundle.mode!=='shadow_only'||!bundle.assets){target.innerHTML='<p class="notice">Shadow signal data unavailable in this scan.</p>';return;}
+ const label=(key)=>key==='accumulation'?'Whale / accumulation':key==='squeeze'?'Crowding / squeeze':'Early reversal';
+ const card=(asset,row)=>{
+  const sections=['accumulation','squeeze','reversal'].map(key=>{
+   const s=row[key]||{},status=s.status||'UNAVAILABLE';
+   const cls=status==='INSUFFICIENT DATA'?'amber':'green';
+   const evidence=(s.evidence||[]).map(x=>'<li>'+x+'</li>').join('');
+   const missing=(s.missing||[]).length?'<p class="notice">Missing: '+s.missing.join('; ')+'</p>':'';
+   return '<div style="margin-top:12px"><div class="row"><b>'+label(key)+'</b><b class="'+cls+'">'+status+'</b></div><p class="notice">'+(s.direction||'unavailable')+' · coverage '+(s.coverage||0)+'/'+(s.required_coverage||0)+'</p>'+(evidence?'<ul class="notice">'+evidence+'</ul>':'')+missing+'</div>';
+  }).join('');
+  const q=row.data_quality||{};
+  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+(q.coinalyze_exchange||'Derivatives venue unavailable')+'</span></div>'+sections+'<p class="notice">Funding age: '+(q.coinalyze_funding_age_minutes==null?'—':q.coinalyze_funding_age_minutes+'m')+' · L/S history age: '+(q.coinalyze_long_short_age_minutes==null?'—':q.coinalyze_long_short_age_minutes+'m')+' · Spot flow age: '+(q.spot_taker_age_minutes==null?'—':q.spot_taker_age_minutes+'m')+'</p></article>';
+ };
+ target.innerHTML=['BTC','ETH','SOL'].map(a=>card(a,bundle.assets[a]||{})).join('');
+ stamp.textContent='Generated '+new Date(bundle.generated_at_utc).toLocaleString()+' · '+(bundle.scores_influenced?'Scores influenced':'Existing scores untouched');
+}
 async function loadScheduled(){
  try{
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
@@ -164,6 +189,7 @@ async function loadScheduled(){
   const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
   renderPublicMarketData(d.public_market_data);
   renderCoinGlassData(d.coinglass_data);
+  renderShadowSignals(d.shadow_signals);
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
   el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
