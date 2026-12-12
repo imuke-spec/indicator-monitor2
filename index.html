@@ -170,7 +170,7 @@ function renderPublicMarketData(bundle,coinalyze,fallback){
   const next=obs.next_funding_time_utc;
   const spotPeriod=spotObs&&spotObs.source&&spotObs.source.includes('completed 4h bars')?'last completed 4h bar':'';
   const status=row.coverage||'Binance coverage unavailable';
-  const venues=(ca.venues||[]).filter(v=>['BINANCE','BYBIT','OKX'].includes(v.exchange));
+  const venues=(ca.venues||[]).filter(v=>['BINANCE','BYBIT','OKX'].includes(v.exchange));const venueCount=new Set(venues.map(v=>v.exchange)).size;
   const venueLines=venues.map(v=>{
    const f=v.features||{},hist=v.histories||{},ratios=hist.long_short_ratio_history_4h||[];
    const latest=ratios.length?ratios[ratios.length-1]:null;
@@ -181,7 +181,7 @@ function renderPublicMarketData(bundle,coinalyze,fallback){
   }).join('<br>');
   const notes=[];
   if(next)notes.push('Next Binance funding '+new Date(next).toLocaleString());
-  notes.push(venues.length+' / 3 supported derivatives venues returned market contracts.');
+  notes.push(venueCount+' / 3 supported derivatives venues returned market contracts ('+venues.length+' contracts).');
   notes.push(venueLines||'No per-venue observations returned.');
   notes.push('Perpetual contracts remain venue-specific; no whole-market aggregate is implied.');
   return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+status+' · '+backup+'</span></div><div class="metrics">'+
@@ -203,12 +203,12 @@ function renderCoinGlassData(bundle,marketlight,coinalyze){
   const caLiq=lastLiq&&num(lastLiq.l)&&num(lastLiq.s)?{long_usd:lastLiq.l,short_usd:lastLiq.s,source:'Coinalyze '+(ca.exchange||'perpetual')+' · current 4h bar from '+new Date(lastLiq.t*1000).toISOString().slice(11,16)+' UTC'}:null;
   const liq=cgLiq||(ml.liquidations_4h?{...ml.liquidations_4h,source:'Marketlight Free API'}:null)||caLiq;
   const mlOi=ml.open_interest||{},mlFunding=(ml.funding||{}).by_exchange||[],mlLs=(ml.long_short||{}).by_exchange||[];
-  const safeExchange=x=>['binance','bybit','okx','bitget','gate','mexc','hyperliquid'].includes(String(x||'').toLowerCase())?String(x).toUpperCase():'Other venue';
+  const safeExchange=x=>{const k=String(x||'').toLowerCase().split('-')[0];return ['binance','bybit','okx','bitget','gate','mexc','hyperliquid'].includes(k)?k.toUpperCase():'Other venue';};
   const stat=(label,value,unit='')=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'<span class="amber">UNAVAILABLE</span>':fmt(value)+unit)+'</b></div>';
   const mlTiles=[];
   if(mlOi.total_usd!=null)mlTiles.push(stat('Marketlight OI · USD',mlOi.total_usd,' USD'));
   (mlOi.by_exchange||[]).forEach(x=>mlTiles.push(stat('OI · '+safeExchange(x.exchange),x.usd,' USD')));
-  mlFunding.forEach(x=>mlTiles.push(stat('Funding · '+safeExchange(x.exchange),x.rate==null?null:x.rate*100,'% / '+(x.interval_hours||'?')+'h')));
+  mlFunding.forEach(x=>mlTiles.push('<div class="metric"><small>Funding · '+safeExchange(x.exchange)+'</small><b>'+(x.rate==null?'<span class="amber">UNAVAILABLE</span>':(x.rate*100).toFixed(4)+'% / '+(x.interval_hours||'?')+'h')+'</b></div>'));
   mlLs.forEach(x=>mlTiles.push(stat('Accounts long · '+safeExchange(x.exchange),x.long_pct,'%')));
   const ls=lsh.length?lsh[lsh.length-1]:null;
   const success=Boolean(liq||flow||whale);
