@@ -193,6 +193,13 @@ function renderCoinGlassData(bundle,marketlight,coinalyze){
   const lastLiq=lh.length?lh[lh.length-1]:null,sum=key=>lh.reduce((a,b)=>a+(num(b[key])?b[key]:0),0);
   const caLiq=lastLiq&&num(lastLiq.l)&&num(lastLiq.s)?{long_usd:lastLiq.l,short_usd:lastLiq.s,source:'Coinalyze '+(ca.exchange||'perpetual')+' · current 4h bar from '+new Date(lastLiq.t*1000).toISOString().slice(11,16)+' UTC'}:null;
   const liq=cgLiq||(ml.liquidations_4h?{...ml.liquidations_4h,source:'Marketlight Free API'}:null)||caLiq;
+  const mlOi=ml.open_interest||{},mlFunding=(ml.funding||{}).by_exchange||[],mlLs=(ml.long_short||{}).by_exchange||[];
+  const safeExchange=x=>['binance','bybit','okx','bitget','gate','mexc','hyperliquid'].includes(String(x||'').toLowerCase())?String(x).toUpperCase():'Other venue';
+  const mlTiles=[];
+  if(mlOi.total_usd!=null)mlTiles.push(stat('Marketlight OI · USD',mlOi.total_usd,' USD'));
+  (mlOi.by_exchange||[]).forEach(x=>mlTiles.push(stat('OI · '+safeExchange(x.exchange),x.usd,' USD')));
+  mlFunding.forEach(x=>mlTiles.push(stat('Funding · '+safeExchange(x.exchange),x.rate==null?null:x.rate*100,'% / '+(x.interval_hours||'?')+'h')));
+  mlLs.forEach(x=>mlTiles.push(stat('Accounts long · '+safeExchange(x.exchange),x.long_pct,'%')));
   const ls=lsh.length?lsh[lsh.length-1]:null;
   const stat=(label,value,unit='')=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'<span class="amber">UNAVAILABLE</span>':fmt(value)+unit)+'</b></div>';
   const success=Boolean(liq||flow||whale);
@@ -200,11 +207,13 @@ function renderCoinGlassData(bundle,marketlight,coinalyze){
   const details=Object.entries(errors).map(([key,value])=>key+': '+value).join(' · ');
   let tiles=stat('Long liquidations · 4h',liq?liq.long_usd:null,' USD')+stat('Short liquidations · 4h',liq?liq.short_usd:null,' USD');
   if(lh.length){tiles+=stat('Long liquidations · '+(lh.length*4)+'h',sum('l'),' USD')+stat('Short liquidations · '+(lh.length*4)+'h',sum('s'),' USD');}
-  if(ls&&num(ls.l)){tiles+=stat('Accounts long · latest 4h',ls.l,'%')+stat('Long/short ratio · latest 4h',ls.r,'');}
+  if(ls&&num(ls.l)){tiles+=stat('Coinalyze accounts long · latest 4h',ls.l,'%')+stat('Coinalyze long/short ratio · latest 4h',ls.r,'');}
+  if(mlTiles.length){tiles+=mlTiles.join('');}
+  if(mlLs.length){tiles+=stat('Marketlight average long accounts',((ml.long_short||{}).average||{}).longPct,'%');}
   if(flow||whale){tiles+=stat('Exchange balance change · 1d',flow?flow.net_change_coins:null,' '+asset)+stat('Large transfers · 24h',whale?whale.count:null)+stat('Labelled exchange inflow',whale?whale.labelled_exchange_inflow_usd:null,' USD')+stat('Labelled exchange outflow',whale?whale.labelled_exchange_outflow_usd:null,' USD');}
   const flowMissing=!flow&&!whale?'Exchange balance change and large-transfer feeds are not shown: they need a paid CoinGlass plan (the current key returns "Upgrade plan") and no free source is connected. ':'';
   return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+status+'</span></div><div class="metrics">'+tiles+
-   '</div><p class="notice">'+(liq?'Liquidations are '+(liq.source||'provider')+'. ':'')+(!cgLiq&&!ml.liquidations_4h&&caLiq?'Single-venue Coinalyze perpetual, not whole-market; Coinalyze · coinalyze.net. ':'')+(ml.liquidations_4h&&!cgLiq?'Marketlight CC BY 4.0 · marketlight.ai. ':'')+(flow?'Exchange balance sum covers '+flow.exchange_count+' provider-labelled exchanges; refresh is hourly. ':'')+(whale?'Large transfers are ≥$10m and not proof of accumulation. ':'')+flowMissing+(details?'Provider notes: '+details:row.configured&&!success?'API key is configured, but no endpoint returned usable data.':'')+(!row.configured?' Add COINGLASS_API_KEY as a GitHub Actions repository secret to enable CoinGlass.':'')+'</p></article>';
+   '</div><p class="notice">'+(liq?'Liquidations are '+(liq.source||'provider')+'. ':'')+(!cgLiq&&!ml.liquidations_4h&&caLiq?'Single-venue Coinalyze perpetual, not whole-market; Coinalyze · coinalyze.net. ':'')+(ml.liquidations_4h||ml.open_interest||ml.funding||ml.long_short?'Marketlight CC BY 4.0 · marketlight.ai. ':'')+(flow?'Exchange balance sum covers '+flow.exchange_count+' provider-labelled exchanges; refresh is hourly. ':'')+(whale?'Large transfers are ≥$10m and not proof of accumulation. ':'')+flowMissing+(details?'Provider notes: '+details:row.configured&&!success?'API key is configured, but no endpoint returned usable data.':'')+(!row.configured?' Add COINGLASS_API_KEY as a GitHub Actions repository secret to enable CoinGlass.':'')+'</p></article>';
  };
  target.innerHTML=['BTC','ETH','SOL'].map(asset=>card(asset,bundle.assets[asset]||{})).join('');
 }
