@@ -1,8 +1,8 @@
 {
-  "observations": 8,
+  "observations": 9,
   "assets": {
     "BTC": {
-      "observations": 8,
+      "observations": 9,
       "horizons": {
         "4h": {
           "matured": 0,
@@ -25,7 +25,7 @@
       }
     },
     "ETH": {
-      "observations": 8,
+      "observations": 9,
       "horizons": {
         "4h": {
           "matured": 0,
@@ -48,7 +48,7 @@
       }
     },
     "SOL": {
-      "observations": 8,
+      "observations": 9,
       "horizons": {
         "4h": {
           "matured": 0,
