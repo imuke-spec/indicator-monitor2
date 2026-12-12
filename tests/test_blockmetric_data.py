@@ -45,7 +45,7 @@ class BlockmetricAdapterTests(unittest.TestCase):
             if "/movements?" in url:
                 return {"data": [], "meta": {}}
             raise AssertionError(url)
-        result = fetch_blockmetric_snapshots("2026-12-12T06:01:00Z", transport)
+        result = fetch_blockmetric_snapshots("2026-12-12T06:01:00Z", transport, api_key="fixture-key", allow_public_display=True)
         self.assertIn("screener", result["unavailable"])
         self.assertIsNone(result["assets"]["BTC"]["screener"])
         self.assertIsNotNone(result["assets"]["BTC"]["liquidation_summary_24h"])
