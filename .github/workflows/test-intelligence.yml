@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/intelligence_primitives.py"
       - "scripts/market_scan.py"
+      - "scripts/strategy_engines.py"
       - "index.html"
       - "tests/**"
       - ".github/workflows/test-intelligence.yml"
