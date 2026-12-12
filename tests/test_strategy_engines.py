@@ -64,7 +64,8 @@ class StrategyEngineTests(unittest.TestCase):
         bearish = reversal_score({"rsi_change": -8, "macd_histogram_change_pct": -1.5,
                                   "price_change_pct": -1})
         squeeze = squeeze_score({"funding_rate_pct": -0.03, "open_interest_change_pct": 8,
-                                 "long_liquidation_usd": 100, "short_liquidation_usd": 900})
+                                 "long_liquidation_usd": 100, "short_liquidation_usd": 900,
+                                 "price_breakout_atr": 1})
         combined = combine_strategies({"accumulation": bullish, "squeeze": squeeze,
                                        "reversal": bearish})
         self.assertAlmostEqual(combined["opportunity_score"],
