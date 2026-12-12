@@ -13,7 +13,10 @@ ASSETS = ("BTC", "ETH", "SOL")
 BASE_URL = "https://marketlight.ai"
 
 def _http_get(url: str, headers: dict[str, str] | None = None, timeout: float = 15.0) -> Any:
-    request = Request(url, headers=headers or {\n        "Accept": "application/json",\n        "User-Agent": "IndicatorMonitor2/1.0 (+https://github.com/imuke-spec/indicator-monitor2)",\n    })
+    request = Request(url, headers=headers or {
+        "Accept": "application/json",
+        "User-Agent": "IndicatorMonitor2/1.0 (+https://github.com/imuke-spec/indicator-monitor2)",
+    })
     with urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
 
