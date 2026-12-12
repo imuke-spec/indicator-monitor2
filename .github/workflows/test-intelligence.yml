@@ -23,6 +23,8 @@ on:
       - "scripts/strategy_engines.py"
       - "scripts/public_market_data.py"
       - "scripts/coinglass_data.py"
+      - "scripts/blockmetric_data.py"
+      - "scripts/coinalyze_data.py"
       - "index.html"
       - "tests/**"
       - "docs/**"
@@ -64,6 +66,29 @@ jobs:
               except Exception as exc:
                   print(f"COINALYZE_API_KEY_CHECK_FAILED {type(exc).__name__}: {exc}")
                   raise SystemExit(1)
+          PY
+      - name: Validate live Coinalyze derivatives coverage
+        if: github.event_name == 'pull_request'
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
+        run: |
+          python - <<'PY'
+          from scripts.coinalyze_data import fetch_coinalyze_snapshots
+
+          result = fetch_coinalyze_snapshots()
+          if not result.get('authenticated'):
+              print('COINALYZE_LIVE_CHECK_FAILED authentication_or_catalogue')
+              raise SystemExit(1)
+
+          print(f"COINALYZE_MARKET_CATALOGUE_OK markets={result.get('market_catalogue_count', 0)}")
+          print(f"COINALYZE_REQUESTS={result.get('request_count', 0)}")
+          for asset in ('BTC', 'ETH', 'SOL'):
+              row = result.get('assets', {}).get(asset, {})
+              features = row.get('features', {})
+              histories = row.get('histories', {})
+              print(f"COINALYZE_{asset} market={row.get('symbol') or 'UNAVAILABLE'} exchange={row.get('exchange') or 'UNAVAILABLE'} features={','.join(sorted(features)) or 'NONE'} histories={','.join(sorted(histories)) or 'NONE'}")
+          for endpoint, error in result.get('unavailable', {}).items():
+              print(f"COINALYZE_ENDPOINT_UNAVAILABLE endpoint={endpoint} type={type(error).__name__}")
           PY
       - name: Validate dashboard JavaScript syntax
         run: |
