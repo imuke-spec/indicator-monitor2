@@ -1,0 +1,53 @@
+name: Intelligence foundation tests
+
+on:
+  push:
+    branches: ["feature/combined-intelligence-foundation"]
+    paths:
+      - "scripts/intelligence_primitives.py"
+      - "scripts/market_scan.py"
+      - "scripts/strategy_engines.py"
+      - "scripts/public_market_data.py"
+      - "scripts/coinglass_data.py"
+      - "index.html"
+      - "tests/**"
+      - "docs/**"
+      - ".github/workflows/test-intelligence.yml"
+  pull_request:
+    paths:
+      - "scripts/intelligence_primitives.py"
+      - "scripts/market_scan.py"
+      - "scripts/strategy_engines.py"
+      - "scripts/public_market_data.py"
+      - "scripts/coinglass_data.py"
+      - "index.html"
+      - "tests/**"
+      - "docs/**"
+      - ".github/workflows/test-intelligence.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate dashboard JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+          Path("/tmp/dashboard.js").write_text(script, encoding="utf-8")
+          PY
+          node --check /tmp/dashboard.js

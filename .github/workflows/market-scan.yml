@@ -33,6 +33,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run BTC ETH SOL scan
+        env:
+          COINGLASS_API_KEY: ${{ secrets.COINGLASS_API_KEY }}
         run: python scripts/market_scan.py
       - name: Publish latest scan for dashboard
         run: |
