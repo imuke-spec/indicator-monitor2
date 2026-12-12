@@ -12,9 +12,10 @@ from urllib.error import HTTPError, URLError
 
 ASSETS = ("BTC", "ETH", "SOL")
 BASE_URL = "https://marketlight.ai"
+USER_AGENT = "IndicatorMonitor2/1.0 (+https://github.com/imuke-spec/indicator-monitor2)"
 
 def _http_get(url: str, headers: dict[str, str] | None = None, timeout: float = 15.0) -> Any:
-    request = Request(url, headers=headers or {"Accept": "application/json"})
+    request = Request(url, headers=headers or {"Accept": "application/json", "User-Agent": USER_AGENT})
     with urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
 
@@ -22,7 +23,7 @@ def _get(path: str, params: dict[str, Any], transport: Callable[..., Any]) -> An
     url = f"{BASE_URL}{path}?{urlencode(params)}"
     try:
         try:
-            payload = transport(url, headers={"Accept": "application/json"}, timeout=15.0)
+            payload = transport(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT}, timeout=15.0)
         except TypeError:
             payload = transport(url)
     except HTTPError as exc:
