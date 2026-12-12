@@ -153,8 +153,7 @@ function renderPublicMarketData(bundle,coinalyze){
   const spot=features.spot_taker_imbalance_pct,spotObs=obs.spot_taker_imbalance_pct;
   const binanceFunding=features.funding_rate_pct,binanceFundingObs=obs.funding_rate_pct;
   const binanceOi=features.open_interest_change_pct,binanceOiObs=obs.open_interest_change_pct;
-  const usingBinanceFunding=binanceFunding!=null;
-  const usingBinanceOi=binanceOi!=null;
+  const usingBinanceFunding=binanceFunding!=null,usingBinanceOi=binanceOi!=null;
   const funding=usingBinanceFunding?binanceFunding:(cf.funding_rate!=null?cf.funding_rate*100:null);
   const fundingSource=usingBinanceFunding?'Binance Futures':'Coinalyze '+(ca.exchange||'perpetual');
   const fundingAge=usingBinanceFunding?(binanceFundingObs?binanceFundingObs.age_seconds:null):(updates.funding_rate?Math.max(0,Date.now()-updates.funding_rate*1000)/1000:null);
@@ -169,13 +168,19 @@ function renderPublicMarketData(bundle,coinalyze){
   const oiReason=unavailable.open_interest_change_pct||caUnavailable['open-interest']||'No fresh provider observation';
   const backup=ca.available?'Coinalyze primary: '+(ca.exchange||'selected venue'):'No Coinalyze data';
   const venues=Array.isArray(ca.venues)?ca.venues.filter(v=>['BINANCE','BYBIT','OKX'].includes(v.exchange)):[];
-  const venueRows=venues.map(v=>{const f=v.features||{},hist=v.histories||{},rh=hist.long_short_ratio_history_4h||[],last=rh.length?rh[rh.length-1]:null;const rate=f.funding_rate==null?'funding —':'funding '+(f.funding_rate*100).toFixed(4)+'%';const oiText=f.open_interest_usd==null?'OI —':'OI 
+  const venueRows=venues.map(v=>{
+   const f=v.features||{},hist=v.histories||{},rh=Array.isArray(hist.long_short_ratio_history_4h)?hist.long_short_ratio_history_4h:[],last=rh.length?rh[rh.length-1]:null;
+   const rate=f.funding_rate==null?'funding —':'funding '+(Number(f.funding_rate)*100).toFixed(4)+'%';
+   const oiText=f.open_interest_usd==null?'OI —':'OI $'+fmt(Number(f.open_interest_usd));
+   const ratio=last&&Number.isFinite(Number(last.r))?' · L/S '+Number(last.r).toFixed(2):'';
+   return '<small>'+v.exchange+' · '+rate+' · '+oiText+ratio+'</small>';
+  }).join('<br>');
   const next=obs.next_funding_time_utc;
   const spotPeriod=spotObs&&spotObs.source&&spotObs.source.includes('completed 4h bars')?'last completed 4h bar':'';
   const status=row.coverage||'Binance coverage unavailable';
   const notes=[];
   if(next)notes.push('Next Binance funding '+new Date(next).toLocaleString());
-  notes.push('Displayed values use the source named under each metric; '+backup+' is not used unless Binance data is unavailable.');
+  notes.push('Displayed values use the source named under each metric; '+backup+'.');
   notes.push(venues.length+' / 3 supported derivatives venues returned for '+asset+'.');
   if(venueRows)notes.push('Cross-exchange · '+venueRows);
   notes.push('Venue contracts are separate; values are not summed into a whole-market figure.');
