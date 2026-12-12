@@ -83,8 +83,9 @@ def accumulation_score(features: Mapping[str, Any]) -> StrategyResult:
       exchange_netflow_z: negative means net exchange outflow (bullish proxy)
       whale_net_accumulation_z: positive means large-holder accumulation
       spot_cvd_change_pct: positive means aggressive spot buying
-      spot_relative_volume: >1 means above-baseline spot volume
       higher_lows: boolean/0-1 structure confirmation
+    Spot relative volume is contextual confirmation and is deliberately not
+    assigned a directional vote.
     """
     netflow = _feature_points(features.get("exchange_netflow_z"),
                               lambda x: -x / 2.0)
@@ -92,16 +93,13 @@ def accumulation_score(features: Mapping[str, Any]) -> StrategyResult:
                             lambda x: x / 2.0)
     cvd = _feature_points(features.get("spot_cvd_change_pct"),
                           lambda x: x / 2.0)
-    volume = _feature_points(features.get("spot_relative_volume"),
-                             lambda x: (x - 1.0) / 0.75)
-    structure_raw = _finite(features.get("higher_lows"))
+     structure_raw = _finite(features.get("higher_lows"))
     structure = None if structure_raw is None else _clamp(2 * structure_raw - 1)
     return _result("accumulation", {
         "exchange_netflow_z": netflow,
         "whale_net_accumulation_z": whale,
         "spot_cvd_change_pct": cvd,
-        "spot_relative_volume": volume,
-        "higher_lows": structure,
+         "higher_lows": structure,
     }, 3, ("Exchange outflow is a proxy, not proof of cold-storage accumulation.",
            "Whale labels and entity clustering depend on provider methodology."))
 
@@ -111,16 +109,14 @@ def squeeze_score(features: Mapping[str, Any]) -> StrategyResult:
 
     Expected features:
       funding_rate_pct: positive crowded longs; negative crowded shorts
-      open_interest_change_pct: rising OI increases leverage/crowding context
       long_liquidation_usd, short_liquidation_usd: same-window liquidation values
       price_breakout_atr: signed distance beyond a defined range in ATR units
-      spot_relative_volume: volume confirmation
+    Open-interest expansion and volume are context/confirmation only; they
+    do not cast a directional vote in this score.
     """
     funding = _feature_points(features.get("funding_rate_pct"),
                               lambda x: -x / 0.03)
-    oi = _feature_points(features.get("open_interest_change_pct"),
-                         lambda x: x / 10.0)
-    long_liq = _finite(features.get("long_liquidation_usd"))
+     long_liq = _finite(features.get("long_liquidation_usd"))
     short_liq = _finite(features.get("short_liquidation_usd"))
     liquidation = None
     if long_liq is not None and short_liq is not None and min(long_liq, short_liq) >= 0:
@@ -128,14 +124,10 @@ def squeeze_score(features: Mapping[str, Any]) -> StrategyResult:
         liquidation = 0.0 if total == 0 else _clamp((short_liq - long_liq) / total)
     breakout = _feature_points(features.get("price_breakout_atr"),
                                lambda x: x / 1.5)
-    volume = _feature_points(features.get("spot_relative_volume"),
-                             lambda x: (x - 1.0) / 0.75)
-    return _result("squeeze", {
+     return _result("squeeze", {
         "funding_rate_pct": funding,
-        "open_interest_change_pct": oi,
         "liquidation_imbalance": liquidation,
         "price_breakout_atr": breakout,
-        "spot_relative_volume": volume,
     }, 3, ("Funding is interpreted contrarily: positive funding leans bearish; negative leans bullish.",
            "Liquidation imbalance is directional context, not a standalone squeeze trigger.",
            "OI expansion alone is not directional; combine with price and liquidation evidence."))
@@ -149,8 +141,8 @@ def reversal_score(features: Mapping[str, Any]) -> StrategyResult:
       macd_histogram_change_pct: signed change scaled by adapter to percent
       price_change_pct: signed return over matching lookback
       reclaim_ema20: boolean/0-1 close reclaim
-      volume_impulse: relative volume minus 1
       divergence: +1 bullish divergence, -1 bearish divergence, 0 none
+    Volume impulse is contextual confirmation and is not directional.
     """
     rsi = _feature_points(features.get("rsi_change"), lambda x: x / 10.0)
     macd = _feature_points(features.get("macd_histogram_change_pct"),
@@ -159,16 +151,13 @@ def reversal_score(features: Mapping[str, Any]) -> StrategyResult:
                             lambda x: x / 2.0)
     reclaim_raw = _finite(features.get("reclaim_ema20"))
     reclaim = None if reclaim_raw is None else _clamp(2 * reclaim_raw - 1)
-    volume = _feature_points(features.get("volume_impulse"),
-                             lambda x: x / 0.75)
-    divergence_raw = _finite(features.get("divergence"))
+     divergence_raw = _finite(features.get("divergence"))
     divergence = None if divergence_raw is None else _clamp(divergence_raw)
     return _result("reversal", {
         "rsi_change": rsi,
         "macd_histogram_change_pct": macd,
         "price_change_pct": price,
         "reclaim_ema20": reclaim,
-        "volume_impulse": volume,
         "divergence": divergence,
     }, 3, ("Feature lookbacks and units must be consistent across assets and runs.",
            "A reversal score does not establish that a new trend has been confirmed."))
