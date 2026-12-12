@@ -41,7 +41,7 @@ class BlockmetricAdapterTests(unittest.TestCase):
             if "/screener?" in url:
                 return {"error": {"code": "service_busy", "message": "retry later"}}
             if "/liquidations/summary?" in url:
-                return {"data": {"byCoin": []}, "meta": {}}
+                return {"data": {"byCoin": [{"coin": "BTC", "longUsd": 1, "shortUsd": 2, "count": 1}]}, "meta": {}}
             if "/movements?" in url:
                 return {"data": [], "meta": {}}
             raise AssertionError(url)
