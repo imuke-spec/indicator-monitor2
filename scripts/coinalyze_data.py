@@ -16,7 +16,9 @@ BASE_URL = "https://api.coinalyze.net/v1"
 ASSETS = ("BTC", "ETH", "SOL")
 EXCHANGE_PRIORITY = ("BINANCE", "BYBIT", "OKX")
 RETRY_DELAYS = (3.0, 8.0, 15.0)
+MAX_TOTAL_BACKOFF = 75.0  # seconds of waiting allowed per scan, so the 5-minute job limit is safe
 _sleep = time.sleep
+_backoff_used = [0.0]
 
 def _http_get(url: str, headers: dict[str, str], timeout: float = 15.0) -> Any:
     req = Request(url, headers=headers)
@@ -38,7 +40,11 @@ def _get(path: str, params: dict[str, Any], api_key: str, transport: Callable[..
                 wait = float((exc.headers or {}).get("Retry-After", ""))
             except (TypeError, ValueError):
                 wait = RETRY_DELAYS[attempt]
-            _sleep(min(max(wait, RETRY_DELAYS[attempt]), 30.0))
+            wait = min(max(wait, RETRY_DELAYS[attempt]), 30.0)
+            if _backoff_used[0] + wait > MAX_TOTAL_BACKOFF:
+                raise
+            _backoff_used[0] += wait
+            _sleep(wait)
     if not isinstance(payload, (list, dict)):
         raise ValueError(f"Coinalyze {path}: unexpected response type")
     return payload
@@ -108,6 +114,7 @@ def _by_symbol(rows: Any) -> dict[str, dict[str, Any]]:
 def fetch_coinalyze_snapshots(now_utc: str | None = None,
                                api_key: str | None = None,
                                transport: Callable[..., Any] = _http_get) -> dict[str, Any]:
+    _backoff_used[0] = 0.0
     now_utc = now_utc or datetime.now(timezone.utc).isoformat()
     api_key = api_key if api_key is not None else os.getenv("COINALYZE_API_KEY")
     if not api_key:

@@ -60,6 +60,7 @@ class CoinalyzeRetryTests(unittest.TestCase):
                 raise HTTPError(url, 429, "Too Many Requests", {}, None)
             return []
         old = cz._sleep
+        cz._backoff_used[0] = 0.0
         cz._sleep = sleeps.append
         try:
             self.assertEqual(cz._get("exchanges", {}, "k", transport), [])
@@ -80,6 +81,23 @@ class CoinalyzeRetryTests(unittest.TestCase):
                 cz._get("exchanges", {}, "k", transport)
         finally:
             cz._sleep = old
+
+    def test_total_backoff_budget_stops_retrying(self):
+        from urllib.error import HTTPError
+        from scripts import coinalyze_data as cz
+        slept = []
+        def transport(url, headers=None, timeout=15):
+            raise HTTPError(url, 429, "Too Many Requests", {}, None)
+        old = cz._sleep
+        cz._sleep = slept.append
+        cz._backoff_used[0] = cz.MAX_TOTAL_BACKOFF - 1.0
+        try:
+            with self.assertRaises(HTTPError):
+                cz._get("exchanges", {}, "k", transport)
+        finally:
+            cz._sleep = old
+            cz._backoff_used[0] = 0.0
+        self.assertEqual(slept, [])
 
 
 if __name__=="__main__": unittest.main()
