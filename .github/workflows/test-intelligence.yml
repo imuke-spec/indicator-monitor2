@@ -8,6 +8,7 @@ on:
       - "scripts/market_scan.py"
       - "scripts/strategy_engines.py"
       - "scripts/public_market_data.py"
+      - "scripts/coinglass_data.py"
       - "index.html"
       - "tests/**"
       - ".github/workflows/test-intelligence.yml"
