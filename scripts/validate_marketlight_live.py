@@ -13,7 +13,8 @@ from marketlight_data import ASSETS, fetch_marketlight_snapshots
 def main() -> int:
     data = fetch_marketlight_snapshots()
     assets = data.get("assets", {})
-    failures: list[str] = []\n    access_blocked: list[str] = []
+    failures: list[str] = []
+    access_blocked: list[str] = []
     print("Marketlight live API smoke check (read-only)")
     print(f"Requests completed: {data.get('request_count', 0)}")
 
