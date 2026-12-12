@@ -49,7 +49,7 @@ class PublicMarketDataTests(unittest.TestCase):
             if "/openInterestHist" in url:
                 return [
                     {"sumOpenInterestValue": "100", "timestamp": NOW - 10*3600000},
-                    {"sumOpenInterestValue": "110", "timestamp": NOW - 4*3600000},
+                    {"sumOpenInterestValue": "110", "timestamp": NOW - 6*3600000},
                 ]
             raise AssertionError(url)
 
