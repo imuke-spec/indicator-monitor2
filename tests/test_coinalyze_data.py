@@ -6,11 +6,13 @@ class CoinalyzeTests(unittest.TestCase):
         calls=[]
         def transport(url, headers=None, timeout=15):
             calls.append((url,headers))
+            if "/exchanges" in url:
+                return [{"code":"A","name":"BINANCE"},{"code":"6","name":"BYBIT"},{"code":"9","name":"OKX"}]
             if "future-markets" in url:
                 return [
-                    {"symbol":"BTCUSDT_PERP.BINANCE","base_asset":"BTC","quote_asset":"USDT","exchange":"BINANCE","is_perpetual":True,"margined":"STABLE"},
-                    {"symbol":"ETHUSDT_PERP.BYBIT","base_asset":"ETH","quote_asset":"USDT","exchange":"BYBIT","is_perpetual":True,"margined":"STABLE"},
-                    {"symbol":"SOLUSDT_PERP.OKX","base_asset":"SOL","quote_asset":"USDT","exchange":"OKX","is_perpetual":True,"margined":"STABLE"}]
+                    {"symbol":"BTCUSDT_PERP.BINANCE","base_asset":"BTC","quote_asset":"USDT","exchange":"A","is_perpetual":True,"margined":"STABLE"},
+                    {"symbol":"ETHUSDT_PERP.BYBIT","base_asset":"ETH","quote_asset":"USDT","exchange":"6","is_perpetual":True,"margined":"STABLE"},
+                    {"symbol":"SOLUSDT_PERP.OKX","base_asset":"SOL","quote_asset":"USDT","exchange":"9","is_perpetual":True,"margined":"STABLE"}]
             if "open-interest" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":1000000,"update":1797060000}]
             if "funding-rate" in url and "predicted" not in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":0.0001,"update":1797060000}]
             if "predicted-funding-rate" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":0.0002,"update":1797060000}]
@@ -19,13 +21,13 @@ class CoinalyzeTests(unittest.TestCase):
             raise AssertionError(url)
         result=fetch_coinalyze_snapshots("2026-12-12T07:00:00Z","fixture-key",transport)
         self.assertTrue(result["authenticated"])
-        self.assertEqual(result["request_count"],6)
+        self.assertEqual(result["request_count"],7)
         self.assertEqual(result["assets"]["BTC"]["exchange"],"BINANCE")
         self.assertEqual(result["assets"]["ETH"]["exchange"],"BYBIT")
         self.assertEqual(result["assets"]["SOL"]["exchange"],"OKX")
         self.assertEqual(result["assets"]["BTC"]["features"]["open_interest_usd"],1000000)
         self.assertEqual(result["assets"]["BTC"]["features"]["funding_rate"],0.0001)
-        self.assertEqual(len(calls),6)
+        self.assertEqual(len(calls),7)
         self.assertTrue(all(x[1]["api_key"]=="fixture-key" for x in calls))
 
     def test_missing_key_makes_no_calls(self):
