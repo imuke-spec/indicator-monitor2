@@ -162,15 +162,15 @@ function renderPublicMarketData(bundle,coinalyze){
    '</div><p class="notice">'+notes.join(' · ')+'</p></article>';
  }).join('');
 }
-function renderCoinGlassData(bundle){
+function renderCoinGlassData(bundle,marketlight){
  const target=el('onchainCards');
  if(!target)return;
  if(!bundle||!bundle.assets){target.innerHTML='<article class="asset"><b class="amber">UNAVAILABLE</b><p class="notice">CoinGlass data is not present in this scheduled scan.</p></article>';return;}
  const card=(asset,row)=>{
-  const obs=row.observations||{},liq=obs.liquidations_4h,flow=obs.exchange_balance_change_1d,whale=obs.whale_transfers_24h,errors=row.unavailable||{};
+  const obs=row.observations||{},cgLiq=obs.liquidations_4h,ml=((marketlight||{}).assets||{})[asset]||{},liq=cgLiq||(ml.liquidations_4h?{...ml.liquidations_4h,source:'Marketlight Free API'}:null),flow=obs.exchange_balance_change_1d,whale=obs.whale_transfers_24h,errors=row.unavailable||{};
   const stat=(label,value,unit='')=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'<span class="amber">UNAVAILABLE</span>':fmt(value)+unit)+'</b></div>';
   const success=Boolean(liq||flow||whale);
-  const status=success?'Data retrieved':row.configured?'Key configured · requests failing':'API key not configured';
+  const status=cgLiq?'CoinGlass data retrieved':ml.available?'Marketlight liquidation fallback active':row.configured?'CoinGlass key configured · requests failing':'CoinGlass API key not configured';
   const details=Object.entries(errors).map(([key,value])=>key+': '+value).join(' · ');
   return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+status+'</span></div><div class="metrics">'+
    stat('Long liquidations · 4h',liq?liq.long_usd:null,' USD')+
@@ -179,7 +179,7 @@ function renderCoinGlassData(bundle){
    stat('Large transfers · 24h',whale?whale.count:null)+
    stat('Labelled exchange inflow',whale?whale.labelled_exchange_inflow_usd:null,' USD')+
    stat('Labelled exchange outflow',whale?whale.labelled_exchange_outflow_usd:null,' USD')+
-   '</div><p class="notice">'+(liq?'Liquidations are rolling 4h totals. ':'')+(flow?'Exchange balance sum covers '+flow.exchange_count+' provider-labelled exchanges; refresh is hourly. ':'')+(whale?'Large transfers are ≥$10m and not proof of accumulation. ':'')+(details?'Provider errors: '+details:row.configured&&!success?'API key is configured, but no endpoint returned usable data.':'')+(!row.configured?'Add COINGLASS_API_KEY as a GitHub Actions repository secret to enable this feed.':'')+'</p></article>';
+   '</div><p class="notice">'+(liq?'Liquidations are rolling 4h totals · '+(liq.source||'provider')+'. ':'')+(ml.available&&!cgLiq?'Marketlight CC BY 4.0 · marketlight.ai. ':'')+(flow?'Exchange balance sum covers '+flow.exchange_count+' provider-labelled exchanges; refresh is hourly. ':'')+(whale?'Large transfers are ≥$10m and not proof of accumulation. ':'')+(details?'Provider errors: '+details:row.configured&&!success?'API key is configured, but no endpoint returned usable data.':'')+(!row.configured?'Add COINGLASS_API_KEY as a GitHub Actions repository secret to enable this feed.':'')+'</p></article>';
  };
  target.innerHTML=['BTC','ETH','SOL'].map(asset=>card(asset,bundle.assets[asset]||{})).join('');
 }
@@ -208,7 +208,7 @@ async function loadScheduled(){
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
   const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
   renderPublicMarketData(d.public_market_data,d.coinalyze_data);
-  renderCoinGlassData(d.coinglass_data);
+  renderCoinGlassData(d.coinglass_data,d.marketlight_data);
   renderShadowSignals(d.shadow_signals);
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
