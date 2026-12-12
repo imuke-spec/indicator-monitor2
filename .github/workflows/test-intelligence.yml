@@ -11,6 +11,7 @@ on:
       - "scripts/coinglass_data.py"
       - "scripts/blockmetric_data.py"
       - "scripts/coinalyze_data.py"
+      - "scripts/shadow_signals.py"
       - "tests/test_coinalyze_data.py"
       - "index.html"
       - "tests/**"
