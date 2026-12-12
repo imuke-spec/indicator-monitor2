@@ -27,6 +27,8 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
 <section class="panel" style="margin-top:14px" id="positioningPanel">
  <div class="asset-top"><h2 style="margin:0">Spot flow &amp; derivatives positioning</h2><span class="pill">Binance public data</span></div>
  <div class="grid" id="positioningCards"><article class="asset">Loading BTC / ETH / SOL positioning…</article></div>
+ <h2 style="margin-top:20px">Liquidations &amp; on-chain flows</h2>
+ <div class="grid" id="onchainCards"><article class="asset">Waiting for optional CoinGlass data…</article></div>
  <p class="notice">Spot imbalance is Binance-only taker-flow context, not whole-market CVD. Funding and open interest describe positioning, not a directional signal by themselves. Whale exchange flows and liquidation totals are not connected yet.</p>
 </section>
 <section class="panel" style="margin-top:14px" id="investmentReadiness">
@@ -136,12 +138,32 @@ function renderPublicMarketData(bundle){
    '</div><p class="notice">'+nextText+'</p></article>';
  }).join('');
 }
+function renderCoinGlassData(bundle){
+ const target=el('onchainCards');
+ if(!target)return;
+ if(!bundle||!bundle.assets){target.innerHTML='<article class="asset"><b class="amber">UNAVAILABLE</b><p class="notice">CoinGlass data is not present in this scheduled scan.</p></article>';return;}
+ const card=(asset,row)=>{
+  const obs=row.observations||{},liq=obs.liquidations_4h,flow=obs.exchange_balance_change_1d,whale=obs.whale_transfers_24h;
+  const stat=(label,value,unit='')=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'UNAVAILABLE':fmt(value)+unit)+'</b></div>';
+  const status=row.configured?'CoinGlass connected':'API key not configured';
+  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+status+'</span></div><div class="metrics">'+
+   stat('Long liquidations · 4h',liq?liq.long_usd:null,' USD')+
+   stat('Short liquidations · 4h',liq?liq.short_usd:null,' USD')+
+   stat('Exchange balance change · 1d',flow?flow.net_change_coins:null,' '+asset)+
+   stat('Large transfers · 24h',whale?whale.count:null)+
+   stat('Labelled exchange inflow',whale?whale.labelled_exchange_inflow_usd:null,' USD')+
+   stat('Labelled exchange outflow',whale?whale.labelled_exchange_outflow_usd:null,' USD')+
+   '</div><p class="notice">'+(liq?'Liquidations are rolling 4h totals. ':'')+(flow?'Exchange balance sum covers '+flow.exchange_count+' provider-labelled exchanges; refresh is hourly. ':'')+(whale?'Large transfers are ≥$10m and not proof of accumulation. ':'')+(!row.configured?'Add COINGLASS_API_KEY as a GitHub Actions repository secret to enable this feed.':'')+'</p></article>';
+ };
+ target.innerHTML=['BTC','ETH','SOL'].map(asset=>card(asset,bundle.assets[asset]||{})).join('');
+}
 async function loadScheduled(){
  try{
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
   const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
   renderPublicMarketData(d.public_market_data);
+  renderCoinGlassData(d.coinglass_data);
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
   el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
