@@ -1,0 +1,27 @@
+name: Marketlight live API check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/marketlight_data.py"
+      - "scripts/validate_marketlight_live.py"
+      - ".github/workflows/marketlight-live.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-marketlight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate live Marketlight derivatives data
+        run: python scripts/validate_marketlight_live.py
