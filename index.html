@@ -140,7 +140,8 @@ async function loadScheduled(){
  try{
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
-  const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();\n  renderPublicMarketData(d.public_market_data);
+  const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
+  renderPublicMarketData(d.public_market_data);
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
   el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
