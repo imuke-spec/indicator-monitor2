@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:24:58.355847+00:00",
+  "generated_at": "2026-12-12T09:29:27.924780+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
@@ -161,13 +161,13 @@
     }
   ],
   "public_market_data": {
-    "generated_at_utc": "2026-12-12T09:24:54.270000+00:00",
+    "generated_at_utc": "2026-12-12T09:29:24.093000+00:00",
     "source": "Binance public Spot and USD-M Futures REST market data",
     "assets": {
       "BTC": {
         "asset": "BTC",
         "symbol": "BTCUSDT",
-        "generated_at_utc": "2026-12-12T09:24:52.190000+00:00",
+        "generated_at_utc": "2026-12-12T09:29:22.748000+00:00",
         "features": {
           "spot_taker_imbalance_pct": -6.8725
         },
@@ -176,7 +176,7 @@
             "value": -6.8725,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 5092.2,
+            "age_seconds": 5362.7,
             "stale": false,
             "units": "% of base volume"
           }
@@ -196,7 +196,7 @@
       "ETH": {
         "asset": "ETH",
         "symbol": "ETHUSDT",
-        "generated_at_utc": "2026-12-12T09:24:52.920000+00:00",
+        "generated_at_utc": "2026-12-12T09:29:23.198000+00:00",
         "features": {
           "spot_taker_imbalance_pct": -0.7645
         },
@@ -205,7 +205,7 @@
             "value": -0.7645,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 5092.9,
+            "age_seconds": 5363.2,
             "stale": false,
             "units": "% of base volume"
           }
@@ -225,7 +225,7 @@
       "SOL": {
         "asset": "SOL",
         "symbol": "SOLUSDT",
-        "generated_at_utc": "2026-12-12T09:24:53.594000+00:00",
+        "generated_at_utc": "2026-12-12T09:29:23.646000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 2.2333
         },
@@ -234,7 +234,7 @@
             "value": 2.2333,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-12T07:59:59.999000+00:00",
-            "age_seconds": 5093.6,
+            "age_seconds": 5363.6,
             "stale": false,
             "units": "% of base volume"
           }
@@ -256,20 +256,20 @@
   },
   "coinglass_data": {
     "provider": "CoinGlass public API v4",
-    "generated_at_utc": "2026-12-12T09:24:54.270000+00:00",
+    "generated_at_utc": "2026-12-12T09:29:24.093000+00:00",
     "configured": true,
     "read_only": true,
     "assets": {
       "BTC": {
         "asset": "BTC",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T09:24:54.270000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:29:24.093000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
-          "liquidations_4h": "CoinGlass returned an unsuccessful or unexpected response",
-          "exchange_netflow_1d": "CoinGlass returned an unsuccessful or unexpected response",
-          "whale_transfers_24h": "CoinGlass returned an unsuccessful or unexpected response"
+          "liquidations_4h": "CoinGlass API code 401: Upgrade plan",
+          "exchange_netflow_1d": "CoinGlass API code 401: Upgrade plan",
+          "whale_transfers_24h": "CoinGlass API code 401: Upgrade plan"
         },
         "whale_transfers": [],
         "limitations": [
@@ -277,19 +277,20 @@
           "Exchange balance endpoint refreshes hourly and does not return a source timestamp; retrieval time is not observation time.",
           "Large transfers are not proof of buying, selling or accumulation; internal exchange and custodian transfers can mislead.",
           "Only explicitly labelled exchange endpoints are classified as exchange inflow/outflow; unknown labels remain unclassified.",
-          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze."
+          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze.",
+          "CoinGlass whale-transfer endpoint requires at least the Startup API plan; permission errors are surfaced per endpoint."
         ]
       },
       "ETH": {
         "asset": "ETH",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T09:24:54.270000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:29:24.093000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
-          "liquidations_4h": "CoinGlass returned an unsuccessful or unexpected response",
-          "exchange_netflow_1d": "CoinGlass returned an unsuccessful or unexpected response",
-          "whale_transfers_24h": "CoinGlass returned an unsuccessful or unexpected response"
+          "liquidations_4h": "CoinGlass API code 401: Upgrade plan",
+          "exchange_netflow_1d": "CoinGlass API code 401: Upgrade plan",
+          "whale_transfers_24h": "CoinGlass API code 401: Upgrade plan"
         },
         "whale_transfers": [],
         "limitations": [
@@ -297,19 +298,20 @@
           "Exchange balance endpoint refreshes hourly and does not return a source timestamp; retrieval time is not observation time.",
           "Large transfers are not proof of buying, selling or accumulation; internal exchange and custodian transfers can mislead.",
           "Only explicitly labelled exchange endpoints are classified as exchange inflow/outflow; unknown labels remain unclassified.",
-          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze."
+          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze.",
+          "CoinGlass whale-transfer endpoint requires at least the Startup API plan; permission errors are surfaced per endpoint."
         ]
       },
       "SOL": {
         "asset": "SOL",
         "configured": true,
-        "retrieved_at_utc": "2026-12-12T09:24:54.270000+00:00",
+        "retrieved_at_utc": "2026-12-12T09:29:24.093000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
-          "liquidations_4h": "CoinGlass returned an unsuccessful or unexpected response",
+          "liquidations_4h": "CoinGlass API code 401: Upgrade plan",
           "exchange_netflow_1d": "CoinGlass exchange-balance documentation does not currently list SOL as a supported symbol.",
-          "whale_transfers_24h": "CoinGlass returned an unsuccessful or unexpected response"
+          "whale_transfers_24h": "CoinGlass API code 401: Upgrade plan"
         },
         "whale_transfers": [],
         "limitations": [
@@ -317,14 +319,15 @@
           "Exchange balance endpoint refreshes hourly and does not return a source timestamp; retrieval time is not observation time.",
           "Large transfers are not proof of buying, selling or accumulation; internal exchange and custodian transfers can mislead.",
           "Only explicitly labelled exchange endpoints are classified as exchange inflow/outflow; unknown labels remain unclassified.",
-          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze."
+          "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze.",
+          "CoinGlass whale-transfer endpoint requires at least the Startup API plan; permission errors are surfaced per endpoint."
         ]
       }
     }
   },
   "blockmetric_data": {
     "provider": "Blockmetric API v1",
-    "generated_at_utc": "2026-12-12T09:24:58.355863+00:00",
+    "generated_at_utc": "2026-12-12T09:29:27.924807+00:00",
     "configured": false,
     "access_mode": "disabled",
     "request_count": 0,
@@ -378,7 +381,7 @@
   },
   "coinalyze_data": {
     "provider": "Coinalyze",
-    "generated_at_utc": "2026-12-12T09:24:56.288066+00:00",
+    "generated_at_utc": "2026-12-12T09:29:25.278218+00:00",
     "configured": true,
     "authenticated": true,
     "read_only": true,
@@ -405,9 +408,9 @@
         "symbol": "BTCUSDT.6",
         "exchange": "BYBIT",
         "features": {
-          "open_interest_usd": 3276154323.2245,
+          "open_interest_usd": 3279950108.6463003,
           "funding_rate": 0.005265,
-          "predicted_funding_rate": 0.00079
+          "predicted_funding_rate": 0.000425
         },
         "histories": {
           "liquidation_history_4h": [
@@ -438,8 +441,8 @@
             },
             {
               "t": 1797062400,
-              "l": 11460.6827,
-              "s": 1067460.3509
+              "l": 11475.962099999999,
+              "s": 1068883.4907
             }
           ],
           "long_short_ratio_history_4h": [
@@ -482,9 +485,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797067497565,
-          "funding_rate": 1797067494854,
-          "predicted_funding_rate": 1797067497957
+          "open_interest_usd": 1797067766570,
+          "funding_rate": 1797067764889,
+          "predicted_funding_rate": 1797067766902
         },
         "unavailable": {},
         "limitations": [
@@ -515,9 +518,9 @@
         "symbol": "ETHUSDT.6",
         "exchange": "BYBIT",
         "features": {
-          "open_interest_usd": 1063578083.8165,
+          "open_interest_usd": 1065169804.6395,
           "funding_rate": 0.001577,
-          "predicted_funding_rate": 0.00226
+          "predicted_funding_rate": 0.00203
         },
         "histories": {
           "liquidation_history_4h": [
@@ -548,8 +551,8 @@
             },
             {
               "t": 1797062400,
-              "l": 190.05220000000003,
-              "s": 73652.5372
+              "l": 190.2537,
+              "s": 73730.6262
             }
           ],
           "long_short_ratio_history_4h": [
@@ -592,9 +595,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797067497469,
-          "funding_rate": 1797067495106,
-          "predicted_funding_rate": 1797067497765
+          "open_interest_usd": 1797067766558,
+          "funding_rate": 1797067765141,
+          "predicted_funding_rate": 1797067766878
         },
         "unavailable": {},
         "limitations": [
@@ -625,9 +628,9 @@
         "symbol": "SOLUSDT_PERP.A",
         "exchange": "BINANCE",
         "features": {
-          "open_interest_usd": 576073620.3254,
+          "open_interest_usd": 576463951.8066,
           "funding_rate": 0.003311,
-          "predicted_funding_rate": 0.005212
+          "predicted_funding_rate": 0.005338
         },
         "histories": {
           "liquidation_history_4h": [
@@ -658,8 +661,8 @@
             },
             {
               "t": 1797062400,
-              "l": 13597.1676,
-              "s": 4632.0718
+              "l": 13606.6068,
+              "s": 4635.2874
             }
           ],
           "long_short_ratio_history_4h": [
@@ -702,9 +705,9 @@
           ]
         },
         "source_updates": {
-          "open_interest_usd": 1797067492342,
-          "funding_rate": 1797067493865,
-          "predicted_funding_rate": 1797067497345
+          "open_interest_usd": 1797067762546,
+          "funding_rate": 1797067764051,
+          "predicted_funding_rate": 1797067764529
         },
         "unavailable": {},
         "limitations": [
@@ -721,7 +724,7 @@
     "attribution": "Data by Coinalyze \u00b7 https://coinalyze.net/"
   },
   "shadow_signals": {
-    "generated_at_utc": "2026-12-12T09:24:58.355880+00:00",
+    "generated_at_utc": "2026-12-12T09:29:27.924832+00:00",
     "mode": "shadow_only",
     "scores_influenced": false,
     "assets": {
@@ -773,8 +776,8 @@
           "coinalyze_market": "BTCUSDT.6",
           "coinalyze_exchange": "BYBIT",
           "coinalyze_funding_age_minutes": 0.1,
-          "coinalyze_long_short_age_minutes": 85.0,
-          "spot_taker_age_minutes": 84.9,
+          "coinalyze_long_short_age_minutes": 89.5,
+          "spot_taker_age_minutes": 89.4,
           "coinalyze_configured": true,
           "spot_taker_available": true,
           "coinglass_configured": true
@@ -827,9 +830,9 @@
         "data_quality": {
           "coinalyze_market": "ETHUSDT.6",
           "coinalyze_exchange": "BYBIT",
-          "coinalyze_funding_age_minutes": 0.1,
-          "coinalyze_long_short_age_minutes": 85.0,
-          "spot_taker_age_minutes": 84.9,
+          "coinalyze_funding_age_minutes": 0.0,
+          "coinalyze_long_short_age_minutes": 89.5,
+          "spot_taker_age_minutes": 89.4,
           "coinalyze_configured": true,
           "spot_taker_available": true,
           "coinglass_configured": true
@@ -883,8 +886,8 @@
           "coinalyze_market": "SOLUSDT_PERP.A",
           "coinalyze_exchange": "BINANCE",
           "coinalyze_funding_age_minutes": 0.1,
-          "coinalyze_long_short_age_minutes": 85.0,
-          "spot_taker_age_minutes": 84.9,
+          "coinalyze_long_short_age_minutes": 89.5,
+          "spot_taker_age_minutes": 89.4,
           "coinalyze_configured": true,
           "spot_taker_available": true,
           "coinglass_configured": true
