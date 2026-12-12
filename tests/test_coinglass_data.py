@@ -58,6 +58,14 @@ class CoinGlassAdapterTests(unittest.TestCase):
         self.assertNotIn("long_liquidation_usd", result["features"])
         self.assertIn("liquidations_4h", result["unavailable"])
 
+    def test_provider_business_error_is_preserved(self):
+        def transport(url, headers=None, timeout=15):
+            return {"code": "400", "msg": "API plan does not include this endpoint", "data": []}
+        result = fetch_asset_context("BTC", "test-key", NOW, transport)
+        self.assertIn("API plan does not include this endpoint", result["unavailable"]["liquidations_4h"])
+        self.assertIn("API plan does not include this endpoint", result["unavailable"]["exchange_netflow_1d"])
+        self.assertIn("API plan does not include this endpoint", result["unavailable"]["whale_transfers_24h"])
+
     def test_asset_failure_is_isolated(self):
         result = fetch_coinglass_snapshots(
             "test-key", NOW,
