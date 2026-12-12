@@ -7,6 +7,7 @@ on:
       - "scripts/market_scan.py"
       - "scripts/blockmetric_data.py"
       - "scripts/coinalyze_data.py"
+      - "scripts/coinglass_data.py"
       - "scripts/shadow_signals.py"
       - ".github/workflows/market-scan.yml"
       - "index.html"
