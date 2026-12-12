@@ -1,5 +1,7 @@
 import unittest
 
+from scripts.market_scan import rsi
+
 from scripts.intelligence_primitives import (
     completed_candles,
     confidence_score,
@@ -76,6 +78,21 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(confidence_score(100, 3, 100), 100.0)
         self.assertIsNone(confidence_score(None, 3, 100))
         self.assertIsNone(confidence_score(80, -1, 80))
+
+
+class WilderRsiTests(unittest.TestCase):
+    def test_constant_series_returns_neutral_rsi(self):
+        self.assertEqual(rsi([100.0] * 20), 50.0)
+
+    def test_monotonic_rise_returns_100(self):
+        self.assertEqual(rsi([float(x) for x in range(1, 21)]), 100.0)
+
+    def test_monotonic_fall_returns_zero(self):
+        self.assertEqual(rsi([float(x) for x in range(20, 0, -1)]), 0.0)
+
+    def test_requires_sufficient_history(self):
+        with self.assertRaises(ValueError):
+            rsi([1.0] * 14)
 
 
 if __name__ == "__main__":
