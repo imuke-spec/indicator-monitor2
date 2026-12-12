@@ -24,6 +24,11 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
 <div><a class="btn" href="./toros.html">Toros monitor ↗</a> <span class="pill" id="status">Connecting…</span> <button class="btn" id="refresh">Refresh scan</button></div></header>
 <section class="grid" id="assets"><article class="asset">Loading BTC…</article><article class="asset">Loading ETH…</article><article class="asset">Loading SOL…</article></section>
 <section class="panel" style="margin-top:14px"><h2>Scheduled scan · BTC / ETH / SOL</h2><div id="scheduledScan" class="notice">Loading latest GitHub scan…</div><p class="notice">Four-hour server scan. Leveraged figures are simplified underlying-return scenarios, not live Toros token prices, NAV or product performance.</p></section>
+<section class="panel" style="margin-top:14px" id="positioningPanel">
+ <div class="asset-top"><h2 style="margin:0">Spot flow &amp; derivatives positioning</h2><span class="pill">Binance public data</span></div>
+ <div class="grid" id="positioningCards"><article class="asset">Loading BTC / ETH / SOL positioning…</article></div>
+ <p class="notice">Spot imbalance is Binance-only taker-flow context, not whole-market CVD. Funding and open interest describe positioning, not a directional signal by themselves. Whale exchange flows and liquidation totals are not connected yet.</p>
+</section>
 <section class="panel" style="margin-top:14px" id="investmentReadiness">
  <div class="asset-top"><h2 style="margin:0">Investment readiness · BTC / ETH</h2><span class="pill" id="readinessUpdated">Waiting for latest scan</span></div>
  <p class="notice">A rules-based decision aid using completed daily candles and the 4-hour trend score. It never places trades. “Buy” means conditions support considering a staged entry, not an all-in recommendation.</p>
@@ -104,11 +109,38 @@ function renderPiCycle(pi){
  const refRows=refs.map(x=>'<div class="row"><span>'+x.cycle+'</span><b>'+x.approximate_cross_date+'</b></div>').join('');
  target.innerHTML='<div class="asset-top"><div><div class="signal '+cls+'">'+pi.label+'</div><div class="price">'+Number(pi.ratio).toFixed(3)+'×</div><div class="notice">'+(gap>=0?gap.toFixed(1)+'% above':Math.abs(gap).toFixed(1)+'% below')+' threshold (1.000)</div></div><div class="pill">Daily close: '+pi.last_completed_daily_close_utc+'</div></div><div class="metrics"><div class="metric"><small>150-day EMA</small><b>$'+fmt(pi.ema150_usd)+'</b></div><div class="metric"><small>0.745 × 471-day SMA</small><b>$'+fmt(pi.adjusted_sma471_usd)+'</b></div><div class="metric"><small>BTC daily close</small><b>$'+fmt(pi.last_completed_daily_close_usd)+'</b></div></div><p class="notice">'+pi.explanation+'</p><h3 style="font-size:14px;margin:18px 0 6px">Historical crosses in available data</h3>'+rows+'<h3 style="font-size:14px;margin:18px 0 6px">Published reference dates</h3>'+refRows+'<p class="notice">'+(pi.historical_reference_note||'')+'</p><p class="notice">Available history: '+pi.history_window_start+' to '+pi.history_window_end+'. '+(pi.history_note||'')+'</p>';
 }
+function renderPublicMarketData(bundle){
+ const target=el('positioningCards');
+ if(!target)return;
+ if(!bundle||!bundle.assets){target.innerHTML='<p class="notice">Positioning data is not present in this scheduled scan yet.</p>';return;}
+ const metric=(features,observations,key,label,unit)=>{
+  const observation=observations[key],value=features[key];
+  if(value==null){
+   const status=observation&&observation.stale?'STALE · excluded':'UNAVAILABLE';
+   const detail=observation&&observation.observed_at_utc?'Observed '+new Date(observation.observed_at_utc).toLocaleString():'No observation in this scan';
+   return '<div class="metric"><small>'+label+'</small><b class="amber">'+status+'</b><small>'+detail+'</small></div>';
+  }
+  const age=Number(observation&&observation.age_seconds);
+  const ageLabel=Number.isFinite(age)?(age<60?Math.round(age)+'s ago':Math.round(age/60)+'m ago'):'time unknown';
+  return '<div class="metric"><small>'+label+'</small><b>'+fmt(value)+unit+'</b><small>'+ageLabel+'</small></div>';
+ };
+ target.innerHTML=['BTC','ETH','SOL'].map(asset=>{
+  const row=bundle.assets[asset]||{},features=row.features||{},observations=row.observations||{};
+  const coverage=row.coverage||'0/3';
+  const next=observations.next_funding_time_utc;
+  const nextText=next?'Next funding '+new Date(next).toLocaleString():'';
+  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+coverage+'</span></div><div class="metrics">'+
+   metric(features,observations,'spot_taker_imbalance_pct','Spot taker imbalance','%')+
+   metric(features,observations,'funding_rate_pct','Perpetual funding','%')+
+   metric(features,observations,'open_interest_change_pct','4h open-interest notional','%')+
+   '</div><p class="notice">'+nextText+'</p></article>';
+ }).join('');
+}
 async function loadScheduled(){
  try{
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
-  const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
+  const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();\n  renderPublicMarketData(d.public_market_data);
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
   el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
