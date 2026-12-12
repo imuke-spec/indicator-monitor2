@@ -222,6 +222,7 @@ def main():
         "source": "Kraken public 4-hour OHLC candles",
         "timeframe": "4h market scan + completed 1d accumulation signals",
         "assets": results,
+        "public_market_data": fetch_market_snapshots(),
         "errors": errors,
         "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
         "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."
