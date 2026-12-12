@@ -6,8 +6,8 @@ No wallet addresses are published and no provider data votes in strategy
 scores until field semantics and historical coverage are validated.
 """
 from __future__ import annotations
-import json, time
-from datetime import datetime, timezone
+import json, os
+from datetime import datetime, timezone, timedelta
 from typing import Any, Callable
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -24,9 +24,9 @@ def _http_get(url: str, headers: dict[str, str], timeout: float = 15.0) -> Any:
     with urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
 
-def _request(path: str, params: dict[str, Any], transport: Callable[..., Any]) -> tuple[Any, dict[str, Any]]:
+def _request(path: str, params: dict[str, Any], transport: Callable[..., Any], api_key: str) -> tuple[Any, dict[str, Any]]:
     url = f"{BASE_URL}{path}?{urlencode(params)}"
-    headers = {"X-Blockmetric-Access": "public", "Accept": "application/json"}
+    headers = {"Authorization": f"Bearer {api_key}", "Accept": "application/json"}
     try:
         payload = transport(url, headers=headers, timeout=15.0)
     except TypeError:
@@ -57,9 +57,24 @@ def _meta_stamp(meta: dict[str, Any]) -> str | None:
     value = meta.get("updatedAt")
     return value if isinstance(value, str) and value else None
 
-def fetch_blockmetric_snapshots(now_utc: str | None = None, transport: Callable[..., Any] = _http_get) -> dict[str, Any]:
-    """Fetch one global screener, liquidation summary and whale movements feed."""
+def fetch_blockmetric_snapshots(now_utc: str | None = None, transport: Callable[..., Any] = _http_get,
+                                api_key: str | None = None, allow_public_display: bool | None = None) -> dict[str, Any]:
+    """Fetch Blockmetric only with an API key explicitly licensed for public display."""
     now_utc = now_utc or _utc_now()
+    api_key = api_key if api_key is not None else os.getenv("BLOCKMETRIC_API_KEY")
+    if allow_public_display is None:
+        allow_public_display = os.getenv("BLOCKMETRIC_PUBLIC_DISPLAY_ALLOWED", "").lower() == "true"
+    if not api_key or not allow_public_display:
+        reason = ("BLOCKMETRIC_API_KEY is not configured." if not api_key else
+                  "Blockmetric data is disabled until a licence permitting public display is confirmed and BLOCKMETRIC_PUBLIC_DISPLAY_ALLOWED=true is set.")
+        return {"provider": "Blockmetric API v1", "generated_at_utc": now_utc,
+            "configured": bool(api_key), "access_mode": "disabled", "request_count": 0,
+            "endpoint_metadata": {}, "unavailable": {"provider": reason},
+            "assets": {asset: {"asset": asset, "configured": bool(api_key), "features": {},
+                "screener": None, "liquidation_summary_24h": None,
+                "movement_summary_24h": {"items": []}, "unavailable": {"provider": reason}}
+                for asset in ASSETS}, "read_only": True,
+            "license_note": "No provider data fetched or published."}
     unavailable: dict[str, str] = {}
     endpoint_meta: dict[str, Any] = {}
     screener_by_asset: dict[str, dict[str, Any]] = {}
@@ -68,7 +83,7 @@ def fetch_blockmetric_snapshots(now_utc: str | None = None, transport: Callable[
 
     try:
         rows, meta = _request("/screener", {"limit": 500, "fields":
-            "coin,mark,change1h,change24h,oiUsd,oiChange1h,oiChange24h,fundingApr,fundingPredApr,lsHl,lsBinanceTop,liq24hUsd,liq24hLongUsd,liq24hShortUsd,clusterDistance,clusterUsd,clusterSide,rsi1h,rsi4h,vol24h"}, transport)
+            "coin,mark,change1h,change24h,oiUsd,oiChange1h,oiChange24h,fundingApr,fundingPredApr,lsHl,lsBinanceTop,liq24hUsd,liq24hLongUsd,liq24hShortUsd,clusterDistance,clusterUsd,clusterSide,rsi1h,rsi4h,vol24h"}, transport, api_key)
         if not isinstance(rows, list):
             raise ValueError("Blockmetric screener data is not a list")
         endpoint_meta["screener"] = {"updated_at_utc": _meta_stamp(meta), "source": meta.get("source"),
@@ -80,7 +95,7 @@ def fetch_blockmetric_snapshots(now_utc: str | None = None, transport: Callable[
         unavailable["screener"] = str(exc)
 
     try:
-        data, meta = _request("/liquidations/summary", {"hours": 24}, transport)
+        data, meta = _request("/liquidations/summary", {"hours": 24}, transport, api_key)
         if not isinstance(data, dict):
             raise ValueError("Blockmetric liquidation summary data is not an object")
         endpoint_meta["liquidations_24h"] = {"updated_at_utc": _meta_stamp(meta) or data.get("updatedAt"),
@@ -94,8 +109,14 @@ def fetch_blockmetric_snapshots(now_utc: str | None = None, transport: Callable[
         unavailable["liquidations_24h"] = str(exc)
 
     try:
+        now_dt = datetime.fromisoformat(now_utc.replace("Z", "+00:00"))
+        if now_dt.tzinfo is None:
+            now_dt = now_dt.replace(tzinfo=timezone.utc)
+        from_utc = (now_dt - timedelta(hours=24)).astimezone(timezone.utc).isoformat()
+        to_utc = now_dt.astimezone(timezone.utc).isoformat()
         rows, meta = _request("/movements", {"minUsd": 1000000, "limit": 200,
-            "fields": "id,ts,type,chain,asset,amount,usd,priceSource,title,context"}, transport)
+            "from": from_utc, "to": to_utc,
+            "fields": "id,ts,type,chain,asset,amount,usd,priceSource,title,context"}, transport, api_key)
         if not isinstance(rows, list):
             raise ValueError("Blockmetric movements data is not a list")
         endpoint_meta["movements"] = {"updated_at_utc": _meta_stamp(meta), "source": meta.get("source"),
@@ -150,8 +171,8 @@ def fetch_blockmetric_snapshots(now_utc: str | None = None, transport: Callable[
                 "Blockmetric data is kept separate from strategy scores pending live validation and historical coverage checks."
             ]}
     return {"provider": "Blockmetric API v1", "generated_at_utc": now_utc, "configured": True,
-        "access_mode": "public trial (no API key)", "request_count": 3, "endpoint_metadata": endpoint_meta,
+        "access_mode": "authenticated API key; public-display permission asserted by deployment configuration", "request_count": 3, "endpoint_metadata": endpoint_meta,
         "unavailable": unavailable, "assets": assets, "read_only": True,
         "attribution": "Data by Blockmetric · Source: Blockmetric Research",
         "attribution_url": "https://blockmetric.io/",
-        "license_note": "Public trial data requires attribution and does not permit redistribution; verify the account/API licence before public dashboard display."}
+        "license_note": "Public display is enabled only when the deployment explicitly asserts a licence that permits it; attribution is required."}
