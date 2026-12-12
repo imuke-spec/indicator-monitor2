@@ -1,7 +1,6 @@
-"""Marketlight free public data fallback for BTC/ETH/SOL.
+"""Marketlight free public derivatives fallback for BTC/ETH/SOL.
 
-Free API is keyless and CC BY 4.0. Read-only. Liquidations are market-wide
-provider aggregates across covered venues; no on-chain flow is inferred.
+Read-only, keyless endpoints under CC BY 4.0. Attribute Marketlight in the UI.
 """
 from __future__ import annotations
 import json
@@ -19,7 +18,7 @@ def _http_get(url: str, headers: dict[str, str] | None = None, timeout: float = 
         return json.loads(response.read().decode("utf-8"))
 
 def _get(path: str, params: dict[str, Any], transport: Callable[..., Any]) -> Any:
-    url = f"{BASE_URL}{path}?{urlencode(params)}"
+    url = f"{BASE_URL}{path}" + (f"?{urlencode(params)}" if params else "")
     try:
         try:
             payload = transport(url, headers={"Accept": "application/json"}, timeout=15.0)
@@ -44,6 +43,12 @@ def _number(value: Any) -> float | None:
         return None
     return n if n == n and n not in (float("inf"), float("-inf")) else None
 
+def _rows(value: Any) -> list[dict[str, Any]]:
+    return [row for row in value if isinstance(row, dict)] if isinstance(value, list) else []
+
+def _exchange_map(rows: Any) -> dict[str, dict[str, Any]]:
+    return {str(row.get("exchange") or "unknown").lower(): row for row in _rows(rows)}
+
 def fetch_marketlight_snapshots(transport: Callable[..., Any] = _http_get) -> dict[str, Any]:
     result: dict[str, Any] = {
         "provider": "Marketlight Free API", "configured": True, "read_only": True,
@@ -51,11 +56,20 @@ def fetch_marketlight_snapshots(transport: Callable[..., Any] = _http_get) -> di
         "assets": {}, "unavailable": {}, "request_count": 0,
         "limitations": [
             "Free API data is licensed CC BY 4.0; attribution and a link to marketlight.ai are required.",
-            "Liquidations are provider aggregates over covered venues, not a complete census of every exchange.",
+            "Open interest covers linear perpetuals on seven exchanges; inverse contracts, dated futures, options and CME are excluded.",
+            "Long/short ratios count trader accounts, not position size; MEXC and Hyperliquid do not publish this metric.",
+            "Liquidations aggregate the exchanges covered by Marketlight; this is not a complete census of every venue.",
             "No exchange-wallet netflow or whale-transfer feed is supplied by this adapter."
         ]
     }
-    liquidation_rows: dict[str, dict[str, Any]] = {}
+    for asset in ASSETS:
+        result["assets"][asset] = {
+            "asset": asset, "available": False,
+            "liquidations_4h": None, "open_interest": None,
+            "funding": None, "long_short": None, "unavailable": {}
+        }
+
+    # Liquidations: one request for all three assets.
     try:
         summary = _get("/bt/api/public/liquidations/summary", {"hours": 4}, transport)
         result["request_count"] += 1
@@ -63,40 +77,115 @@ def fetch_marketlight_snapshots(transport: Callable[..., Any] = _http_get) -> di
             "from_ms": summary.get("fromMs"), "to_ms": summary.get("toMs"),
             "source": "Marketlight liquidation summary, rolling 4h",
         }
-        data = summary.get("bySymbol")
-        if isinstance(data, list):
-            for row in data:
-                if isinstance(row, dict):
-                    symbol = str(row.get("symbol") or row.get("coin") or "").upper()
-                    for asset in ASSETS:
-                        if symbol in (asset, asset + "USDT"):
-                            liquidation_rows[asset] = row
+        for row in _rows(summary.get("bySymbol")):
+            symbol = str(row.get("symbol") or row.get("coin") or "").upper()
+            asset = next((a for a in ASSETS if symbol in (a, a + "USDT")), None)
+            if not asset:
+                continue
+            long_usd = _number(row.get("long"))
+            short_usd = _number(row.get("short"))
+            if long_usd is None: long_usd = _number(row.get("longUsd"))
+            if short_usd is None: short_usd = _number(row.get("shortUsd"))
+            if long_usd is not None and short_usd is not None and min(long_usd, short_usd) >= 0:
+                result["assets"][asset]["liquidations_4h"] = {
+                    "long_usd": long_usd, "short_usd": short_usd,
+                    "total_usd": long_usd + short_usd,
+                    "source": "Marketlight Free API · aggregated covered exchanges",
+                    "from_ms": summary.get("fromMs"), "to_ms": summary.get("toMs"), "units": "USD"
+                }
     except Exception as exc:
         result["unavailable"]["liquidations_4h"] = str(exc)
+        for asset in ASSETS:
+            result["assets"][asset]["unavailable"]["liquidations_4h"] = str(exc)
+
+    # Derivatives endpoint returns exchange-level USD OI and funding for one asset.
     for asset in ASSETS:
-        row = liquidation_rows.get(asset)
-        long_value = _number(row.get("long")) if row else None
-        short_value = _number(row.get("short")) if row else None
-        # Some API builds may return longUsd/shortUsd; accept only documented USD values.
-        if row and long_value is None:
-            long_value = _number(row.get("longUsd"))
-        if row and short_value is None:
-            short_value = _number(row.get("shortUsd"))
-        available = long_value is not None and short_value is not None and min(long_value, short_value) >= 0
-        result["assets"][asset] = {
-            "asset": asset, "available": available,
-            "liquidations_4h": ({
-                "long_usd": long_value, "short_usd": short_value,
-                "total_usd": long_value + short_value,
-                "source": "Marketlight Free API · aggregated covered exchanges",
-                "from_ms": result.get("liquidations_window", {}).get("from_ms"),
-                "to_ms": result.get("liquidations_window", {}).get("to_ms"),
-                "units": "USD"
-            } if available else None),
-            "unavailable": ({} if available else {
-                "liquidations_4h": result["unavailable"].get(
-                    "liquidations_4h", "No BTC/ETH/SOL liquidation row in Marketlight 4h response."
-                )
-            })
-        }
+        try:
+            derivatives = _get("/api/public/derivatives", {"base": asset}, transport)
+            result["request_count"] += 1
+            oi = derivatives.get("oi") if isinstance(derivatives.get("oi"), dict) else {}
+            funding = derivatives.get("funding") if isinstance(derivatives.get("funding"), dict) else {}
+            oi_rows = []
+            for row in _rows(oi.get("byExchange")):
+                usd = _number(row.get("usd"))
+                if usd is None or usd < 0:
+                    continue
+                oi_rows.append({
+                    "exchange": str(row.get("exchange") or "unknown"),
+                    "symbol": row.get("symbol"), "usd": usd,
+                    "change1h": _number(row.get("change1h")),
+                    "change4h": _number(row.get("change4h")),
+                    "change24h": _number(row.get("change24h")),
+                    "as_of_ms": _number(row.get("asOfMs"))
+                })
+            funding_rows = []
+            for row in _rows(funding.get("byExchange")):
+                rate = _number(row.get("rate"))
+                if rate is None:
+                    continue
+                funding_rows.append({
+                    "exchange": str(row.get("exchange") or "unknown"),
+                    "symbol": row.get("symbol"), "rate": rate,
+                    "interval_hours": _number(row.get("intervalHours")),
+                    "next_funding_ms": _number(row.get("nextFundingMs")),
+                    "rate_ms": _number(row.get("rateMs")),
+                    "predicted": _number(row.get("predicted")),
+                    "avg24h": _number(row.get("avg24h")),
+                    "avg7d": _number(row.get("avg7d")),
+                    "avg30d": _number(row.get("avg30d"))
+                })
+            result["assets"][asset]["open_interest"] = {
+                "total_usd": _number(oi.get("total")),
+                "change1h": _number(oi.get("change1h")),
+                "change4h": _number(oi.get("change4h")),
+                "change24h": _number(oi.get("change24h")),
+                "as_of_ms": _number(oi.get("asOfMs")),
+                "by_exchange": oi_rows, "units": "USD"
+            } if oi_rows else None
+            result["assets"][asset]["funding"] = {
+                "updated_ms": _number(derivatives.get("updatedMs")),
+                "by_exchange": funding_rows,
+                "rate_units": "fraction per exchange payment interval"
+            } if funding_rows else None
+            if not oi_rows: result["assets"][asset]["unavailable"]["open_interest"] = "No valid exchange-level OI rows returned."
+            if not funding_rows: result["assets"][asset]["unavailable"]["funding"] = "No valid exchange-level funding rows returned."
+        except Exception as exc:
+            result["assets"][asset]["unavailable"]["derivatives"] = str(exc)
+
+    # One all-coins request for account long/short ratios.
+    try:
+        ls_payload = _get("/bt/api/public/long-short", {}, transport)
+        result["request_count"] += 1
+        bases = ls_payload.get("bases") if isinstance(ls_payload.get("bases"), dict) else {}
+        for asset in ASSETS:
+            data = bases.get(asset) if isinstance(bases.get(asset), dict) else {}
+            rows = []
+            for row in _rows(data.get("byExchange")):
+                ratio = _number(row.get("ratio"))
+                long_pct = _number(row.get("longPct"))
+                if ratio is None or ratio <= 0:
+                    continue
+                rows.append({
+                    "exchange": str(row.get("exchange") or "unknown"),
+                    "symbol": row.get("symbol"), "ratio": ratio,
+                    "long_pct": long_pct,
+                    "timestamp_ms": _number(row.get("t")),
+                    "change24h": _number(row.get("change24h"))
+                })
+            result["assets"][asset]["long_short"] = {
+                "updated_ms": _number(data.get("updatedMs") or ls_payload.get("updatedMs")),
+                "average": data.get("avg") if isinstance(data.get("avg"), dict) else None,
+                "by_exchange": rows,
+                "measure": "trader account ratio, not position size"
+            } if rows else None
+            if not rows:
+                result["assets"][asset]["unavailable"]["long_short"] = "No current account-ratio rows returned for this asset."
+    except Exception as exc:
+        result["unavailable"]["long_short"] = str(exc)
+        for asset in ASSETS:
+            result["assets"][asset]["unavailable"]["long_short"] = str(exc)
+
+    for asset in ASSETS:
+        row = result["assets"][asset]
+        row["available"] = any(row.get(key) for key in ("liquidations_4h", "open_interest", "funding", "long_short"))
     return result
