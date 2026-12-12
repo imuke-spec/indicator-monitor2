@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from scripts.intelligence_primitives import completed_candles, validate_candles
 from scripts.public_market_data import fetch_market_snapshots
+from scripts.coinglass_data import fetch_coinglass_snapshots
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
 BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
@@ -223,6 +224,7 @@ def main():
         "timeframe": "4h market scan + completed 1d accumulation signals",
         "assets": results,
         "public_market_data": fetch_market_snapshots(),
+        "coinglass_data": fetch_coinglass_snapshots(),
         "errors": errors,
         "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
         "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."
