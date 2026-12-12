@@ -195,13 +195,13 @@ function renderCoinGlassData(bundle,marketlight,coinalyze){
   const liq=cgLiq||(ml.liquidations_4h?{...ml.liquidations_4h,source:'Marketlight Free API'}:null)||caLiq;
   const mlOi=ml.open_interest||{},mlFunding=(ml.funding||{}).by_exchange||[],mlLs=(ml.long_short||{}).by_exchange||[];
   const safeExchange=x=>['binance','bybit','okx','bitget','gate','mexc','hyperliquid'].includes(String(x||'').toLowerCase())?String(x).toUpperCase():'Other venue';
+  const stat=(label,value,unit='')=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'<span class="amber">UNAVAILABLE</span>':fmt(value)+unit)+'</b></div>';
   const mlTiles=[];
   if(mlOi.total_usd!=null)mlTiles.push(stat('Marketlight OI · USD',mlOi.total_usd,' USD'));
   (mlOi.by_exchange||[]).forEach(x=>mlTiles.push(stat('OI · '+safeExchange(x.exchange),x.usd,' USD')));
   mlFunding.forEach(x=>mlTiles.push(stat('Funding · '+safeExchange(x.exchange),x.rate==null?null:x.rate*100,'% / '+(x.interval_hours||'?')+'h')));
   mlLs.forEach(x=>mlTiles.push(stat('Accounts long · '+safeExchange(x.exchange),x.long_pct,'%')));
   const ls=lsh.length?lsh[lsh.length-1]:null;
-  const stat=(label,value,unit='')=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'<span class="amber">UNAVAILABLE</span>':fmt(value)+unit)+'</b></div>';
   const success=Boolean(liq||flow||whale);
   const status=cgLiq?'CoinGlass data retrieved':ml.liquidations_4h?'Marketlight liquidation fallback active':caLiq?'Coinalyze liquidations · '+(ca.exchange||'one venue'):row.configured?'CoinGlass key configured · requests failing':'CoinGlass API key not configured';
   const details=Object.entries(errors).map(([key,value])=>key+': '+value).join(' · ');
