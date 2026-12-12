@@ -7,7 +7,7 @@ requested asset cannot provide at least one usable OI or funding observation.
 from __future__ import annotations
 
 import sys
-from scripts.marketlight_data import ASSETS, fetch_marketlight_snapshots
+from marketlight_data import ASSETS, fetch_marketlight_snapshots
 
 
 def main() -> int:
