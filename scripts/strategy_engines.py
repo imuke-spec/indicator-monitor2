@@ -79,13 +79,13 @@ def accumulation_score(features: Mapping[str, Any]) -> StrategyResult:
     """Score accumulation/distribution evidence.
 
     Inputs: exchange_netflow_z (negative = outflow), whale_net_accumulation_z
-    (positive = accumulation), spot_cvd_change_pct (positive = aggressive
+    (positive = accumulation), spot_taker_imbalance_pct (positive = aggressive
     buying), higher_lows (1 = higher-low structure, 0 = absent).
     Volume is contextual confirmation and does not vote on direction.
     """
     netflow = _feature_points(features.get("exchange_netflow_z"), lambda x: -x / 2.0)
     whale = _feature_points(features.get("whale_net_accumulation_z"), lambda x: x / 2.0)
-    cvd = _feature_points(features.get("spot_cvd_change_pct"), lambda x: x / 2.0)
+    cvd = _feature_points(features.get("spot_taker_imbalance_pct"), lambda x: x / 2.0)
     structure_raw = _finite(features.get("higher_lows"))
     structure = None if structure_raw is None else _clamp(2.0 * structure_raw - 1.0)
     return _result(
@@ -93,7 +93,7 @@ def accumulation_score(features: Mapping[str, Any]) -> StrategyResult:
         {
             "exchange_netflow_z": netflow,
             "whale_net_accumulation_z": whale,
-            "spot_cvd_change_pct": cvd,
+            "spot_taker_imbalance_pct": cvd,
             "higher_lows": structure,
         },
         3,
