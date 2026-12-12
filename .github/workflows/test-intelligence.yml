@@ -6,7 +6,8 @@ on:
     paths:
       - "scripts/intelligence_primitives.py"
       - "scripts/market_scan.py"
-      - "scripts/strategy_engines.py"\n      - "scripts/public_market_data.py"
+      - "scripts/strategy_engines.py"
+      - "scripts/public_market_data.py"
       - "index.html"
       - "tests/**"
       - ".github/workflows/test-intelligence.yml"
@@ -15,6 +16,7 @@ on:
       - "scripts/intelligence_primitives.py"
       - "scripts/market_scan.py"
       - "scripts/strategy_engines.py"
+      - "scripts/public_market_data.py"
       - "index.html"
       - "tests/**"
       - ".github/workflows/test-intelligence.yml"
