@@ -12,6 +12,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Callable
 from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ASSETS = ("BTC", "ETH", "SOL")
@@ -43,11 +44,26 @@ def _request(path: str, params: dict[str, Any], api_key: str,
              transport: Callable[..., Any]) -> list[dict[str, Any]]:
     url = f"{BASE_URL}{path}?{urlencode(params)}"
     try:
-        payload = transport(url, headers={"CG-API-KEY": api_key, "Accept": "application/json"}, timeout=15.0)
-    except TypeError:
-        payload = transport(url)
-    if not isinstance(payload, dict) or str(payload.get("code")) != "0":
-        raise ValueError("CoinGlass returned an unsuccessful or unexpected response")
+        try:
+            payload = transport(url, headers={"CG-API-KEY": api_key, "Accept": "application/json"}, timeout=15.0)
+        except TypeError:
+            payload = transport(url)
+    except HTTPError as exc:
+        try:
+            body = exc.read().decode("utf-8", errors="replace")
+            detail = json.loads(body) if body else {}
+        except (ValueError, json.JSONDecodeError):
+            detail = {}
+        message = detail.get("msg") or detail.get("message") or str(exc.reason)
+        raise ValueError(f"CoinGlass HTTP {exc.code}: {message}") from None
+    except URLError as exc:
+        raise ValueError(f"CoinGlass network error: {exc.reason}") from None
+    if not isinstance(payload, dict):
+        raise ValueError("CoinGlass returned non-JSON or an unexpected response shape")
+    if str(payload.get("code")) != "0":
+        code = payload.get("code", "missing")
+        message = payload.get("msg") or payload.get("message") or "no provider message"
+        raise ValueError(f"CoinGlass API code {code}: {message}")
     rows = payload.get("data")
     if not isinstance(rows, list):
         raise ValueError("CoinGlass response data is not a list")
@@ -201,6 +217,7 @@ def fetch_asset_context(asset: str, api_key: str | None = None,
             "Large transfers are not proof of buying, selling or accumulation; internal exchange and custodian transfers can mislead.",
             "Only explicitly labelled exchange endpoints are classified as exchange inflow/outflow; unknown labels remain unclassified.",
             "Liquidations are a rolling 4h aggregate and do not identify the cause or exact price level of a squeeze.",
+            "CoinGlass whale-transfer endpoint requires at least the Startup API plan; permission errors are surfaced per endpoint.",
         ],
     }
 
