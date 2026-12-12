@@ -74,7 +74,7 @@ function loadDex(p){
   $('liq-'+id).textContent=compact(liq);$('vol-'+id).textContent=compact(vol);
   $('dex-price-'+id).textContent='DEX quote: '+(Number.isFinite(price)&&price>0?fmtUSD(price):'unavailable')+' · '+(pair.dexId||'DEX');
  }).catch(function(e){
-  $('liq-'+id).textContent='—';$('vol-'+id).textContent='—';
+  var none=/No indexed/.test(e.message);$('liq-'+id).textContent=none?'No DEX pool':'—';$('vol-'+id).textContent=none?'No DEX pool':'—';
   $('dex-price-'+id).textContent='DEX comparison unavailable: '+e.message;
  });
 }
@@ -82,6 +82,8 @@ function loadProduct(p){return Promise.all([loadOnchain(p),loadDex(p)]);}
 function loadTVL(){
  return json('https://api.llama.fi/protocol/toros').then(function(d){
   var v=Number(d.currentChainTvls&&d.currentChainTvls.TOTAL);
+  if(!Number.isFinite(v)||v<=0){var h=Array.isArray(d.tvl)&&d.tvl.length?d.tvl[d.tvl.length-1]:null;v=Number(h&&h.totalLiquidityUSD);}
+  if(!Number.isFinite(v)||v<=0){v=0;var c=d.currentChainTvls||{};Object.keys(c).forEach(function(k){if(k.indexOf('-')<0&&Number.isFinite(Number(c[k])))v+=Number(c[k]);});}
   if(!Number.isFinite(v)||v<=0)throw new Error('TVL field unavailable');
   $('tvl').textContent=compact(v);
  }).catch(function(){$('tvl').textContent='Unavailable'});
