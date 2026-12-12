@@ -124,6 +124,8 @@ def fetch_asset_context(asset: str, api_key: str | None = None,
     # Hourly exchange balances. Sum only provider-reported exchange rows.
     # This is a labelled-coverage subset, not the entire on-chain universe.
     try:
+        if asset not in EXCHANGE_BALANCE_SUPPORTED:
+            raise ValueError("CoinGlass exchange-balance documentation does not currently list SOL as a supported symbol.")
         rows = _request("/api/exchange/balance/list", {"symbol": asset}, key, transport)
         if not rows:
             raise ValueError("No exchange balance rows returned")
