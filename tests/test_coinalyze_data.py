@@ -12,7 +12,8 @@ class CoinalyzeTests(unittest.TestCase):
                 return [
                     {"symbol":"BTCUSDT_PERP.BINANCE","base_asset":"BTC","quote_asset":"USDT","exchange":"A","is_perpetual":True,"margined":"STABLE"},
                     {"symbol":"ETHUSDT_PERP.BYBIT","base_asset":"ETH","quote_asset":"USDT","exchange":"6","is_perpetual":True,"margined":"STABLE"},
-                    {"symbol":"SOLUSDT_PERP.OKX","base_asset":"SOL","quote_asset":"USDT","exchange":"9","is_perpetual":True,"margined":"STABLE"}]
+                    {"symbol":"SOLUSDT_PERP.OKX","base_asset":"SOL","quote_asset":"USDT","exchange":"9","is_perpetual":True,"margined":"STABLE"},
+                    {"symbol":"BTCUSDT_PERP.BYBIT","base_asset":"BTC","quote_asset":"USDT","exchange":"6","is_perpetual":True,"margined":"STABLE"}]
             if "open-interest" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":1000000,"update":1797060000}]
             if "funding-rate" in url and "predicted" not in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":0.0001,"update":1797060000}]
             if "predicted-funding-rate" in url: return [{"symbol":"BTCUSDT_PERP.BINANCE","value":0.0002,"update":1797060000}]
@@ -23,6 +24,8 @@ class CoinalyzeTests(unittest.TestCase):
         self.assertTrue(result["authenticated"])
         self.assertEqual(result["request_count"],7)
         self.assertEqual(result["assets"]["BTC"]["exchange"],"BINANCE")
+        self.assertEqual([x["exchange"] for x in result["assets"]["BTC"]["venues"]],["BINANCE","BYBIT"])
+        self.assertEqual(result["venue_market_counts"]["BTC"],2)
         self.assertEqual(result["assets"]["ETH"]["exchange"],"BYBIT")
         self.assertEqual(result["assets"]["SOL"]["exchange"],"OKX")
         self.assertEqual(result["assets"]["BTC"]["features"]["open_interest_usd"],1000000)
