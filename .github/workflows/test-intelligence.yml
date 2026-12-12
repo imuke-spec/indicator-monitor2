@@ -89,6 +89,20 @@ jobs:
               print(f"COINALYZE_{asset} market={row.get('symbol') or 'UNAVAILABLE'} exchange={row.get('exchange') or 'UNAVAILABLE'} features={','.join(sorted(features)) or 'NONE'} histories={','.join(sorted(histories)) or 'NONE'}")
           for endpoint, error in result.get('unavailable', {}).items():
               print(f"COINALYZE_ENDPOINT_UNAVAILABLE endpoint={endpoint} type={type(error).__name__}")
+          if not any(result.get('assets', {}).get(a, {}).get('available') for a in ('BTC', 'ETH', 'SOL')):
+              import json, os, urllib.request
+              req = urllib.request.Request(
+                  'https://api.coinalyze.net/v1/future-markets',
+                  headers={'api_key': os.environ['COINALYZE_API_KEY'], 'Accept': 'application/json'}
+              )
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  catalogue = json.loads(response.read().decode())
+              for asset in ('BTC', 'ETH', 'SOL'):
+                  candidates = [m for m in catalogue if isinstance(m, dict) and str(m.get('base_asset', '')).upper() == asset]
+                  print(f"COINALYZE_{asset}_CATALOGUE_CANDIDATES={len(candidates)}")
+                  for market in candidates[:3]:
+                      fields = ('symbol', 'exchange', 'base_asset', 'quote_asset', 'is_perpetual', 'margined')
+                      print('COINALYZE_MARKET_SAMPLE ' + ' '.join(f"{field}={market.get(field)}" for field in fields))
           PY
       - name: Validate dashboard JavaScript syntax
         run: |
