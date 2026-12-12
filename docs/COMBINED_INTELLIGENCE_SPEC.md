@@ -12,7 +12,7 @@ Build a read-only, aggressive opportunity research system for BTC, ETH and SOL. 
 - Existing main branch must remain unchanged until the feature branch is reviewed and tested.
 
 ## Architecture
-1. Data adapters: exchange OHLCV/trades/order books; derivatives funding/open interest/liquidations; on-chain exchange flows and labelled large transfers; macro/news catalysts.
+1. Data adapters: exchange OHLCV/trades/order books; derivatives funding/open interest/liquidations; on-chain exchange flows and labelled large transfers; macro/news catalysts. The first Binance public adapter is scripts/public_market_data.py: completed 4h Spot candles provide a last-24h taker-imbalance proxy, USD-M Futures premiumIndex supplies the current funding snapshot, and 4h openInterestHist supplies the notional change between its two latest observations. Each observation includes source, timestamp, age, units and stale status. Stale values are excluded from usable features.
 2. Data quality: UTC timestamps, closed-candle enforcement, schema/range validation, freshness, duplicate/gap detection, source provenance and explicit missing-data states.
 3. Six analytical engines: technical, positioning/game theory, liquidity, whale/on-chain, catalysts/macro, and market regime.
 4. Three strategy models: accumulation, squeeze and reversal. Each produces a 0–100 score, direction, evidence, counter-evidence, timestamp, expiry and invalidation conditions.
@@ -47,7 +47,7 @@ Evidence may include momentum divergence, failed breakdown/breakout, market-stru
 - Use completed candles only for calculations.
 - Normalise timestamps to UTC and retain source, symbol, interval and retrieval time.
 - Validate OHLC consistency, positive prices, non-negative volume, monotonic timestamps and duplicate timestamps.
-- Detect stale feeds and missing intervals; do not interpolate market prices for signal generation.
+- Detect stale feeds and missing intervals; do not interpolate market prices for signal generation. Binance public-data adapter failures are isolated per endpoint and per asset; unavailable or stale features remain excluded rather than being coerced to zero.
 - Keep secrets out of browser code, repository files and published JSON.
 - Record calculation version and input provenance with each signal.
 - Never label a DEX quote as NAV, redemption value or executable liquidity.
