@@ -21,7 +21,8 @@ EXCHANGE_LABELS = (
     "gate.io", "gate", "bitfinex", "bitstamp", "gemini",
     "crypto.com", "upbit", "bithumb",
 )
-EXCHANGE_BALANCE_SUPPORTED = {"BTC", "ETH"}\nTRANSFER_SYMBOLS = {
+EXCHANGE_BALANCE_SUPPORTED = {"BTC", "ETH"}
+TRANSFER_SYMBOLS = {
     "BTC": {"BTC"},
     "ETH": {"ETH", "WETH"},
     "SOL": {"SOL", "WSOL"},
