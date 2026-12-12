@@ -40,3 +40,5 @@ A read-only adapter is implemented in `scripts/coinalyze_data.py`. It queries th
 After the correctly named repository secret is available, verify live BTC/ETH/SOL market selection and provider response freshness. Compare overlapping observations over a shadow period before considering score inputs. Evaluate CryptoQuant only if its on-chain plan economics are justified. Keep CoinGlass isolated until its real provider error is diagnosed; do not remove it merely because a replacement is being evaluated.
 
 Credential validation: the pull-request CI smoke check verifies that `COINALYZE_API_KEY` is injected without printing or exposing its value. A missing-secret result means the workflow did not receive the repository secret; a successful authenticated response confirms access.
+
+CI rerun marker: revalidate provider credentials on the next pull-request workflow run; never log credential values.
