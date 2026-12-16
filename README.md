@@ -42,8 +42,11 @@ Open `index.html` or `toros.html` in a modern browser. Network access is require
 
 - Kraken public OHLC: `https://api.kraken.com/0/public/OHLC`
 - Binance public market data: `https://api.binance.com/api/v3`
+- Public perpetual funding/open-interest fallback: OKX, Hyperliquid and Bybit public APIs (no API key required). Each metric retains its venue; values are not combined into a whole-market estimate.
 - DexScreener public token-pairs endpoint: `https://api.dexscreener.com/token-pairs/v1`
 - DefiLlama Toros protocol data: `https://api.llama.fi/protocol/toros`
 - Toros product pages and documentation: `https://toros.finance/` and `https://docs.toros.finance/products`
+
+Derivatives funding and open-interest fallback data are venue-specific and may be delayed or unavailable. Long/short positioning and liquidation history are not supplied by this fallback, so related shadow signals remain unavailable rather than inferred.
 
 For research and education only. Crypto and leveraged DeFi products are high risk. Verify product terms, contract addresses, liquidity, fees and redemption conditions independently.
