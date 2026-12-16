@@ -141,7 +141,7 @@ function renderPublicMarketData(bundle,fallback){
  const target=el('positioningCards');
  if(!target)return;
  if(!bundle||!bundle.assets){target.innerHTML='<p class="notice">Positioning data is not present in this scheduled scan yet.</p>';return;}
- const fmtAge=seconds=>Number.isFinite(Number(seconds))?(Number(seconds)<60?Math.round(Number(seconds))+'s ago':Math.round(Number(seconds)/60)+'m ago'):'age unknown';
+ const fmtAge=seconds=>seconds!=null&&Number.isFinite(Number(seconds))?(Number(seconds)<60?Math.round(Number(seconds))+'s ago':Math.round(Number(seconds)/60)+'m ago'):'age unknown';
  const precise=(value,kind)=>kind==='funding'?Number(value).toFixed(6):Number(value).toFixed(2);
  const metric=(label,value,unit,source,age,reason,kind)=>{
   if(value==null)return '<div class="metric"><small>'+label+'</small><b class="amber">UNAVAILABLE</b><small>'+(reason||'No fresh observation')+'</small></div>';
