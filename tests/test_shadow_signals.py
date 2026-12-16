@@ -10,14 +10,9 @@ class ShadowSignalTests(unittest.TestCase):
                 "features": {"spot_taker_imbalance_pct": 3.0},
                 "observations": {"spot_taker_imbalance_pct": {"age_seconds": 600}}
             }}},
-            "coinalyze_data": {"configured": True, "assets": {"BTC": {
-                "symbol": "BTCUSDT.6", "exchange": "BYBIT",
-                "features": {"funding_rate": 0.0002},
-                "source_updates": {"funding_rate": 1797065880000},
-                "histories": {
-                    "long_short_ratio_history_4h": [{"t": 1797062400, "r": 2.4}],
-                    "liquidation_history_4h": [{"t": 1797062400, "l": 1000, "s": 100}]
-                }
+            "derivatives_fallback": {"assets": {"BTC": {
+                "funding": {"venue": "Bybit", "rate_pct": 0.02, "observed_ms": 1797065880000},
+                "open_interest": {"venue": "OKX", "usd": 123456789, "observed_ms": 1797065880000}
             }}},
             "coinglass_data": {"configured": True, "assets": {"BTC": {"observations": {}}}}
         }
@@ -28,8 +23,8 @@ class ShadowSignalTests(unittest.TestCase):
         self.assertEqual(result["mode"], "shadow_only")
         self.assertFalse(result["scores_influenced"])
         self.assertEqual(btc["accumulation"]["status"], "INSUFFICIENT DATA")
-        self.assertEqual(btc["squeeze"]["status"], "POSITIONING WATCH")
-        self.assertIn("crowded long", " ".join(btc["squeeze"]["evidence"]))
+        self.assertEqual(btc["squeeze"]["status"], "INSUFFICIENT DATA")
+        self.assertEqual(btc["squeeze"]["direction"], "unavailable")
         self.assertEqual(btc["reversal"]["direction"], "bullish divergence watch")
 
     def test_missing_data_remains_unavailable_for_all_assets(self):
@@ -41,8 +36,8 @@ class ShadowSignalTests(unittest.TestCase):
 
     def test_stale_positioning_does_not_count_as_coverage(self):
         data = self.fixture()
-        data["coinalyze_data"]["assets"]["BTC"]["source_updates"]["funding_rate"] = 1
-        data["coinalyze_data"]["assets"]["BTC"]["histories"]["long_short_ratio_history_4h"] = [{"t": 1, "r": 2.4}]
+        data["derivatives_fallback"]["assets"]["BTC"]["funding"]["observed_ms"] = 1
+        data["derivatives_fallback"]["assets"]["BTC"]["open_interest"]["observed_ms"] = 1
         result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
         self.assertEqual(result["assets"]["BTC"]["squeeze"]["status"], "INSUFFICIENT DATA")
 
