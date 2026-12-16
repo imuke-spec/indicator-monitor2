@@ -150,7 +150,7 @@ def run_backtest(daily_candles: list[dict[str, Any]], fee_per_switch_pct: float 
         "status": "EXPLORATORY PROXY — NOT A VALIDATED STRATEGY",
         "observations": len(closes), "approx_days": days,
         "start_close_usd": round(closes[0], 2), "end_close_usd": round(closes[-1], 2),
-        "buy_and_hold": {"total_return_pct": round((buy_hold_value - 1) * 100, 2), "max_drawdown_pct": round(min((buy_hold_value - 1) * 100, 0), 2)},
+        "buy_and_hold": metrics(buy_hold_equity),
         "rotation_2x_proxy": metrics(equity),
         "switches": switches, "days_at_2x": leveraged_days,
         "leveraged_day_pct": round(leveraged_days / days * 100, 1) if days else 0,
