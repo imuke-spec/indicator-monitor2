@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from scripts.btc_rotation import live_candidate, confirmed_state, run_backtest
 
 
@@ -34,11 +34,11 @@ class BTCRotationTests(unittest.TestCase):
         candidate = {"scan_fresh": True, "entry_candidate": True, "exit_candidate": False}
         first = confirmed_state(candidate, [], now.isoformat())
         self.assertEqual(first["entry_streak"], 1)
-        prior = [{"timestamp": (now.replace(hour=(now.hour-4) % 24)).isoformat(),
+        prior = [{"timestamp": (now - timedelta(hours=4)).isoformat(),
                   "entry_candidate": True, "entry_streak": 1, "exit_candidate": False}]
         second = confirmed_state(candidate, prior, now.isoformat())
         self.assertEqual(second["entry_streak"], 2)
-        self.assertIn("GREEN", second["state"])
+        self.assertIn("VALIDATION PENDING", second["state"])
 
     def test_backtest_is_labelled_proxy_and_returns_metrics(self):
         candles = [{"close": 100 + i * 2} for i in range(100)]
