@@ -53,3 +53,13 @@ Derivatives funding and open-interest fallback data are venue-specific and may b
 The public derivatives fallback does not provide long/short-ratio or liquidation-history data; related shadow signals remain unavailable rather than inferred. Public endpoints can be rate-limited or unavailable.
 
 For research and education only. Crypto and leveraged DeFi products are high risk. Verify product terms, contract addresses, liquidity, fees and redemption conditions independently.
+
+## BTC Rotation Engine
+
+The separate `rotation.html` page is a cautious, read-only BTC spot-to-2x research aid. It reads the latest scheduled `data/scan.json` and checks completed-daily trend, 4-hour trend, 24-hour momentum, Binance spot taker imbalance and scan freshness. It does not place trades or access wallets.
+
+A live entry candidate requires a fresh scan, completed daily close above daily EMA20, 4-hour price above EMA20 with EMA20 above EMA50, positive 24-hour momentum, and fresh positive Binance spot taker imbalance. The candidate must persist across two consecutive scheduled scans 3–6 hours apart. A stale scan, missing value or stale flow observation fails closed. Two bearish scans are required for a confirmed risk-off warning; this is not an automatic sell instruction.
+
+GREEN remains blocked: the historical comparison currently tests only a daily trend-core proxy because historical spot-flow observations are not retained. It compares buy-and-hold BTC with a theoretical daily-reset 2x exposure while in trend, using a 0.10% assumed switch cost. This is exploratory only and excludes funding, actual product fees, slippage, spreads, tracking error, liquidation, NAV and redemption limits. It is not a test of the full live strategy.
+
+No specific 2x product has been selected or modelled. Toros NAV, live exposure, fees, funding, redemption conditions and tracking behaviour must be sourced and verified before a product-specific backtest or any real-world rotation decision.

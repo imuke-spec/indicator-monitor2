@@ -10,9 +10,11 @@ on:
       - "scripts/coinglass_data.py"
       - "scripts/marketlight_data.py"
       - "scripts/shadow_signals.py"
+      - "scripts/btc_rotation.py"
       - "scripts/signal_history.py"
       - ".github/workflows/market-scan.yml"
       - "index.html"
+      - "rotation.html"
       - "toros.html"
   schedule:
     - cron: "17 */4 * * *"
@@ -46,9 +48,11 @@ jobs:
         run: python -m scripts.market_scan
       - name: Record shadow-signal observations and mature outcomes
         run: python -m scripts.signal_history
+      - name: Build BTC rotation state and exploratory backtest
+        run: python -m scripts.btc_rotation
       - name: Publish latest scan and validation history
         run: |
-          git add -f data/scan.json data/signal_history.jsonl data/signal_history_summary.json
+          git add -f data/scan.json data/signal_history.jsonl data/signal_history_summary.json data/btc_rotation.json data/btc_rotation_history.jsonl
           if git diff --cached --quiet; then
             echo "Scan unchanged; no commit needed."
           else

@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/intelligence_primitives.py"
       - "scripts/market_scan.py"
+      - "scripts/btc_rotation.py"
       - "scripts/strategy_engines.py"
       - "scripts/public_market_data.py"
       - "scripts/coinglass_data.py"
@@ -13,6 +14,7 @@ on:
       - "scripts/derivatives_fallback.py"
       - "scripts/shadow_signals.py"
       - "index.html"
+      - "rotation.html"
       - "tests/**"
       - "docs/**"
       - ".github/workflows/test-intelligence.yml"
@@ -20,11 +22,13 @@ on:
     paths:
       - "scripts/intelligence_primitives.py"
       - "scripts/market_scan.py"
+      - "scripts/btc_rotation.py"
       - "scripts/strategy_engines.py"
       - "scripts/public_market_data.py"
       - "scripts/coinglass_data.py"
       - "scripts/blockmetric_data.py"
       - "index.html"
+      - "rotation.html"
       - "tests/**"
       - "docs/**"
       - ".github/workflows/test-intelligence.yml"
@@ -50,8 +54,10 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          html = Path("index.html").read_text(encoding="utf-8")
-          script = html.split("<script>", 1)[1].split("</script>", 1)[0]
-          Path("/tmp/dashboard.js").write_text(script, encoding="utf-8")
+          for name in ("index", "rotation"):
+              html = Path(name + ".html").read_text(encoding="utf-8")
+              script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+              Path("/tmp/" + name + ".js").write_text(script, encoding="utf-8")
           PY
-          node --check /tmp/dashboard.js
+          node --check /tmp/index.js
+          node --check /tmp/rotation.js
