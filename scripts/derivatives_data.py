@@ -38,9 +38,9 @@ def _num(value):
     except (TypeError, ValueError, OverflowError):
         return None
 
-def _request(url, errors, label):
+def _request(url, errors, label, transport):
     try:
-        return _get(url)
+        return transport(url)
     except Exception as exc:
         errors[label] = str(exc)[:240]
         return {}
