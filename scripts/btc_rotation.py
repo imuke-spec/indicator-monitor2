@@ -168,6 +168,43 @@ def run_backtest(daily_candles: list[dict[str, Any]], fee_per_switch_pct: float 
     }
 
 
+
+def toros_product_model() -> dict[str, Any]:
+    """Verified static product terms; live economics remain deliberately unmodelled."""
+    return {
+        "selected": "BTCBULL2X",
+        "name": "Toros Bitcoin Bull 2X",
+        "chain": "Arbitrum",
+        "vault_address": "0xe3254397f5d9c0b69917ebb49b49e103367b406f",
+        "vault_url": "https://toros.finance/vault/0xe3254397f5d9c0b69917ebb49b49e103367b406f",
+        "target_leverage": 2.0,
+        "mechanism": "Money-market borrowing against BTC collateral; automated drift-based rebalancing. Toros documents Aave-style borrowing for major-asset leveraged tokens.",
+        "entry_fee_pct": 0.2,
+        "exit_fee_pct": 0.2,
+        "round_trip_trade_fee_pct": 0.4,
+        "management_fee_pct": 0.0,
+        "streaming_fee_pct": 0.0,
+        "performance_fee_pct": 0.0,
+        "ongoing_financing_cost": "Borrow interest accrues continuously on the debt portion; the live borrowing rate and historical rate series are not yet integrated.",
+        "rebalance_costs": "Gas and slippage can occur during rebalancing; no product-specific historical series is integrated.",
+        "nav_status": "NOT CONNECTED",
+        "live_effective_leverage_status": "NOT CONNECTED",
+        "historical_nav_status": "NOT CONNECTED",
+        "redemption_capacity_status": "NOT CONNECTED",
+        "tracking_error_status": "NOT MEASURED",
+        "status": "PARTIALLY MODELLED — STATIC TERMS VERIFIED; LIVE/HISTORICAL ECONOMICS INCOMPLETE",
+        "backtest_status": "NO PRODUCT BACKTEST. The separate 2x proxy is not a Toros simulation.",
+        "sources": [
+            "https://docs.toros.finance/leveraged-tokens/available-tokens",
+            "https://docs.toros.finance/trading/fees",
+            "https://docs.toros.finance/leveraged-tokens/money-market-based",
+            "https://docs.toros.finance/products/protocol-operations",
+            "https://docs.toros.finance/leveraged-tokens/slippage",
+        ],
+        "note": "Static terms are documentation-derived. Do not infer live NAV, leverage, borrowing rate, redemption capacity or executable price from these fields. GREEN remains blocked."
+    }
+
+
 def build_rotation(scan_path: str, history_path: str, output_path: str,
                    daily_candles: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     scan = json.loads(Path(scan_path).read_text(encoding="utf-8"))
@@ -206,8 +243,7 @@ def build_rotation(scan_path: str, history_path: str, output_path: str,
     result = {
         "generated_at": timestamp, "candidate": candidate, "confirmation": state,
         "backtest": backtest, "read_only": True,
-        "product_model": {"selected": None, "status": "NOT MODELLED",
-            "note": "No Toros NAV, live leverage, fees, funding, redemption capacity or tracking series is available. The 2x proxy is theoretical only."},
+        "product_model": toros_product_model(),
         "signal_policy": "GREEN remains blocked pending full strategy and product validation. No trades are executed."
     }
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)

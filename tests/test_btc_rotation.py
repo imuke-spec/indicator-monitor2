@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from scripts.btc_rotation import live_candidate, confirmed_state, run_backtest
+from scripts.btc_rotation import live_candidate, confirmed_state, run_backtest, toros_product_model
 
 
 class BTCRotationTests(unittest.TestCase):
@@ -47,6 +47,14 @@ class BTCRotationTests(unittest.TestCase):
         self.assertIn("total_return_pct", result["buy_and_hold"])
         self.assertIn("max_drawdown_pct", result["rotation_2x_proxy"])
         self.assertIn("historical spot taker flow", result["assumptions"]["excluded"])
+
+    def test_toros_product_model_uses_verified_static_terms_and_fails_closed(self):
+        product = toros_product_model()
+        self.assertEqual(product["selected"], "BTCBULL2X")
+        self.assertEqual(product["chain"], "Arbitrum")
+        self.assertAlmostEqual(product["round_trip_trade_fee_pct"], 0.4)
+        self.assertEqual(product["nav_status"], "NOT CONNECTED")
+        self.assertIn("NO PRODUCT BACKTEST", product["backtest_status"])
 
     def test_backtest_refuses_short_history(self):
         self.assertEqual(run_backtest([{"close": 100 + i} for i in range(20)])["status"],
