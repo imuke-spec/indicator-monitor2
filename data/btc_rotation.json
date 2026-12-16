@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:03:11.685676+00:00",
+  "generated_at": "2026-12-16T23:10:16.918088+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -15,7 +15,7 @@
       "negative_24h_momentum": true
     },
     "spot_flow_pct": 1.4531,
-    "spot_flow_age_minutes": 183.1,
+    "spot_flow_age_minutes": 190.1,
     "price_usd": 43736.8,
     "daily_close_usd": 44238.6
   },
@@ -24,7 +24,7 @@
     "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
     "entry_streak": 0,
     "exit_streak": 1,
-    "consecutive_scan_gap_hours": 0.04
+    "consecutive_scan_gap_hours": 0.12
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
@@ -59,6 +59,40 @@
         "vault NAV and redemption limits"
       ],
       "bias_warning": "This tests only a trend core because historical spot-flow data is not available. It is not the live strategy or a Toros product backtest."
+    }
+  },
+  "ema_macd_sma200_backtest": {
+    "status": "EXPLORATORY \u2014 OUT-OF-SAMPLE VALIDATION STILL REQUIRED",
+    "observations": 720,
+    "test_days": 519,
+    "warmup_days": 200,
+    "buy_and_hold": {
+      "total_return_pct": -63.09,
+      "max_drawdown_pct": -65.51,
+      "annualised_return_pct": -50.39
+    },
+    "rotation_2x": {
+      "total_return_pct": -70.19,
+      "max_drawdown_pct": -72.3,
+      "annualised_return_pct": -57.31
+    },
+    "switches": 12,
+    "days_at_2x": 45,
+    "leveraged_day_pct": 8.7,
+    "rules": {
+      "entry": "Two consecutive completed daily closes where close > SMA200, EMA20 > EMA50, MACD(12,26) > signal(9), and MACD > 0.",
+      "exit": "Return to 1x spot when any bullish condition fails on a completed daily close.",
+      "execution": "Signal calculated at close; exposure applies to the following day's return.",
+      "switch_cost_pct": 0.2,
+      "leverage": "Theoretical 2x daily BTC return while risk-on; 1x spot otherwise.",
+      "excluded": [
+        "Toros NAV and effective leverage",
+        "borrowing costs",
+        "rebalance gas and slippage",
+        "market spread",
+        "tax",
+        "execution delay and product tracking error"
+      ]
     }
   },
   "read_only": true,
