@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-16T23:00:07.115178+00:00",
+  "candidate": {
+    "scan_fresh": true,
+    "scan_age_hours": 0.0,
+    "entry_candidate": false,
+    "exit_candidate": true,
+    "checks": {
+      "daily_trend": false,
+      "four_hour_trend": false,
+      "positive_24h_momentum": false,
+      "fresh_positive_spot_flow": true,
+      "daily_risk_break": true,
+      "four_hour_risk_break": true,
+      "negative_24h_momentum": true
+    },
+    "spot_flow_pct": 1.4531,
+    "spot_flow_age_minutes": 180.0,
+    "price_usd": 43736.8,
+    "daily_close_usd": 44238.6
+  },
+  "confirmation": {
+    "state": "AMBER \u2014 RISK-OFF WATCH",
+    "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
+    "entry_streak": 0,
+    "exit_streak": 1,
+    "consecutive_scan_gap_hours": null
+  },
+  "backtest": {
+    "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
+    "observations": 720,
+    "approx_days": 719,
+    "start_close_usd": 95645.0,
+    "end_close_usd": 44238.6,
+    "buy_and_hold": {
+      "total_return_pct": -53.75,
+      "max_drawdown_pct": -65.51
+    },
+    "rotation_2x_proxy": {
+      "total_return_pct": -54.6,
+      "max_drawdown_pct": -71.77
+    },
+    "switches": 66,
+    "days_at_2x": 203,
+    "leveraged_day_pct": 28.2,
+    "assumptions": {
+      "leverage": "Theoretical 2x daily-reset BTC exposure; daily return = 2 \u00d7 BTC daily return, floored at -100%.",
+      "entry": "Two consecutive completed daily closes above rising EMA20 with positive 7-day momentum.",
+      "exit": "Return to 1x spot whenever the daily trend gate fails.",
+      "switch_cost_pct": 0.1,
+      "excluded": [
+        "historical spot taker flow",
+        "funding",
+        "product fees beyond switch-cost proxy",
+        "slippage",
+        "spread",
+        "tracking error",
+        "liquidation mechanics",
+        "vault NAV and redemption limits"
+      ],
+      "bias_warning": "This tests only a trend core because historical spot-flow data is not available. It is not the live strategy or a Toros product backtest."
+    }
+  },
+  "read_only": true,
+  "product_model": {
+    "selected": null,
+    "status": "NOT MODELLED",
+    "note": "No Toros NAV, live leverage, fees, funding, redemption capacity or tracking series is available. The 2x proxy is theoretical only."
+  },
+  "signal_policy": "GREEN is a research setup only after two consecutive qualifying scans. No trades are executed."
+}
