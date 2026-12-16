@@ -123,17 +123,19 @@ def run_backtest(daily_candles: list[dict[str, Any]], fee_per_switch_pct: float 
     leveraged_days = 0
     equity = [1.0]
     for i in range(1, len(closes)):
-        desired = 2.0 if flags[i] and flags[i-1] else 1.0
-        if desired != position:
-            strategy_value *= max(0.0, 1 - fee_per_switch_pct / 100)
-            switches += 1
-            position = desired
+        # Apply the position chosen at the PREVIOUS close to this day's return.
         daily_return = closes[i] / closes[i-1] - 1
         multiplier = 2.0 if position == 2.0 else 1.0
         strategy_value *= max(0.0, 1 + multiplier * daily_return)
         buy_hold_value *= 1 + daily_return
         if position == 2.0:
             leveraged_days += 1
+        # Signals are evaluated at today's close and can only affect tomorrow.
+        desired = 2.0 if flags[i] and flags[i-1] else 1.0
+        if desired != position:
+            strategy_value *= max(0.0, 1 - fee_per_switch_pct / 100)
+            switches += 1
+            position = desired
         equity.append(strategy_value)
     def metrics(values):
         peak, max_dd = values[0], 0.0
@@ -148,7 +150,7 @@ def run_backtest(daily_candles: list[dict[str, Any]], fee_per_switch_pct: float 
         "status": "EXPLORATORY PROXY — NOT A VALIDATED STRATEGY",
         "observations": len(closes), "approx_days": days,
         "start_close_usd": round(closes[0], 2), "end_close_usd": round(closes[-1], 2),
-        "buy_and_hold": metrics([1.0] + [__import__("math").prod([closes[j]/closes[j-1] for j in range(1,i+1)]) for i in range(1,len(closes))]),
+        "buy_and_hold": {"total_return_pct": round((buy_hold_value - 1) * 100, 2), "max_drawdown_pct": round(min((buy_hold_value - 1) * 100, 0), 2)},
         "rotation_2x_proxy": metrics(equity),
         "switches": switches, "days_at_2x": leveraged_days,
         "leveraged_day_pct": round(leveraged_days / days * 100, 1) if days else 0,
