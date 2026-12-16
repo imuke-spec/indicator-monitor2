@@ -4,6 +4,10 @@ A read-only crypto research dashboard for BTC, ETH and SOL, with a separate Toro
 
 ## Current features
 
+- Adds a Global Liquidity Monitor page with live public FRED macro series (Fed assets, US M2, Treasury General Account, reverse repo, real yields, broad dollar and high-yield spreads) plus DefiLlama global stablecoin supply. The weighted 0–100 score is coverage-adjusted, displays source dates and missing inputs, and is research context only. International central-bank M2/BIS data are linked but not yet included in the numeric composite.
+- Builds a daily point-in-time liquidity history from public FRED, DefiLlama and Binance BTCUSDT candles. A scheduled GitHub Action refreshes `data/liquidity_history.json` daily; the page plots liquidity momentum against normalised BTC price and reports a one-day-lagged BTC spot/cash strategy versus buy-and-hold, drawdown, volatility, Sharpe and forward 30-day returns by score bucket.
+- Historical strategy test is exploratory and in-sample: no fees, slippage, tax or cash yield; no leverage. FRED revised data may retain release-vintage look-ahead. It is not a standalone trade signal.
+
 - Tracks BTC, ETH and SOL using public 4-hour candles from Kraken in the scheduled scan and public Binance market data in the live dashboard.
 - Calculates EMA20/EMA50 trend, RSI(14), momentum, relative volume and ATR.
 - Calculates the Bitcoin Pi Cycle Bottom using the 150-day EMA against 0.745 × the 471-day SMA, with a live ratio, threshold distance, traffic-light status and historical cross-below dates from the available daily candle window.
