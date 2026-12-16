@@ -54,6 +54,10 @@ The public derivatives fallback does not provide long/short-ratio or liquidation
 
 For research and education only. Crypto and leveraged DeFi products are high risk. Verify product terms, contract addresses, liquidity, fees and redemption conditions independently.
 
+## EMA + MACD + SMA200 research strategy
+
+The rotation backtest now also tests a stricter daily trend-confluence rule: two consecutive completed daily closes above the 200-day SMA, with EMA20 above EMA50, MACD(12,26) above its 9-day signal, and MACD above zero. It holds 1x spot BTC when the conditions are not met and uses a theoretical 2x daily-return proxy only while confirmed bullish. A signal at a completed close applies to the following day's return. The comparison starts after a 200-day warm-up and uses the same dates for buy-and-hold and rotation. A 0.20% cost is assumed for each change in exposure. This is a research candidate, not a proven profitable strategy or a Toros product backtest; it requires out-of-sample and product-specific validation before GREEN can be enabled.
+
 ## BTC Rotation Engine
 
 The separate `rotation.html` page is a cautious, read-only BTC spot-to-2x research aid. It reads the latest scheduled `data/scan.json` and checks completed-daily trend, 4-hour trend, 24-hour momentum, Binance spot taker imbalance and scan freshness. It does not place trades or access wallets.

@@ -78,11 +78,16 @@ async function load(){
    '<p class="notice">'+pm.backtest_status+' <a href="'+pm.vault_url+'" target="_blank" rel="noopener">Open official Toros vault</a>. Verify the live quote, fee and slippage in the app before any transaction.</p>';
   }else{el('product').textContent='No verified product selected; product-specific validation is blocked.';}
   const bt=rotation.backtest||{},bh=bt.buy_and_hold||{},rb=bt.rotation_2x_proxy||{};
-  if(bt.status&&bt.observations){el('backtest').innerHTML='<p><b>'+bt.status+'</b></p>'+
-   row('Historical observations',bt.observations+' daily closes · approx '+bt.approx_days+' days',null,'Kraken rolling daily OHLC history')+
-   row('Buy and hold BTC',fmt(bh.total_return_pct)+'% return · '+fmt(bh.max_drawdown_pct)+'% max drawdown',null,'Baseline over the same sample')+
-   row('Trend rotation 2x proxy',fmt(rb.total_return_pct)+'% return · '+fmt(rb.max_drawdown_pct)+'% max drawdown',null,'Daily-reset 2x proxy; '+(bt.switches??'—')+' switches; '+(bt.leveraged_day_pct??'—')+'% of days at 2x')+
-   '<p class="notice">Entry uses two consecutive completed daily closes above a rising EMA20 with positive 7-day momentum. Exit returns to spot when that trend gate fails. A 0.10% switch cost is assumed per transition. Historical spot-flow data is unavailable, so this does not test the full live entry gate. It excludes funding, real product fees, slippage, spreads, tracking error, liquidation and vault NAV/redemption limits. It is an exploratory proxy, not proof of an edge.</p>';
+  const cb=rotation.ema_macd_sma200_backtest||{},cbh=cb.buy_and_hold||{},cbr=cb.rotation_2x||{};
+  if(bt.status&&bt.observations){el('backtest').innerHTML='<p><b>Previous EMA20 trend-core comparison: '+bt.status+'</b></p>'+
+   row('Previous trend-core proxy',fmt(rb.total_return_pct)+'% return · '+fmt(rb.max_drawdown_pct)+'% max drawdown',null,'Two closes above rising EMA20 with positive 7-day momentum')+
+   '<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">'+
+   '<p><b>New EMA + MACD + SMA200 strategy: '+(cb.status||'WAITING FOR TEST')+'</b></p>'+
+   row('Test sample',cb.observations?cb.observations+' daily closes · '+cb.test_days+' test days':'Insufficient data',null,'First 200 days reserved for indicator warm-up; both comparisons start on the same date')+
+   row('Buy and hold BTC',cbh.total_return_pct!=null?fmt(cbh.total_return_pct)+'% return · '+fmt(cbh.max_drawdown_pct)+'% max drawdown':'—',null,'Benchmark over identical test dates')+
+   row('EMA/MACD/SMA200 rotation',cbr.total_return_pct!=null?fmt(cbr.total_return_pct)+'% return · '+fmt(cbr.max_drawdown_pct)+'% max drawdown':'—',null,(cb.switches??'—')+' switches · '+(cb.leveraged_day_pct??'—')+'% of days at 2×')+
+   row('Annualised return',cbr.annualised_return_pct!=null?fmt(cbr.annualised_return_pct)+'%':'—',null,'Theoretical daily 2× return while bullish; spot BTC otherwise')+
+   '<p class="notice">Rules: two completed daily closes with BTC above SMA200, EMA20 above EMA50, MACD(12,26) above its 9-day signal and MACD above zero. Exit to spot when any condition fails. Signals apply to the following day. Assumed 0.20% cost per transition. This is still a theoretical proxy: it excludes Toros NAV, effective leverage, borrowing, rebalance costs, slippage, spread, tax and execution delay. A profitable result would still need out-of-sample testing.</p>';
   }else{el('backtest').textContent=bt.status||'Backtest unavailable: insufficient historical candles.';}
   el('updated').textContent='Rotation: '+when(rotation.generated_at);
  }catch(e){el('state').textContent='DATA UNAVAILABLE';el('summary').textContent=e.message;el('evidence').textContent='The rotation state cannot be calculated.';}

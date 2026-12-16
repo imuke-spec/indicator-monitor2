@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from scripts.btc_rotation import live_candidate, confirmed_state, run_backtest, toros_product_model
+from scripts.btc_rotation import live_candidate, confirmed_state, run_backtest, run_ema_macd_sma200_backtest, toros_product_model
 
 
 class BTCRotationTests(unittest.TestCase):
@@ -47,6 +47,20 @@ class BTCRotationTests(unittest.TestCase):
         self.assertIn("total_return_pct", result["buy_and_hold"])
         self.assertIn("max_drawdown_pct", result["rotation_2x_proxy"])
         self.assertIn("historical spot taker flow", result["assumptions"]["excluded"])
+
+
+    def test_ema_macd_sma200_backtest_compounds_in_confirmed_uptrend(self):
+        candles = [{"close": 100 * (1.005 ** i)} for i in range(420)]
+        result = run_ema_macd_sma200_backtest(candles)
+        self.assertIn("EXPLORATORY", result["status"])
+        self.assertGreater(result["rotation_2x"]["total_return_pct"],
+                           result["buy_and_hold"]["total_return_pct"])
+        self.assertGreater(result["days_at_2x"], 0)
+        self.assertEqual(result["warmup_days"], 200)
+
+    def test_ema_macd_sma200_backtest_rejects_short_history(self):
+        result = run_ema_macd_sma200_backtest([{"close": 100 + i} for i in range(250)])
+        self.assertEqual(result["status"], "INSUFFICIENT HISTORY")
 
     def test_toros_product_model_uses_verified_static_terms_and_fails_closed(self):
         product = toros_product_model()
