@@ -5,6 +5,7 @@ A read-only crypto research dashboard for BTC, ETH and SOL, with a separate Toro
 ## Current features
 
 - Tracks BTC, ETH and SOL using public 4-hour candles from Kraken in the scheduled scan and public Binance market data in the live dashboard.
+- Adds read-only derivatives context from Binance USDⓈ-M Futures and Bybit V5 public endpoints: funding, open interest and venue-specific long/short positioning. No API key is required for these feeds.
 - Calculates EMA20/EMA50 trend, RSI(14), momentum, relative volume and ATR.
 - Calculates the Bitcoin Pi Cycle Bottom using the 150-day EMA against 0.745 × the 471-day SMA, with a live ratio, threshold distance, traffic-light status and historical cross-below dates from the available daily candle window.
 - Produces a transparent 0–100 heuristic opportunity score for underlying spot-market context.
@@ -41,9 +42,13 @@ Open `index.html` or `toros.html` in a modern browser. Network access is require
 ## Data sources
 
 - Kraken public OHLC: `https://api.kraken.com/0/public/OHLC`
+- Binance USDⓈ-M Futures public market data: `https://fapi.binance.com/fapi/v1` and `https://fapi.binance.com/futures/data`
+- Bybit V5 public market data: `https://api.bybit.com/v5/market`
 - Binance public market data: `https://api.binance.com/api/v3`
 - DexScreener public token-pairs endpoint: `https://api.dexscreener.com/token-pairs/v1`
 - DefiLlama Toros protocol data: `https://api.llama.fi/protocol/toros`
 - Toros product pages and documentation: `https://toros.finance/` and `https://docs.toros.finance/products`
+
+Derivatives observations are shown independently per venue; they are not summed into a whole-market aggregate. Free public feeds may be rate-limited or unavailable. Missing observations remain unavailable, and free Binance/Bybit feeds do not supply a liquidation-history series.
 
 For research and education only. Crypto and leveraged DeFi products are high risk. Verify product terms, contract addresses, liquidity, fees and redemption conditions independently.
