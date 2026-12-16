@@ -47,7 +47,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
     now = _utc(now_utc) if now_utc else datetime.now(timezone.utc)
     if now is None:
         now = datetime.now(timezone.utc)
-    coinalyze, public, glass = (scan.get("coinalyze_data") or {},
+    derivatives, public, glass = (scan.get("derivatives_data") or {},
                                 scan.get("public_market_data") or {},
                                 scan.get("coinglass_data") or {})
     assets = {row.get("asset"): row for row in scan.get("assets", []) if isinstance(row, dict)}
@@ -56,7 +56,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
               "method_note": "Evidence coverage is not predictive confidence. Exploratory signals are excluded from all existing scores."}
     for asset in ("BTC", "ETH", "SOL"):
         tech = assets.get(asset, {})
-        deriv = (coinalyze.get("assets") or {}).get(asset, {})
+        deriv = (derivatives.get("assets") or {}).get(asset, {})
         pub = (public.get("assets") or {}).get(asset, {})
         cg = (glass.get("assets") or {}).get(asset, {})
         features, histories = deriv.get("features") or {}, deriv.get("histories") or {}
@@ -135,11 +135,11 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
         output["assets"][asset] = {
             "accumulation": accumulation, "squeeze": squeeze, "reversal": reversal,
             "data_quality": {
-                "coinalyze_market": deriv.get("symbol"), "coinalyze_exchange": deriv.get("exchange"),
-                "coinalyze_funding_age_minutes": round(funding_age, 1) if funding_age is not None else None,
-                "coinalyze_long_short_age_minutes": round(ls_age, 1) if ls_age is not None else None,
+                "derivatives_market": deriv.get("symbol"), "derivatives_exchange": deriv.get("exchange"),
+                "derivatives_funding_age_minutes": round(funding_age, 1) if funding_age is not None else None,
+                "derivatives_long_short_age_minutes": round(ls_age, 1) if ls_age is not None else None,
                 "spot_taker_age_minutes": round(taker_age / 60, 1) if taker_age is not None else None,
-                "coinalyze_configured": bool(coinalyze.get("configured")),
+                "derivatives_configured": bool(derivatives.get("configured")),
                 "spot_taker_available": taker is not None,
                 "coinglass_configured": bool(glass.get("configured")),
             },
