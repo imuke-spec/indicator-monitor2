@@ -133,13 +133,16 @@ def score_one(meta: dict, obs: list[dict], dates: list[str], day: str):
 def composite_for_day(day: str, data: dict, date_index: dict) -> dict | None:
     components = {}
     for meta in SERIES:
+        if meta["id"] not in data:
+            continue
         result = score_one(meta, data[meta["id"]], date_index[meta["id"]], day)
         if result is not None:
             components[meta["id"]] = result
     stable_meta = dict(id="STABLE", direction=1, window=90, factor=3)
-    stable = score_one(stable_meta, data["STABLE"], date_index["STABLE"], day)
-    if stable is not None:
-        components["STABLE"] = stable
+    if "STABLE" in data:
+        stable = score_one(stable_meta, data["STABLE"], date_index["STABLE"], day)
+        if stable is not None:
+            components["STABLE"] = stable
     pillar_rows = []
     active_weight = 0
     weighted = 0.0
