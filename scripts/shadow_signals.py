@@ -1,7 +1,7 @@
 """Conservative, shadow-only signal summaries from provider observations.
 
 These are evidence labels, not forecasts or trade instructions. Missing/stale
-inputs stay unavailable. Coinalyze positioning is one venue per asset.
+inputs stay unavailable. Derivatives positioning is one selected venue per asset.
 """
 from __future__ import annotations
 from datetime import datetime, timezone
