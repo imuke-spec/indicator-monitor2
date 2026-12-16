@@ -13,6 +13,7 @@ on:
       - "scripts/signal_history.py"
       - ".github/workflows/market-scan.yml"
       - "index.html"
+      - "rotation.html"
       - "toros.html"
   schedule:
     - cron: "17 */4 * * *"
