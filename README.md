@@ -53,3 +53,11 @@ Derivatives funding and open-interest fallback data are venue-specific and may b
 The public derivatives fallback does not provide long/short-ratio or liquidation-history data; related shadow signals remain unavailable rather than inferred. Public endpoints can be rate-limited or unavailable.
 
 For research and education only. Crypto and leveraged DeFi products are high risk. Verify product terms, contract addresses, liquidity, fees and redemption conditions independently.
+
+## BTC Rotation Engine
+
+The separate `rotation.html` page is a cautious, read-only BTC spot-to-2x research aid. It reads the latest scheduled `data/scan.json` and checks completed-daily trend, 4-hour trend, 24-hour momentum, Binance spot taker imbalance and scan freshness. It does not place trades or access wallets.
+
+The first release deliberately cannot issue a GREEN entry signal: it labels a fully positive single-scan setup as AMBER until consecutive-scan confirmation and historical validation are implemented. Missing or stale data never counts as positive. RED is a risk warning, not an automatic sell instruction. Derivatives and liquidation data are context only while coverage remains incomplete.
+
+The 2x product has not yet been selected or modelled. Toros NAV, live exposure, fees, funding, redemption conditions and tracking behaviour must be verified before a product-specific backtest or any real-world rotation decision.
