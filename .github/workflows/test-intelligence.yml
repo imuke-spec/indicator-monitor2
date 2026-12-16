@@ -5,7 +5,8 @@ on:
     branches: ["feature/combined-intelligence-foundation"]
     paths:
       - "scripts/intelligence_primitives.py"
-      - "scripts/market_scan.py"\n      - "scripts/btc_rotation.py"
+      - "scripts/market_scan.py"
+      - "scripts/btc_rotation.py"
       - "scripts/strategy_engines.py"
       - "scripts/public_market_data.py"
       - "scripts/coinglass_data.py"
@@ -13,13 +14,16 @@ on:
       - "scripts/derivatives_fallback.py"
       - "scripts/shadow_signals.py"
       - "index.html"
-      - "tests/**"\n      - "rotation.html"
+      - "rotation.html"
+      - "tests/**"
+      - "rotation.html"
       - "docs/**"
       - ".github/workflows/test-intelligence.yml"
   pull_request:
     paths:
       - "scripts/intelligence_primitives.py"
       - "scripts/market_scan.py"
+      - "scripts/btc_rotation.py"
       - "scripts/strategy_engines.py"
       - "scripts/public_market_data.py"
       - "scripts/coinglass_data.py"
