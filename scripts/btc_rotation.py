@@ -208,7 +208,7 @@ def build_rotation(scan_path: str, history_path: str, output_path: str,
         "backtest": backtest, "read_only": True,
         "product_model": {"selected": None, "status": "NOT MODELLED",
             "note": "No Toros NAV, live leverage, fees, funding, redemption capacity or tracking series is available. The 2x proxy is theoretical only."},
-        "signal_policy": "GREEN is a research setup only after two consecutive qualifying scans. No trades are executed."
+        "signal_policy": "GREEN remains blocked pending full strategy and product validation. No trades are executed."
     }
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     Path(output_path).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
