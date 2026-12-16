@@ -15,6 +15,7 @@ main{max-width:1050px;margin:auto;padding:28px 20px 60px}header,.top,.row{displa
 <div class="grid"><div class="metric"><small>BTC spot price (scan)</small><b id="price">—</b></div><div class="metric"><small>4-hour trend score (context only)</small><b id="score">—</b></div><div class="metric"><small>Data freshness</small><b id="freshness">—</b></div><div class="metric"><small>Evidence completeness</small><b id="coverage">—</b></div></div></section>
 <section class="panel"><h2>Entry / exit evidence</h2><div id="evidence" class="notice">Waiting for scan data…</div></section>
 <section class="panel"><h2>Positioning context</h2><div id="positioning" class="notice">Waiting for positioning data…</div></section>
+<section class="panel"><h2>Toros BTC Bull 2X product model</h2><div id="product" class="notice">Loading verified product terms…</div></section>
 <section class="panel"><h2>Historical strategy test</h2><div id="backtest" class="notice">Waiting for backtest…</div></section>
 <section class="panel"><h2>How the engine decides</h2>
 <div class="row"><span>Daily trend support</span><span>Completed daily close above daily EMA20</span></div>
@@ -23,7 +24,7 @@ main{max-width:1050px;margin:auto;padding:28px 20px 60px}header,.top,.row{displa
 <div class="row"><span>Spot demand support</span><span>Positive Binance spot taker imbalance, no older than 8 hours</span></div>
 <div class="row"><span>Data gate</span><span>Latest scan no older than 8 hours; missing data never counts as positive</span></div>
 <p class="notice">A setup that passes these checks is initially labelled AMBER — SETUP FORMING. GREEN is deliberately withheld until we have consecutive completed-scan confirmation and a proper historical validation. RED is a risk warning, not an automated sell instruction.</p></section>
-<section class="panel"><h2>Important limitations</h2><p class="notice">This first version reads the existing published scan; it does not place trades, connect to a wallet, or know your holdings. The current dataset does not yet provide a reliable long/short-ratio history or a consistent same-venue liquidation series. Exchange flows are also unavailable. Funding and open interest are context, not standalone directional signals.</p><p class="notice">The 2× product is not yet specified. Toros NAV, live exposure, fees, funding, redemption conditions and tracking behaviour must be verified before any product-specific backtest. Until then, this engine is not an instruction to rotate into leverage.</p></section>
+<section class="panel"><h2>Important limitations</h2><p class="notice">This first version reads the existing published scan; it does not place trades, connect to a wallet, or know your holdings. The current dataset does not yet provide a reliable long/short-ratio history or a consistent same-venue liquidation series. Exchange flows are also unavailable. Funding and open interest are context, not standalone directional signals.</p><p class="notice">The selected product is Toros BTCBULL2X on Arbitrum. Its documented static fees and mechanism are shown above, but live NAV, effective leverage, borrowing rate, historical NAV, redemption capacity and tracking error are not yet connected. No Toros-specific backtest has been run. GREEN remains blocked.</p></section>
 <footer class="footer">Research only. Leveraged products magnify losses and can behave differently from twice the spot return. Never treat a single indicator reading as certainty.</footer>
 </main><script>
 'use strict';
@@ -65,6 +66,17 @@ async function load(){
   parts.push(row('Open interest',oi&&oi.usd!=null?'$'+fmt(oi.usd):'UNAVAILABLE',null,oi?oi.venue+' · venue-specific snapshot':'No usable fallback value'));
   parts.push(row('Aggregated liquidations',liq?'Available as 4h aggregate':'UNAVAILABLE',null,liq?'Marketlight · '+liq.source:'No usable liquidation series'));
   el('positioning').innerHTML=parts.join('')+'<p class="notice">These inputs are displayed as context only. No crowding score is inferred from incomplete coverage.</p>';
+  const pm=rotation.product_model||{};
+  if(pm.selected){el('product').innerHTML='<p><b>'+pm.status+'</b></p>'+
+   row('Product / chain',pm.name+' · '+pm.chain,null,'Vault: '+pm.vault_address)+
+   row('Target leverage',fmt(pm.target_leverage)+'×',null,'Automated drift-based rebalancing; not a fixed daily reset')+
+   row('Trading fees',fmt(pm.entry_fee_pct)+'% buy + '+fmt(pm.exit_fee_pct)+'% sell = '+fmt(pm.round_trip_trade_fee_pct)+'% round trip',null,'Documented current fee schedule')+
+   row('Management / streaming / performance fees','0% / 0% / 0%',null,'Toros docs say leveraged tokens charge trading fees only')+
+   row('Borrowing cost','NOT CONNECTED',null,pm.ongoing_financing_cost)+
+   row('Live NAV / effective leverage','NOT CONNECTED',null,'No live product NAV or effective-exposure feed in this monitor')+
+   row('Historical NAV / redemption / tracking','NOT CONNECTED',null,'No historical product series or redemption-capacity feed; no product backtest')+
+   '<p class="notice">'+pm.backtest_status+' <a href="'+pm.vault_url+'" target="_blank" rel="noopener">Open official Toros vault</a>. Verify the live quote, fee and slippage in the app before any transaction.</p>';
+  }else{el('product').textContent='No verified product selected; product-specific validation is blocked.';}
   const bt=rotation.backtest||{},bh=bt.buy_and_hold||{},rb=bt.rotation_2x_proxy||{};
   if(bt.status&&bt.observations){el('backtest').innerHTML='<p><b>'+bt.status+'</b></p>'+
    row('Historical observations',bt.observations+' daily closes · approx '+bt.approx_days+' days',null,'Kraken rolling daily OHLC history')+
