@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>BTC Rotation Engine · Indicator Monitor 2</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--muted:#9aabc2;--line:#26364d;--green:#42d392;--red:#ff7185;--amber:#f4c66a;--blue:#7bb6ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101b2d);color:#edf4ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1050px;margin:auto;padding:28px 20px 60px}header,.top,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header{margin-bottom:22px}h1{font-size:clamp(26px,4vw,38px);margin:0}h2{font-size:18px;margin:0 0 14px}.sub,.muted,.notice{color:var(--muted)}.sub{margin-top:5px}.panel,.tile{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.pill,.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--muted);font-size:12px;text-decoration:none}.btn{background:#203654;color:#eaf3ff}.status{font-size:clamp(21px,4vw,32px);font-weight:800;margin:10px 0}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#0c1627;border-radius:10px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:4px}.row{padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.notice{font-size:13px;line-height:1.55}.check{font-weight:700}.footer{margin-top:18px;font-size:12px;color:var(--muted)}a{color:var(--blue)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:20px 14px 45px}}
+</style></head><body><main>
+<header><div><h1>BTC Rotation Engine</h1><div class="sub">Spot BTC ↔ 2× BTC · decision support only</div></div><div><a class="btn" href="./index.html">← Main dashboard</a> <span class="pill" id="updated">Loading scan…</span></div></header>
+<section class="panel"><div class="top"><h2>Current rotation state</h2><span class="pill">BTC only · 4-hour scan + completed daily candle</span></div>
+<div id="state" class="status amber">WAITING FOR DATA</div><p id="summary" class="notice">Loading the latest published market scan.</p>
+<div class="grid"><div class="metric"><small>BTC spot price (scan)</small><b id="price">—</b></div><div class="metric"><small>4-hour trend score (context only)</small><b id="score">—</b></div><div class="metric"><small>Data freshness</small><b id="freshness">—</b></div><div class="metric"><small>Evidence completeness</small><b id="coverage">—</b></div></div></section>
+<section class="panel"><h2>Entry / exit evidence</h2><div id="evidence" class="notice">Waiting for scan data…</div></section>
+<section class="panel"><h2>Positioning context</h2><div id="positioning" class="notice">Waiting for positioning data…</div></section>
+<section class="panel"><h2>How the engine decides</h2>
+<div class="row"><span>Daily trend support</span><span>Completed daily close above daily EMA20</span></div>
+<div class="row"><span>4-hour trend support</span><span>Price above EMA20 and EMA20 above EMA50</span></div>
+<div class="row"><span>Momentum support</span><span>Positive 24-hour momentum</span></div>
+<div class="row"><span>Spot demand support</span><span>Positive Binance spot taker imbalance, no older than 8 hours</span></div>
+<div class="row"><span>Data gate</span><span>Latest scan no older than 8 hours; missing data never counts as positive</span></div>
+<p class="notice">A setup that passes these checks is initially labelled AMBER — SETUP FORMING. GREEN is deliberately withheld until we have consecutive completed-scan confirmation and a proper historical validation. RED is a risk warning, not an automated sell instruction.</p></section>
+<section class="panel"><h2>Important limitations</h2><p class="notice">This first version reads the existing published scan; it does not place trades, connect to a wallet, or know your holdings. The current dataset does not yet provide a reliable long/short-ratio history or a consistent same-venue liquidation series. Exchange flows are also unavailable. Funding and open interest are context, not standalone directional signals.</p><p class="notice">The 2× product is not yet specified. Toros NAV, live exposure, fees, funding, redemption conditions and tracking behaviour must be verified before any product-specific backtest. Until then, this engine is not an instruction to rotate into leverage.</p></section>
+<footer class="footer">Research only. Leveraged products magnify losses and can behave differently from twice the spot return. Never treat a single indicator reading as certainty.</footer>
+</main><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:2});
+const when=s=>s?new Date(s).toLocaleString():'Unavailable';
+function row(label,value,ok,detail){return '<div class="row"><span>'+label+(detail?'<br><small class="notice">'+detail+'</small>':'')+'</span><b class="check '+(ok===true?'green':ok===false?'red':'amber')+'">'+value+'</b></div>';}
+async function load(){
+ try{
+  const res=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('Scan request failed: HTTP '+res.status);
+  const d=await res.json(),btc=(d.assets||[]).find(x=>x.asset==='BTC');if(!btc)throw Error('BTC scan record missing');
+  const now=Date.now(),scanTime=Date.parse(d.generated_at),scanAge=(now-scanTime)/3600000,scanFresh=Number.isFinite(scanAge)&&scanAge>=0&&scanAge<=8;
+  const a=btc.accumulation||{},spot=((d.public_market_data||{}).assets||{}).BTC||{},spotObs=((spot.observations||{}).spot_taker_imbalance_pct)||{},spotValue=spot.features&&spot.features.spot_taker_imbalance_pct;
+  const spotAge=Number(spotObs.age_seconds),spotFresh=spotValue!=null&&Number.isFinite(spotAge)&&spotAge<=8*3600&&!spotObs.stale;
+  const dailyOk=a.daily_close_usd!=null&&a.ema20_daily!=null?Number(a.daily_close_usd)>Number(a.ema20_daily):null;
+  const fourHourOk=btc.price_usd!=null&&btc.ema20!=null&&btc.ema50!=null?(Number(btc.price_usd)>Number(btc.ema20)&&Number(btc.ema20)>Number(btc.ema50)):null;
+  const momentumOk=btc.momentum_24h_pct!=null?Number(btc.momentum_24h_pct)>0:null;
+  const spotOk=spotFresh?Number(spotValue)>0:null;
+  const checks=[dailyOk,fourHourOk,momentumOk,spotOk],allPass=checks.every(x=>x===true),bearish=dailyOk===false&&fourHourOk===false&&momentumOk===false;
+  let state='INSUFFICIENT DATA',cls='amber',summary='The scan or a required input is missing, stale or invalid. Stay in spot for this research framework; do not infer a leverage entry.';
+  if(scanFresh&&bearish){state='RED — RISK-OFF WATCH';cls='red';summary='Daily and 4-hour trend conditions are weak and momentum is negative. This is an exit-risk warning for any leveraged exposure, not an instruction to trade.';}
+  else if(scanFresh&&allPass){state='AMBER — SETUP FORMING';cls='amber';summary='All four snapshot conditions are positive, but consecutive-scan confirmation and historical validation are not implemented yet. GREEN is intentionally blocked.';}
+  else if(scanFresh){state='AMBER — NO ENTRY';cls='amber';summary='The scan is fresh, but the entry conditions are mixed or incomplete. The framework remains in spot rather than treating missing evidence as bullish.';}
+  if(!scanFresh){state='INSUFFICIENT DATA';cls='amber';summary='Latest scan is '+(Number.isFinite(scanAge)?fmt(scanAge)+' hours old':'undated')+'. The 8-hour freshness gate failed.';}
+  el('state').className='status '+cls;el('state').textContent=state;el('summary').textContent=summary;
+  el('price').textContent=btc.price_usd==null?'—':'$'+fmt(btc.price_usd);el('score').textContent=btc.score==null?'—':btc.score+'/100';el('freshness').textContent=Number.isFinite(scanAge)?fmt(scanAge)+' hours':'Unknown';el('coverage').textContent=checks.filter(x=>x===true).length+'/4 positive · '+checks.filter(x=>x===null).length+' missing';
+  el('updated').textContent='Scan: '+when(d.generated_at);
+  el('evidence').innerHTML=
+   row('Daily trend',dailyOk===null?'UNAVAILABLE':dailyOk?'PASS':'FAIL',dailyOk,'Daily close $'+fmt(a.daily_close_usd)+' · EMA20 $'+fmt(a.ema20_daily))+
+   row('4-hour trend',fourHourOk===null?'UNAVAILABLE':fourHourOk?'PASS':'FAIL',fourHourOk,'Price $'+fmt(btc.price_usd)+' · EMA20 $'+fmt(btc.ema20)+' · EMA50 $'+fmt(btc.ema50))+
+   row('24-hour momentum',momentumOk===null?'UNAVAILABLE':momentumOk?'POSITIVE':'NEGATIVE',momentumOk,btc.momentum_24h_pct==null?'No momentum value':fmt(btc.momentum_24h_pct)+'%')+
+   row('Spot taker imbalance',spotFresh?(spotOk?'POSITIVE':'NEGATIVE'):'STALE / UNAVAILABLE',spotFresh?spotOk:null,spotValue==null?'No usable Binance spot flow value':fmt(spotValue)+'% · '+(spotObs.source||'Binance Spot')+' · age '+fmt(spotAge/60)+' min')+
+   row('Published scan freshness',scanFresh?'PASS':'FAIL',scanFresh,when(d.generated_at));
+  const fb=((d.derivatives_fallback||{}).assets||{}).BTC||{},fund=fb.funding,oi=fb.open_interest,ml=((d.marketlight_data||{}).assets||{}).BTC||{},liq=ml.liquidations_4h;
+  const parts=[];
+  parts.push(row('Perpetual funding',fund&&fund.rate_pct!=null?fmt(fund.rate_pct)+'%':'UNAVAILABLE',fund&&fund.rate_pct!=null?null:null,fund?fund.venue+' · venue-specific snapshot':'No usable fallback value'));
+  parts.push(row('Open interest',oi&&oi.usd!=null?'$'+fmt(oi.usd):'UNAVAILABLE',null,oi?oi.venue+' · venue-specific snapshot':'No usable fallback value'));
+  parts.push(row('Aggregated liquidations',liq?'Available as 4h aggregate':'UNAVAILABLE',null,liq?'Marketlight · '+liq.source:'No usable liquidation series'));
+  el('positioning').innerHTML=parts.join('')+'<p class="notice">These inputs are displayed as context only. No crowding score is inferred from incomplete coverage.</p>';
+ }catch(e){el('state').textContent='DATA UNAVAILABLE';el('summary').textContent=e.message;el('evidence').textContent='The rotation state cannot be calculated.';}
+}
+load();
+</script></body></html>
