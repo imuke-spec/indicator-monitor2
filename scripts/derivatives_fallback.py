@@ -1,7 +1,7 @@
 """Keyless public funding-rate and open-interest fallback for BTC/ETH/SOL.
 
-Used when Binance futures is geo-blocked (HTTP 451) and Coinalyze is
-rate-limited (HTTP 429) on the GitHub runner. Venues are tried in order
+Used when the primary Binance futures feed is unavailable or lacks a metric.
+Venues are tried in order
 (OKX, Hyperliquid, Bybit); each metric is taken from the first venue that
 returned a usable value and the venue is recorded next to it. Nothing is
 estimated or zero-filled: a missing value stays missing. Read-only.
@@ -131,7 +131,7 @@ def fetch_derivatives_fallback(now_utc: str | None = None,
         "limitations": [
             "Each value comes from one named venue's perpetual contract, not a whole-market aggregate.",
             "Funding is per the venue's own interval; compare only like-for-like.",
-            "Used only when Binance futures and Coinalyze do not supply the value.",
+            "Used as a fallback when the primary Binance futures feed does not supply the value.",
         ],
     }
     for asset in ASSETS:
