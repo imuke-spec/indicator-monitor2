@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 
 ASSETS = ("BTC", "ETH", "SOL")
 BINANCE = "https://fapi.binance.com/fapi/v1"
+BINANCE_DATA = "https://fapi.binance.com/futures/data"
 BYBIT = "https://api.bybit.com/v5/market"
 
 def _get(url):
@@ -61,8 +62,8 @@ def fetch_derivatives_snapshots(now_utc=None, transport=None):
         # Binance USDⓈ-M perpetual endpoints.
         prem = _request(BINANCE + "/premiumIndex?" + urlencode({"symbol": symbol}), errors, "BINANCE funding", get)
         oi = _request(BINANCE + "/openInterest?" + urlencode({"symbol": symbol}), errors, "BINANCE open interest", get)
-        oi_hist = _request(BINANCE + "/openInterestHist?" + urlencode({"symbol": symbol, "period": "4h", "limit": 2}), errors, "BINANCE OI history", get)
-        ls_hist = _request(BINANCE + "/ takerlongshortRatio".replace(" ", "") + "?" + urlencode({"symbol": symbol, "period": "4h", "limit": 2}), errors, "BINANCE long short", get)
+        oi_hist = _request(BINANCE_DATA + "/openInterestHist?" + urlencode({"symbol": symbol, "period": "4h", "limit": 2}), errors, "BINANCE OI history", get)
+        ls_hist = _request(BINANCE_DATA + "/takerlongshortRatio?" + urlencode({"symbol": symbol, "period": "4h", "limit": 2}), errors, "BINANCE long short", get)
         b_features, b_updates, b_hist = {}, {}, {}
         rate = _num(prem.get("lastFundingRate"))
         if rate is not None:
@@ -82,7 +83,8 @@ def fetch_derivatives_snapshots(now_utc=None, transport=None):
             b_hist["long_short_ratio_history_4h"] = [
                 {"t": int((_num(x.get("timestamp")) or 0) / 1000),
                  "r": _num(x.get("buySellRatio")),
-                 "l": _num(x.get("buyVol")), "s": _num(x.get("sellVol"))}
+                 "l": (_num(x.get("buyVol")) / ((_num(x.get("buyVol")) or 0) + (_num(x.get("sellVol")) or 0)) * 100) if ((_num(x.get("buyVol")) or 0) + (_num(x.get("sellVol")) or 0)) > 0 else None,
+                 "s": (_num(x.get("sellVol")) / ((_num(x.get("buyVol")) or 0) + (_num(x.get("sellVol")) or 0)) * 100) if ((_num(x.get("buyVol")) or 0) + (_num(x.get("sellVol")) or 0)) > 0 else None}
                 for x in ratio_rows if _num(x.get("buySellRatio")) is not None
             ]
         venues.append({"exchange": "BINANCE", "symbol": symbol, "features": b_features,
