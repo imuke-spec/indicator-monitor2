@@ -21,7 +21,7 @@ def _get(url):
         return data
     if not isinstance(data, dict):
         raise ValueError("Unexpected provider response")
-    if data.get("code") not in (None, 0, "0"):
+    if data.get("code") not in (None, 0, "0") or data.get("retCode", 0) not in (0, "0"):
         raise RuntimeError(str(data.get("msg") or data.get("retMsg") or "Provider error"))
     return data
 
@@ -67,11 +67,11 @@ def fetch_derivatives_snapshots(now_utc=None, transport=None):
         rate = _num(prem.get("lastFundingRate"))
         if rate is not None:
             b_features["funding_rate"] = rate
-            b_updates["funding_rate"] = _num(prem.get("time")) or int(now.timestamp())
+            b_updates["funding_rate"] = int((_num(prem.get("time")) or now.timestamp() * 1000) / 1000)
         oi_units, mark = _num(oi.get("openInterest")), _num(prem.get("markPrice"))
         if oi_units is not None and mark is not None:
             b_features["open_interest_usd"] = oi_units * mark
-            b_updates["open_interest_usd"] = _num(oi.get("time")) or int(now.timestamp())
+            b_updates["open_interest_usd"] = int((_num(oi.get("time")) or now.timestamp() * 1000) / 1000)
         hist_rows = _rows(oi_hist)
         if len(hist_rows) >= 2:
             vals = [_num(x.get("sumOpenInterestValue")) for x in hist_rows]
