@@ -7,7 +7,6 @@ from scripts.intelligence_primitives import completed_candles, validate_candles
 from scripts.public_market_data import fetch_market_snapshots
 from scripts.coinglass_data import fetch_coinglass_snapshots
 from scripts.blockmetric_data import fetch_blockmetric_snapshots
-from scripts.coinalyze_data import fetch_coinalyze_snapshots
 from scripts.marketlight_data import fetch_marketlight_snapshots
 from scripts.derivatives_fallback import fetch_derivatives_fallback
 from scripts.shadow_signals import build_shadow_signals
@@ -225,7 +224,6 @@ def main():
             errors.append({"asset": name, "error": str(exc)})
     public_market_data = fetch_market_snapshots()
     coinglass_data = fetch_coinglass_snapshots()
-    coinalyze_data = fetch_coinalyze_snapshots()
     marketlight_data = fetch_marketlight_snapshots()
     derivatives_fallback = fetch_derivatives_fallback()
     payload = {
@@ -236,14 +234,13 @@ def main():
         "public_market_data": public_market_data,
         "coinglass_data": coinglass_data,
         "blockmetric_data": fetch_blockmetric_snapshots(),
-        "coinalyze_data": coinalyze_data,
         "marketlight_data": marketlight_data,
         "derivatives_fallback": derivatives_fallback,
         "shadow_signals": build_shadow_signals({
             "assets": results,
             "public_market_data": public_market_data,
             "coinglass_data": coinglass_data,
-            "coinalyze_data": coinalyze_data,
+            "derivatives_fallback": derivatives_fallback,
         }),
         "errors": errors,
         "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",

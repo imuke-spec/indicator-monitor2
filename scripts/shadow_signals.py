@@ -1,7 +1,7 @@
 """Conservative, shadow-only signal summaries from provider observations.
 
 These are evidence labels, not forecasts or trade instructions. Missing/stale
-inputs stay unavailable. Coinalyze positioning is one venue per asset.
+inputs stay unavailable. Derivatives context uses a named public venue per asset.
 """
 from __future__ import annotations
 from datetime import datetime, timezone
@@ -47,7 +47,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
     now = _utc(now_utc) if now_utc else datetime.now(timezone.utc)
     if now is None:
         now = datetime.now(timezone.utc)
-    coinalyze, public, glass = (scan.get("coinalyze_data") or {},
+    fallback, public, glass = (scan.get("derivatives_fallback") or {},
                                 scan.get("public_market_data") or {},
                                 scan.get("coinglass_data") or {})
     assets = {row.get("asset"): row for row in scan.get("assets", []) if isinstance(row, dict)}
@@ -56,11 +56,14 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
               "method_note": "Evidence coverage is not predictive confidence. Exploratory signals are excluded from all existing scores."}
     for asset in ("BTC", "ETH", "SOL"):
         tech = assets.get(asset, {})
-        deriv = (coinalyze.get("assets") or {}).get(asset, {})
+        deriv = (fallback.get("assets") or {}).get(asset, {})
         pub = (public.get("assets") or {}).get(asset, {})
         cg = (glass.get("assets") or {}).get(asset, {})
-        features, histories = deriv.get("features") or {}, deriv.get("histories") or {}
-        updates, observations = deriv.get("source_updates") or {}, pub.get("observations") or {}
+        funding_row = deriv.get("funding") or {}
+        funding = _number(funding_row.get("rate_pct"))
+        funding = funding / 100 if funding is not None else None
+        funding_age = _age_minutes(funding_row.get("observed_ms"), now)
+        observations = pub.get("observations") or {}
 
         # No whale inference from transfer counts or derivatives positioning.
         whale_obs = (cg.get("observations") or {}).get("exchange_balance_change_1d")
@@ -73,11 +76,9 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
                 ["Timestamped exchange-flow / labelled whale evidence"], 0, 1)
 
         # Positioning is explicitly one selected perpetual venue per asset.
-        ls_hist = histories.get("long_short_ratio_history_4h") or []
+        ls_hist = []
         latest_ls = next((row for row in reversed(ls_hist) if isinstance(row, dict) and _number(row.get("r")) is not None), None)
         ratio = _number(latest_ls.get("r")) if latest_ls else None
-        funding = _number(features.get("funding_rate"))
-        funding_age = _age_minutes(updates.get("funding_rate"), now)
         ls_age = _age_minutes(latest_ls.get("t"), now) if latest_ls else None
         squeeze_evidence, squeeze_missing = [], []
         direction = "mixed"
@@ -96,7 +97,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
             squeeze_evidence.append(f"Selected venue funding is {funding:.6f} in provider decimal units.")
         else:
             squeeze_missing.append("Fresh funding snapshot")
-        liq_hist = histories.get("liquidation_history_4h") or []
+        liq_hist = []
         latest_liq = next((row for row in reversed(liq_hist) if isinstance(row, dict)
                            and _number(row.get("l")) is not None and _number(row.get("s")) is not None), None)
         liq_age = _age_minutes(latest_liq.get("t"), now) if latest_liq else None
@@ -135,11 +136,12 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
         output["assets"][asset] = {
             "accumulation": accumulation, "squeeze": squeeze, "reversal": reversal,
             "data_quality": {
-                "coinalyze_market": deriv.get("symbol"), "coinalyze_exchange": deriv.get("exchange"),
-                "coinalyze_funding_age_minutes": round(funding_age, 1) if funding_age is not None else None,
-                "coinalyze_long_short_age_minutes": round(ls_age, 1) if ls_age is not None else None,
+                "derivatives_funding_venue": funding_row.get("venue"),
+                "derivatives_open_interest_venue": (deriv.get("open_interest") or {}).get("venue"),
+                "derivatives_funding_age_minutes": round(funding_age, 1) if funding_age is not None else None,
+                "derivatives_long_short_age_minutes": None,
                 "spot_taker_age_minutes": round(taker_age / 60, 1) if taker_age is not None else None,
-                "coinalyze_configured": bool(coinalyze.get("configured")),
+                "derivatives_fallback_available": bool(deriv.get("funding") or deriv.get("open_interest")),
                 "spot_taker_available": taker is not None,
                 "coinglass_configured": bool(glass.get("configured")),
             },
