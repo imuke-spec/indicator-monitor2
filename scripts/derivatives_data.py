@@ -17,6 +17,8 @@ def _get(url):
     req = Request(url, headers={"User-Agent": "indicator-monitor2/1.0", "Accept": "application/json"})
     with urlopen(req, timeout=12) as response:
         data = json.loads(response.read().decode("utf-8"))
+    if isinstance(data, list):
+        return data
     if not isinstance(data, dict):
         raise ValueError("Unexpected provider response")
     if data.get("code") not in (None, 0, "0"):
@@ -24,6 +26,8 @@ def _get(url):
     return data
 
 def _rows(data):
+    if isinstance(data, list):
+        return data
     value = data.get("data", data.get("result", {}).get("list", []))
     return value if isinstance(value, list) else []
 
