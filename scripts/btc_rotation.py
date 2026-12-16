@@ -122,12 +122,14 @@ def run_backtest(daily_candles: list[dict[str, Any]], fee_per_switch_pct: float 
     switches = 0
     leveraged_days = 0
     equity = [1.0]
+    buy_hold_equity = [1.0]
     for i in range(1, len(closes)):
         # Apply the position chosen at the PREVIOUS close to this day's return.
         daily_return = closes[i] / closes[i-1] - 1
         multiplier = 2.0 if position == 2.0 else 1.0
         strategy_value *= max(0.0, 1 + multiplier * daily_return)
         buy_hold_value *= 1 + daily_return
+        buy_hold_equity.append(buy_hold_value)
         if position == 2.0:
             leveraged_days += 1
         # Signals are evaluated at today's close and can only affect tomorrow.
