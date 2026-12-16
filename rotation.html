@@ -15,6 +15,7 @@ main{max-width:1050px;margin:auto;padding:28px 20px 60px}header,.top,.row{displa
 <div class="grid"><div class="metric"><small>BTC spot price (scan)</small><b id="price">—</b></div><div class="metric"><small>4-hour trend score (context only)</small><b id="score">—</b></div><div class="metric"><small>Data freshness</small><b id="freshness">—</b></div><div class="metric"><small>Evidence completeness</small><b id="coverage">—</b></div></div></section>
 <section class="panel"><h2>Entry / exit evidence</h2><div id="evidence" class="notice">Waiting for scan data…</div></section>
 <section class="panel"><h2>Positioning context</h2><div id="positioning" class="notice">Waiting for positioning data…</div></section>
+<section class="panel"><h2>Historical strategy test</h2><div id="backtest" class="notice">Waiting for backtest…</div></section>
 <section class="panel"><h2>How the engine decides</h2>
 <div class="row"><span>Daily trend support</span><span>Completed daily close above daily EMA20</span></div>
 <div class="row"><span>4-hour trend support</span><span>Price above EMA20 and EMA20 above EMA50</span></div>
@@ -34,6 +35,7 @@ async function load(){
  try{
   const res=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('Scan request failed: HTTP '+res.status);
   const d=await res.json(),btc=(d.assets||[]).find(x=>x.asset==='BTC');if(!btc)throw Error('BTC scan record missing');
+  const rr=await fetch('./data/btc_rotation.json?ts='+Date.now(),{cache:'no-store'});if(!rr.ok)throw Error('Rotation engine output unavailable: HTTP '+rr.status);const rotation=await rr.json();
   const now=Date.now(),scanTime=Date.parse(d.generated_at),scanAge=(now-scanTime)/3600000,scanFresh=Number.isFinite(scanAge)&&scanAge>=0&&scanAge<=8;
   const a=btc.accumulation||{},spot=((d.public_market_data||{}).assets||{}).BTC||{},spotObs=((spot.observations||{}).spot_taker_imbalance_pct)||{},spotValue=spot.features&&spot.features.spot_taker_imbalance_pct;
   const spotAge=Number(spotObs.age_seconds),spotFresh=spotValue!=null&&Number.isFinite(spotAge)&&spotAge<=8*3600&&!spotObs.stale;
@@ -47,6 +49,7 @@ async function load(){
   else if(scanFresh&&allPass){state='AMBER — SETUP FORMING';cls='amber';summary='All four snapshot conditions are positive, but consecutive-scan confirmation and historical validation are not implemented yet. GREEN is intentionally blocked.';}
   else if(scanFresh){state='AMBER — NO ENTRY';cls='amber';summary='The scan is fresh, but the entry conditions are mixed or incomplete. The framework remains in spot rather than treating missing evidence as bullish.';}
   if(!scanFresh){state='INSUFFICIENT DATA';cls='amber';summary='Latest scan is '+(Number.isFinite(scanAge)?fmt(scanAge)+' hours old':'undated')+'. The 8-hour freshness gate failed.';}
+  if(rotation.confirmation){state=rotation.confirmation.state;summary=rotation.confirmation.explanation;cls=state.startsWith('GREEN')?'green':(state.startsWith('RED')?'red':'amber');}
   el('state').className='status '+cls;el('state').textContent=state;el('summary').textContent=summary;
   el('price').textContent=btc.price_usd==null?'—':'$'+fmt(btc.price_usd);el('score').textContent=btc.score==null?'—':btc.score+'/100';el('freshness').textContent=Number.isFinite(scanAge)?fmt(scanAge)+' hours':'Unknown';el('coverage').textContent=checks.filter(x=>x===true).length+'/4 positive · '+checks.filter(x=>x===null).length+' missing';
   el('updated').textContent='Scan: '+when(d.generated_at);
@@ -62,6 +65,14 @@ async function load(){
   parts.push(row('Open interest',oi&&oi.usd!=null?'$'+fmt(oi.usd):'UNAVAILABLE',null,oi?oi.venue+' · venue-specific snapshot':'No usable fallback value'));
   parts.push(row('Aggregated liquidations',liq?'Available as 4h aggregate':'UNAVAILABLE',null,liq?'Marketlight · '+liq.source:'No usable liquidation series'));
   el('positioning').innerHTML=parts.join('')+'<p class="notice">These inputs are displayed as context only. No crowding score is inferred from incomplete coverage.</p>';
+  const bt=rotation.backtest||{},bh=bt.buy_and_hold||{},rb=bt.rotation_2x_proxy||{};
+  if(bt.status&&bt.observations){el('backtest').innerHTML='<p><b>'+bt.status+'</b></p>'+
+   row('Historical observations',bt.observations+' daily closes · approx '+bt.approx_days+' days',null,'Kraken rolling daily OHLC history')+
+   row('Buy and hold BTC',fmt(bh.total_return_pct)+'% return · '+fmt(bh.max_drawdown_pct)+'% max drawdown',null,'Baseline over the same sample')+
+   row('Trend rotation 2x proxy',fmt(rb.total_return_pct)+'% return · '+fmt(rb.max_drawdown_pct)+'% max drawdown',null,'Daily-reset 2x proxy; '+(bt.switches??'—')+' switches; '+(bt.leveraged_day_pct??'—')+'% of days at 2x')+
+   '<p class="notice">Entry uses two consecutive completed daily closes above a rising EMA20 with positive 7-day momentum. Exit returns to spot when that trend gate fails. A 0.10% switch cost is assumed per transition. Historical spot-flow data is unavailable, so this does not test the full live entry gate. It excludes funding, real product fees, slippage, spreads, tracking error, liquidation and vault NAV/redemption limits. It is an exploratory proxy, not proof of an edge.</p>';
+  }else{el('backtest').textContent=bt.status||'Backtest unavailable: insufficient historical candles.';}
+  el('updated').textContent='Rotation: '+when(rotation.generated_at);
  }catch(e){el('state').textContent='DATA UNAVAILABLE';el('summary').textContent=e.message;el('evidence').textContent='The rotation state cannot be calculated.';}
 }
 load();
