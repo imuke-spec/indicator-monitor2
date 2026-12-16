@@ -50,7 +50,7 @@ class BTCRotationTests(unittest.TestCase):
 
 
     def test_ema_macd_sma200_backtest_compounds_in_confirmed_uptrend(self):
-        candles = [{"close": 100 + i * 1.0} for i in range(420)]
+        candles = [{"close": 100 * (1.005 ** i)} for i in range(420)]
         result = run_ema_macd_sma200_backtest(candles)
         self.assertIn("EXPLORATORY", result["status"])
         self.assertGreater(result["rotation_2x"]["total_return_pct"],
