@@ -241,7 +241,7 @@ def run_ema_macd_sma200_backtest(daily_candles: list[dict[str, Any]],
         # Completed close i can only change exposure for day i+1.
         confirmed = all(bullish[j] for j in range(i - confirmation_days + 1, i + 1))
         desired = 2.0 if confirmed else 1.0
-        if desired != position:
+        if i < len(closes) - 1 and desired != position:
             strategy_value *= max(0.0, 1 - switch_cost_pct / 100)
             switches += 1
             # Include transition cost in the equity curve for drawdown.
