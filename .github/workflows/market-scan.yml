@@ -9,11 +9,12 @@ on:
       - "scripts/derivatives_fallback.py"
       - "scripts/coinglass_data.py"
       - "scripts/marketlight_data.py"
-      - "scripts/shadow_signals.py"\n      - "scripts/btc_rotation.py"
+      - "scripts/shadow_signals.py"
+      - "scripts/btc_rotation.py"
       - "scripts/signal_history.py"
       - ".github/workflows/market-scan.yml"
       - "index.html"
-      - "rotation.html"\n      - "tests/test_btc_rotation.py"
+      - "rotation.html"
       - "toros.html"
   schedule:
     - cron: "17 */4 * * *"
@@ -47,6 +48,8 @@ jobs:
         run: python -m scripts.market_scan
       - name: Record shadow-signal observations and mature outcomes
         run: python -m scripts.signal_history
+      - name: Build BTC rotation state and exploratory backtest
+        run: python -m scripts.btc_rotation
       - name: Publish latest scan and validation history
         run: |
           git add -f data/scan.json data/signal_history.jsonl data/signal_history_summary.json data/btc_rotation.json data/btc_rotation_history.jsonl
