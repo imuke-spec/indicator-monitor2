@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:00:07.115178+00:00",
+  "generated_at": "2026-12-16T23:01:03.413537+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -15,7 +15,7 @@
       "negative_24h_momentum": true
     },
     "spot_flow_pct": 1.4531,
-    "spot_flow_age_minutes": 180.0,
+    "spot_flow_age_minutes": 181.0,
     "price_usd": 43736.8,
     "daily_close_usd": 44238.6
   },
@@ -24,7 +24,7 @@
     "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
     "entry_streak": 0,
     "exit_streak": 1,
-    "consecutive_scan_gap_hours": null
+    "consecutive_scan_gap_hours": 0.02
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
@@ -67,5 +67,5 @@
     "status": "NOT MODELLED",
     "note": "No Toros NAV, live leverage, fees, funding, redemption capacity or tracking series is available. The 2x proxy is theoretical only."
   },
-  "signal_policy": "GREEN is a research setup only after two consecutive qualifying scans. No trades are executed."
+  "signal_policy": "GREEN remains blocked pending full strategy and product validation. No trades are executed."
 }
