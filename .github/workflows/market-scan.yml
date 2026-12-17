@@ -43,7 +43,6 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Run BTC ETH SOL scan
-        env:
         run: python -m scripts.market_scan
       - name: Record shadow-signal observations and mature outcomes
         run: python -m scripts.signal_history
