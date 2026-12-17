@@ -28,15 +28,14 @@ class OrderbookIntelligenceTests(unittest.TestCase):
 
     def test_partial_failures_preserve_available_venues(self):
         def transport(url, timeout=12):
-            if "binance" in url:
-                raise RuntimeError("geo blocked")
             if "okx" in url:
                 return {"data": [{"bids": [["99", "10"]], "asks": [["101", "4"]]}]}
             raise RuntimeError("unavailable")
         result = fetch_asset_orderbook("BTC", transport,
                                        datetime(2026, 1, 1, tzinfo=timezone.utc))
         self.assertEqual(len(result["observations"]), 2)
-        self.assertIn("binance_spot", result["unavailable"])
+        self.assertIn("kraken_spot", result["unavailable"])
+        self.assertIn("gateio_spot", result["unavailable"])
         self.assertEqual(result["cross_venue_bias"], "BID_HEAVY")
 
     def test_all_missing_is_explicit_not_fabricated(self):
