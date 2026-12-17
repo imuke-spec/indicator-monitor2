@@ -70,6 +70,20 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
  <div id="piCycleContent" class="notice" style="margin-top:14px">Loading Pi Cycle Bottom calculation…</div>
  <p class="notice">Canonical rule: 150-day EMA crosses below 0.745 × 471-day SMA. Green = condition active; amber = within 10% above the threshold; red = no signal. This is a slow, historical cycle indicator—not a precise timing tool.</p>
 </section>
+<section class="panel" style="margin-top:14px" id="onchainValuation">
+ <div class="asset-top"><div><h2 style="margin:0">Bitcoin on-chain valuation · Checkonchain</h2><p class="notice" style="margin:5px 0 0">Long-term cost-basis and valuation models · BTC only</p></div><span class="pill amber" id="onchainValuationStatus">External source · verify freshness</span></div>
+ <div class="metrics" style="margin-top:14px">
+  <div class="metric"><small>Price</small><b>Market price</b><small>Current BTC market value</small></div>
+  <div class="metric"><small>Cost basis</small><b>Realised Price</b><small>Aggregate on-chain acquisition basis</small></div>
+  <div class="metric"><small>Mean reversion</small><b>True Mean / Balanced</b><small>Historical valuation references</small></div>
+ </div>
+ <div style="margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1220">
+  <iframe title="Checkonchain Bitcoin Onchain Originals pricing models" src="https://charts.checkonchain.com/btconchain/pricing/pricing_onchainoriginals/pricing_onchainoriginals_dark.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:650px;border:0" allowfullscreen></iframe>
+ </div>
+ <div class="row"><span><b>Models shown in the source chart</b><br><small class="muted">Price · Cointime Price · Balanced Price · Delta Price · True Mean Price · Realised Price · Vaulted Price · MVRV +1.0 / +1.5 / +2.0 SD bands</small></span><a href="https://charts.checkonchain.com/btconchain/pricing/pricing_onchainoriginals/pricing_onchainoriginals_dark.html" target="_blank" rel="noopener">Open full chart ↗</a></div>
+ <p class="notice"><b>Data integrity:</b> This is the original Checkonchain chart embedded from its publisher, not a locally reconstructed copy. The public repository snapshot inspected for this integration contained plotted observations through 19 February 2026. Treat the chart as potentially stale until its displayed latest date is checked. The module does not feed the opportunity score, accumulation triggers or BTC Rotation Engine; no current valuation classification is generated from stale or unverified data.</p>
+ <p class="notice">Interpretation: Realised Price is a broad on-chain cost-basis reference; Delta, Balanced and True Mean are distinct valuation models; Cointime and Vaulted Price are cohort/economic views; the MVRV standard-deviation lines show progressively richer valuation bands. These are historical context, not guaranteed support, resistance or price targets.</p>
+</section>
 <section class="layout"><div class="panel"><h2>Strategy radar</h2><div id="radar" class="muted">Calculating…</div></div>
 <div class="panel"><h2>Risk controls</h2><div class="row"><span>Opportunity score</span><b>0–100 heuristic</b></div><div class="row"><span>Maximum leverage shown</span><b>3× scenario only</b></div><div class="row"><span>Signal timeframe</span><b>4-hour candles</b></div><div class="row"><span>Execution</span><b class="amber">Paper research only</b></div><p class="notice">Scores are not validated predictions. Leveraged products can lose value rapidly; fees, funding, rebalancing, slippage and tracking differences matter.</p></div></section>
 <section class="layout"><div class="panel"><h2>Venue checklist</h2>
