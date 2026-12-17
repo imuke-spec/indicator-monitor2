@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "scripts/market_scan.py"
+      - "scripts/orderbook_intelligence.py"
       - "scripts/blockmetric_data.py"
       - "scripts/derivatives_fallback.py"
       - "scripts/coinglass_data.py"
