@@ -9,6 +9,7 @@ from scripts.coinglass_data import fetch_coinglass_snapshots
 from scripts.blockmetric_data import fetch_blockmetric_snapshots
 from scripts.marketlight_data import fetch_marketlight_snapshots
 from scripts.derivatives_fallback import fetch_derivatives_fallback
+from scripts.orderbook_intelligence import fetch_orderbook_intelligence
 from scripts.shadow_signals import build_shadow_signals
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
@@ -226,6 +227,7 @@ def main():
     coinglass_data = fetch_coinglass_snapshots()
     marketlight_data = fetch_marketlight_snapshots()
     derivatives_fallback = fetch_derivatives_fallback()
+    orderbook_intelligence = fetch_orderbook_intelligence()
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "Kraken public 4-hour OHLC candles",
@@ -236,6 +238,7 @@ def main():
         "blockmetric_data": fetch_blockmetric_snapshots(),
         "marketlight_data": marketlight_data,
         "derivatives_fallback": derivatives_fallback,
+        "orderbook_intelligence": orderbook_intelligence,
         "shadow_signals": build_shadow_signals({
             "assets": results,
             "public_market_data": public_market_data,
