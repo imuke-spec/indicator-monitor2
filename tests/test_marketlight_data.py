@@ -64,6 +64,7 @@ class MarketlightTests(unittest.TestCase):
             return {"bySymbol":[]}
         result=fetch_marketlight_snapshots(busy)
         self.assertIn("Marketlight busy",result["assets"]["BTC"]["unavailable"]["derivatives"])
-        self.assertFalse(result["assets"]["BTC"]["available"])
+        self.assertTrue(result["assets"]["BTC"]["available"])
+        self.assertEqual(result["assets"]["BTC"]["long_short"]["by_exchange"][0]["exchange"],"okx")
 
 if __name__=="__main__": unittest.main()
