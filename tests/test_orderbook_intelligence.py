@@ -6,12 +6,14 @@ from scripts.orderbook_intelligence import normalize_book, summarize_book, fetch
 
 class OrderbookIntelligenceTests(unittest.TestCase):
     def test_normalizes_exchange_schemas(self):
-        self.assertEqual(normalize_book("binance", {"bids": [["99", "2"]], "asks": [["101", "3"]]}),
+        self.assertEqual(normalize_book("kraken", {"result": {"XXBTZUSD": {"bids": [["99", "2", "1"]], "asks": [["101", "3", "1"]]}, "last": "123"}}),
                          ([(99.0, 2.0)], [(101.0, 3.0)]))
         self.assertEqual(normalize_book("okx", {"data": [{"bids": [["99", "2"]], "asks": [["101", "3"]]}]})[0],
                          [(99.0, 2.0)])
-        self.assertEqual(normalize_book("bybit", {"result": {"b": [["99", "2"]], "a": [["101", "3"]]}})[1],
+        self.assertEqual(normalize_book("gateio", {"bids": [["99", "2"]], "asks": [["101", "3"]]})[1],
                          [(101.0, 3.0)])
+        self.assertEqual(normalize_book("coinbase", {"bids": [["99", "2"]], "asks": [["101", "3"]]})[0],
+                         [(99.0, 2.0)])
 
     def test_depth_and_spread_are_calculated(self):
         result = summarize_book([["99", "10"], ["98", "5"]], [["101", "4"], ["102", "8"]])
