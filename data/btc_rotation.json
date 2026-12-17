@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T11:31:48.419840+00:00",
+  "generated_at": "2026-12-17T11:33:11.834889+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -15,7 +15,7 @@
       "negative_24h_momentum": false
     },
     "spot_flow_pct": 8.3573,
-    "spot_flow_age_minutes": 211.6,
+    "spot_flow_age_minutes": 213.0,
     "price_usd": 45172.6,
     "daily_close_usd": 43980.8
   },
