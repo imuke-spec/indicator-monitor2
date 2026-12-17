@@ -43,7 +43,7 @@ class ShadowSignalTests(unittest.TestCase):
         sol = result["assets"]["SOL"]["accumulation"]
         self.assertEqual(sol["status"], "ON-CHAIN FLOW WATCH")
         self.assertEqual(sol["direction"], "tracked exchange wallet balances increased")
-        self.assertTrue(any("1250.50 SOL" in x for x in sol["evidence"]))
+        self.assertTrue(any("1,250.50 SOL" in x for x in sol["evidence"]))
         self.assertFalse(result["scores_influenced"])
 
     def test_solana_first_snapshot_is_baseline_not_a_signal(self):
