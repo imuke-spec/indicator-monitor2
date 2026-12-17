@@ -14,7 +14,6 @@ class ShadowSignalTests(unittest.TestCase):
                 "funding": {"venue": "Bybit", "rate_pct": 0.02, "observed_ms": 1797065880000},
                 "open_interest": {"venue": "OKX", "usd": 123456789, "observed_ms": 1797065880000}
             }}},
-            "coinglass_data": {"configured": True, "assets": {"BTC": {"observations": {}}}}
         }
 
     def test_shadow_signals_are_not_scores_or_whale_claims(self):
@@ -57,18 +56,26 @@ class ShadowSignalTests(unittest.TestCase):
         self.assertEqual(btc["data_quality"]["derivatives_long_short_age_minutes"], 2.0)
         self.assertTrue(any("liquidations" in x.lower() for x in btc["squeeze"]["evidence"]))
 
-    def test_coinglass_balance_schema_is_read_without_claiming_accumulation(self):
+    def test_blockmetric_flow_is_observation_only_not_accumulation(self):
         data = self.fixture()
-        data["coinglass_data"]["assets"]["BTC"]["observations"] = {
-            "exchange_balance_change_1d": {
-                "net_change_coins": -12.5,
-                "retrieved_at_utc": "2026-12-12T08:30:00Z"
+        data["blockmetric_data"] = {"assets": {"BTC": {
+            "configured": True,
+            "movement_summary_24h": {
+                "labelled_exchange_inflow_usd": 2000000,
+                "labelled_exchange_outflow_usd": 500000,
+                "items": [{"timestamp_utc": "2026-12-12T08:30:00Z", "usd": 2500000, "type": "exchange_in"}]
             }
-        }
+        }}}
         result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
         signal = result["assets"]["BTC"]["accumulation"]
-        self.assertEqual(signal["status"], "OBSERVATION ONLY")
+        self.assertEqual(signal["status"], "FLOW OBSERVATION ONLY")
+        self.assertEqual(signal["direction"], "net exchange inflow")
         self.assertIn("not proof", signal["notes"][0])
+
+    def test_no_blockmetric_data_means_unavailable(self):
+        result = build_shadow_signals({}, "2026-12-12T09:00:00Z")
+        self.assertEqual(result["assets"]["BTC"]["accumulation"]["status"], "INSUFFICIENT DATA")
+
 
 
 if __name__ == "__main__":
