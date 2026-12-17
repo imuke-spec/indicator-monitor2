@@ -261,6 +261,14 @@ async function loadScheduled(){
   console.error(label+' failed',error);
  };
  try{
+  try{
+   const gm=await fetch('https://godric.io/bitcoin-vs-global-m2.json?ts='+Date.now(),{cache:'no-store'});
+   if(!gm.ok)throw Error('HTTP '+gm.status);
+   renderGlobalM2(await gm.json());
+  }catch(e){
+   el('globalM2Chart').innerHTML='<p class="error">Global M2 feed unavailable: '+e.message+'. Other market indicators remain available.</p>';
+   el('globalM2AsOf').textContent='Data unavailable';
+  }
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
   const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
