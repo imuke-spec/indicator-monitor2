@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:59:27.033703+00:00",
+  "generated_at": "2026-12-17T11:22:12.231354+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
@@ -161,13 +161,13 @@
     }
   ],
   "public_market_data": {
-    "generated_at_utc": "2026-12-17T10:59:18.666000+00:00",
+    "generated_at_utc": "2026-12-17T11:22:02.284000+00:00",
     "source": "Binance public Spot and USD-M Futures REST market data",
     "assets": {
       "BTC": {
         "asset": "BTC",
         "symbol": "BTCUSDT",
-        "generated_at_utc": "2026-12-17T10:59:16.453000+00:00",
+        "generated_at_utc": "2026-12-17T11:21:59.936000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 8.3573
         },
@@ -176,7 +176,7 @@
             "value": 8.3573,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-17T07:59:59.999000+00:00",
-            "age_seconds": 10756.5,
+            "age_seconds": 12119.9,
             "stale": false,
             "units": "% of base volume"
           }
@@ -196,7 +196,7 @@
       "ETH": {
         "asset": "ETH",
         "symbol": "ETHUSDT",
-        "generated_at_utc": "2026-12-17T10:59:17.265000+00:00",
+        "generated_at_utc": "2026-12-17T11:22:00.847000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 1.0087
         },
@@ -205,7 +205,7 @@
             "value": 1.0087,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-17T07:59:59.999000+00:00",
-            "age_seconds": 10757.3,
+            "age_seconds": 12120.8,
             "stale": false,
             "units": "% of base volume"
           }
@@ -225,7 +225,7 @@
       "SOL": {
         "asset": "SOL",
         "symbol": "SOLUSDT",
-        "generated_at_utc": "2026-12-17T10:59:17.976000+00:00",
+        "generated_at_utc": "2026-12-17T11:22:01.581000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 7.3968
         },
@@ -234,7 +234,7 @@
             "value": 7.3968,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-17T07:59:59.999000+00:00",
-            "age_seconds": 10758.0,
+            "age_seconds": 12121.6,
             "stale": false,
             "units": "% of base volume"
           }
@@ -265,97 +265,97 @@
         "asset": "BTC",
         "available": true,
         "liquidations_4h": {
-          "long_usd": 2760018.0024299985,
-          "short_usd": 5527523.74129,
-          "total_usd": 8287541.743719999,
+          "long_usd": 2746866.084189999,
+          "short_usd": 7486030.73069,
+          "total_usd": 10232896.814879999,
           "source": "Marketlight Free API \u00b7 aggregated covered exchanges",
-          "from_ms": 1797490734086,
-          "to_ms": 1797505134086,
+          "from_ms": 1797492097009,
+          "to_ms": 1797506497009,
           "units": "USD"
         },
         "open_interest": {
-          "total_usd": 20712779935.82041,
-          "change1h": 4.199369245894147e-06,
-          "change4h": 0.0010431771851477922,
-          "change24h": 0.05358064177948929,
-          "as_of_ms": 1797501600000.0,
+          "total_usd": 20930009371.706932,
+          "change1h": 0.010487700664016053,
+          "change4h": 0.008939185123874038,
+          "change24h": 0.05057879293140011,
+          "as_of_ms": 1797505200000.0,
           "by_exchange": [
             {
               "exchange": "binance-futures",
               "symbol": "BTCUSDT",
-              "usd": 5112685016.694036,
-              "change1h": 0.0020373209477249077,
-              "change4h": 0.0017118522833894367,
-              "change24h": 0.040322527329003544,
-              "as_of_ms": 1797501600000.0
+              "usd": 5147653111.394685,
+              "change1h": 0.006839477610388833,
+              "change4h": 0.01020644989204822,
+              "change24h": 0.04382840970683599,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "bybit-perp",
               "symbol": "BTCUSDT",
-              "usd": 3038067960.7869496,
-              "change1h": -0.008508624330181624,
-              "change4h": -0.0012544659095428123,
-              "change24h": -0.026335124275440047,
-              "as_of_ms": 1797501600000.0
+              "usd": 3124646689.8986993,
+              "change1h": 0.02849795667155619,
+              "change4h": 0.02977036398180366,
+              "change24h": 0.0009578500657152489,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "okx-swap",
               "symbol": "BTCUSDT",
-              "usd": 1447990796.9311242,
-              "change1h": 0.015013758797655541,
-              "change4h": 0.010710474954378046,
-              "change24h": 0.061686677797019085,
-              "as_of_ms": 1797501600000.0
+              "usd": 1444723869.0163243,
+              "change1h": -0.0022561800266437393,
+              "change4h": 0.008506480009077277,
+              "change24h": 0.0535525596915607,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "bitget-perp",
               "symbol": "BTCUSDT",
-              "usd": 1662808580.720421,
-              "change1h": 0.0015767323864768201,
-              "change4h": 0.006511747186279004,
-              "change24h": 0.021110968620753567,
-              "as_of_ms": 1797501600000.0
+              "usd": 1676532149.7920616,
+              "change1h": 0.00825324648354564,
+              "change4h": 0.011633526409707606,
+              "change24h": 0.02704123962488425,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "gate-futures",
               "symbol": "BTCUSDT",
-              "usd": 3644142798.22372,
-              "change1h": 0.005617076405936672,
-              "change4h": 0.0025176241459179405,
-              "change24h": 0.13600547265071983,
-              "as_of_ms": 1797501600000.0
+              "usd": 3678621131.495544,
+              "change1h": 0.009461301376178177,
+              "change4h": -0.0008404057188778902,
+              "change24h": 0.06382156598121047,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "mexc-perp",
               "symbol": "BTCUSDT",
-              "usd": 3732638074.074,
-              "change1h": 0.004189961020593991,
-              "change4h": 0.0062221038741825385,
-              "change24h": 0.08002739134672243,
-              "as_of_ms": 1797501600000.0
+              "usd": 3747510201.85612,
+              "change1h": 0.003984347661622589,
+              "change4h": 0.008770080333893926,
+              "change24h": 0.0928643744530091,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "hyperliquid-perp",
               "symbol": "BTCUSD",
-              "usd": 2074446708.39016,
-              "change1h": -0.02086318159925682,
-              "change4h": -0.01969244088849842,
-              "change24h": 0.05384693079958569,
-              "as_of_ms": 1797501600000.0
+              "usd": 2110322218.253497,
+              "change1h": 0.0172940137330293,
+              "change4h": -0.00838895699654496,
+              "change24h": 0.06662159297464987,
+              "as_of_ms": 1797505200000.0
             }
           ],
           "units": "USD"
         },
         "funding": {
-          "updated_ms": 1797504964809.0,
+          "updated_ms": 1797506220474.0,
           "by_exchange": [
             {
               "exchange": "binance-futures",
               "symbol": "BTCUSDT",
-              "rate": 7.622e-05,
+              "rate": 7.915e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 6.5e-05,
               "avg7d": 3.29585e-05,
@@ -364,10 +364,10 @@
             {
               "exchange": "bybit-perp",
               "symbol": "BTCUSDT",
-              "rate": 9.44e-05,
+              "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 7.656e-05,
               "avg7d": 1.7485e-05,
@@ -379,7 +379,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 6.711823521705001e-05,
               "avg7d": 1.0007238000685001e-05,
@@ -388,10 +388,10 @@
             {
               "exchange": "bitget-perp",
               "symbol": "BTCUSDT",
-              "rate": 3.7e-05,
+              "rate": 3.9e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 3.9e-05,
               "avg7d": 1.9450000000000002e-05,
@@ -400,10 +400,10 @@
             {
               "exchange": "gate-futures",
               "symbol": "BTCUSDT",
-              "rate": 6.74e-05,
+              "rate": 8.51e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 9.530000000000001e-05,
               "avg7d": 3.529500000000001e-05,
@@ -412,10 +412,10 @@
             {
               "exchange": "mexc-perp",
               "symbol": "BTCUSDT",
-              "rate": 7.6e-05,
+              "rate": 7.8e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 6.45e-05,
               "avg7d": 3.295e-05,
@@ -426,8 +426,8 @@
               "symbol": "BTCUSD",
               "rate": 1.25e-05,
               "interval_hours": 1.0,
-              "next_funding_ms": 1797505200000.0,
-              "rate_ms": 1797504780000.0,
+              "next_funding_ms": 1797508800000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 1.25e-05,
               "avg7d": 6.5076749999999995e-06,
@@ -445,89 +445,89 @@
         "asset": "ETH",
         "available": true,
         "liquidations_4h": {
-          "long_usd": 435556.0450200001,
-          "short_usd": 6723144.656210002,
-          "total_usd": 7158700.701230002,
+          "long_usd": 446781.35380000004,
+          "short_usd": 9686622.22913,
+          "total_usd": 10133403.58293,
           "source": "Marketlight Free API \u00b7 aggregated covered exchanges",
-          "from_ms": 1797490734086,
-          "to_ms": 1797505134086,
+          "from_ms": 1797492097009,
+          "to_ms": 1797506497009,
           "units": "USD"
         },
         "open_interest": {
-          "total_usd": 10316515923.97282,
-          "change1h": 0.002339690199532063,
-          "change4h": 0.015368436381886896,
-          "change24h": 0.05916773592226421,
-          "as_of_ms": 1797501600000.0,
+          "total_usd": 10396911207.253717,
+          "change1h": 0.0077928715346700095,
+          "change4h": 0.01654048715459111,
+          "change24h": 0.06651451933444452,
+          "as_of_ms": 1797505200000.0,
           "by_exchange": [
             {
               "exchange": "binance-futures",
               "symbol": "ETHUSDT",
-              "usd": 3812345881.502857,
-              "change1h": 0.004584643966695667,
-              "change4h": 0.0023809569244701567,
-              "change24h": 0.03427672819711258,
-              "as_of_ms": 1797501600000.0
+              "usd": 3828904873.28538,
+              "change1h": 0.0043435176915256335,
+              "change4h": 0.004243012298246862,
+              "change24h": 0.03937262767540539,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "bybit-perp",
               "symbol": "ETHUSDT",
-              "usd": 1082204108.8335,
-              "change1h": -0.00015855012532728363,
-              "change4h": 0.020361704028011962,
-              "change24h": 0.06560929893338807,
-              "as_of_ms": 1797501600000.0
+              "usd": 1098837526.0676,
+              "change1h": 0.015369944632745103,
+              "change4h": 0.03438270696046808,
+              "change24h": 0.08160650293645189,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "okx-swap",
               "symbol": "ETHUSDT",
-              "usd": 997371494.2100008,
-              "change1h": 0.009985977336259833,
-              "change4h": 0.027224375100924014,
-              "change24h": 0.0639904282206849,
-              "as_of_ms": 1797501600000.0
+              "usd": 982060264.6574012,
+              "change1h": -0.015351581272860959,
+              "change4h": 0.007313051857497754,
+              "change24h": 0.06764483341376826,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "bitget-perp",
               "symbol": "ETHUSDT",
-              "usd": 1050395001.9725024,
-              "change1h": -0.0026596565954748463,
-              "change4h": -0.002223182061391493,
-              "change24h": 0.011911479462181074,
-              "as_of_ms": 1797501600000.0
+              "usd": 1055666917.2126024,
+              "change1h": 0.005018983553996437,
+              "change4h": -0.0005518238175151735,
+              "change24h": 0.018668672878123793,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "gate-futures",
               "symbol": "ETHUSDT",
-              "usd": 1236379273.3386,
-              "change1h": 0.009642277277074562,
-              "change4h": 0.058901418791088345,
-              "change24h": 0.13028685712943622,
-              "as_of_ms": 1797501600000.0
+              "usd": 1251919960.7316,
+              "change1h": 0.01256951465308509,
+              "change4h": 0.054226878723201866,
+              "change24h": 0.12281859384057459,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "mexc-perp",
               "symbol": "ETHUSDT",
-              "usd": 995035220.5808,
-              "change1h": 0.0039044743486393862,
-              "change4h": 0.048619553778651126,
-              "change24h": 0.09488813224733117,
-              "as_of_ms": 1797501600000.0
+              "usd": 1005768305.22,
+              "change1h": 0.010786637917133302,
+              "change4h": 0.023378213678834525,
+              "change24h": 0.10061572152987996,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "hyperliquid-perp",
               "symbol": "ETHUSD",
-              "usd": 1142784943.534559,
-              "change1h": -0.01370842194376054,
-              "change4h": -0.011678575487492071,
-              "change24h": 0.07753722149789466,
-              "as_of_ms": 1797501600000.0
+              "usd": 1173753360.0791335,
+              "change1h": 0.027099076444594417,
+              "change4h": 0.01958877641447665,
+              "change24h": 0.10342020684271325,
+              "as_of_ms": 1797505200000.0
             }
           ],
           "units": "USD"
         },
         "funding": {
-          "updated_ms": 1797504917582.0,
+          "updated_ms": 1797506231631.0,
           "by_exchange": [
             {
               "exchange": "binance-futures",
@@ -535,7 +535,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506160000.0,
               "predicted": null,
               "avg24h": 6.776e-05,
               "avg7d": 2.26855e-05,
@@ -547,7 +547,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504780000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 4.56e-05,
               "avg7d": 1.27085e-05,
@@ -556,10 +556,10 @@
             {
               "exchange": "okx-swap",
               "symbol": "ETHUSDT",
-              "rate": 8.81225582003e-05,
+              "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504780000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 2.4788446999699998e-05,
               "avg7d": 8.28392827133e-06,
@@ -571,7 +571,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504780000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 4.7000000000000004e-05,
               "avg7d": 9.05e-06,
@@ -583,7 +583,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504840000.0,
+              "rate_ms": 1797506160000.0,
               "predicted": null,
               "avg24h": 2.415e-05,
               "avg7d": -8.000000000000195e-08,
@@ -595,7 +595,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504780000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 6.7e-05,
               "avg7d": 2.2400000000000002e-05,
@@ -606,8 +606,8 @@
               "symbol": "ETHUSD",
               "rate": 1.25e-05,
               "interval_hours": 1.0,
-              "next_funding_ms": 1797505200000.0,
-              "rate_ms": 1797504780000.0,
+              "next_funding_ms": 1797508800000.0,
+              "rate_ms": 1797506100000.0,
               "predicted": null,
               "avg24h": 1.25e-05,
               "avg7d": 7.921730000000001e-06,
@@ -625,89 +625,89 @@
         "asset": "SOL",
         "available": true,
         "liquidations_4h": {
-          "long_usd": 9929.081,
-          "short_usd": 2495837.608398,
-          "total_usd": 2505766.6893979996,
+          "long_usd": 9934.778,
+          "short_usd": 2510037.2701979997,
+          "total_usd": 2519972.0481979996,
           "source": "Marketlight Free API \u00b7 aggregated covered exchanges",
-          "from_ms": 1797490734086,
-          "to_ms": 1797505134086,
+          "from_ms": 1797492097009,
+          "to_ms": 1797506497009,
           "units": "USD"
         },
         "open_interest": {
-          "total_usd": 2105263860.6437001,
-          "change1h": 0.00275822333753295,
-          "change4h": 0.010114366857809642,
-          "change24h": 0.054705694649699765,
-          "as_of_ms": 1797501600000.0,
+          "total_usd": 2100323313.0050588,
+          "change1h": -0.0023467593449928437,
+          "change4h": 0.002907215755965531,
+          "change24h": 0.047274141338751186,
+          "as_of_ms": 1797505200000.0,
           "by_exchange": [
             {
               "exchange": "binance-futures",
               "symbol": "SOLUSDT",
-              "usd": 523825004.0168001,
-              "change1h": -0.0009815556171433037,
-              "change4h": 0.008826043019516616,
-              "change24h": 0.009210153453535153,
-              "as_of_ms": 1797501600000.0
+              "usd": 525775487.97015864,
+              "change1h": 0.0037235411414151542,
+              "change4h": 0.007176519839279694,
+              "change24h": 0.010390970820701062,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "bybit-perp",
               "symbol": "SOLUSDT",
-              "usd": 293690378.7477,
-              "change1h": 0.004310109646501692,
-              "change4h": 0.011032969330010856,
-              "change24h": 0.03532838505051217,
-              "as_of_ms": 1797501600000.0
+              "usd": 297946677.67999995,
+              "change1h": 0.014492469758283777,
+              "change4h": 0.01573322102679442,
+              "change24h": 0.049177776113879856,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "okx-swap",
               "symbol": "SOLUSDT",
-              "usd": 158833835.7760001,
-              "change1h": -0.02118733109487758,
-              "change4h": -0.015959450872435887,
-              "change24h": 0.039642654891402396,
-              "as_of_ms": 1797501600000.0
+              "usd": 159452132.2800001,
+              "change1h": 0.0038927253817124807,
+              "change4h": -0.02247121750672343,
+              "change24h": 0.04353381944774548,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "bitget-perp",
               "symbol": "SOLUSDT",
-              "usd": 235222527.0528001,
-              "change1h": 0.0052168159407941506,
-              "change4h": 0.01952468494556836,
-              "change24h": 0.03195384214974162,
-              "as_of_ms": 1797501600000.0
+              "usd": 235829772.59970003,
+              "change1h": 0.002581579045631166,
+              "change4h": 0.017833808898829018,
+              "change24h": 0.03153531508344498,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "gate-futures",
               "symbol": "SOLUSDT",
-              "usd": 412021734.06,
-              "change1h": -0.004135897478105721,
-              "change4h": 0.004820440549439864,
-              "change24h": 0.035817791799491516,
-              "as_of_ms": 1797501600000.0
+              "usd": 424869841.8,
+              "change1h": 0.031183082536439644,
+              "change4h": 0.031098944045526045,
+              "change24h": 0.05881362205471574,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "mexc-perp",
               "symbol": "SOLUSDT",
-              "usd": 213205228.544,
-              "change1h": 0.04395795769091082,
-              "change4h": 0.021266752905318764,
-              "change24h": 0.2757946022620601,
-              "as_of_ms": 1797501600000.0
+              "usd": 187426652.0,
+              "change1h": -0.12090968275048641,
+              "change4h": -0.09449785887138407,
+              "change24h": 0.10834903032523968,
+              "as_of_ms": 1797505200000.0
             },
             {
               "exchange": "hyperliquid-perp",
               "symbol": "SOLUSD",
-              "usd": 268465152.4464,
-              "change1h": -1.4287555614944658e-05,
-              "change4h": 0.018774389415298742,
-              "change24h": 0.08362211973631828,
-              "as_of_ms": 1797501600000.0
+              "usd": 269022748.6752001,
+              "change1h": 0.002076978049921907,
+              "change4h": 0.015114778846039956,
+              "change24h": 0.07880754238765819,
+              "as_of_ms": 1797505200000.0
             }
           ],
           "units": "USD"
         },
         "funding": {
-          "updated_ms": 1797505031909.0,
+          "updated_ms": 1797506418756.0,
           "by_exchange": [
             {
               "exchange": "binance-futures",
@@ -715,7 +715,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504960000.0,
+              "rate_ms": 1797506340000.0,
               "predicted": null,
               "avg24h": 4.566e-05,
               "avg7d": 3.0740499999999995e-05,
@@ -724,10 +724,10 @@
             {
               "exchange": "bybit-perp",
               "symbol": "SOLUSDT",
-              "rate": 5.643e-05,
+              "rate": 5.95e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504960000.0,
+              "rate_ms": 1797506340000.0,
               "predicted": null,
               "avg24h": 8.59e-06,
               "avg7d": 3.2220000000000015e-06,
@@ -736,10 +736,10 @@
             {
               "exchange": "okx-swap",
               "symbol": "SOLUSDT",
-              "rate": 9.56817579763e-05,
+              "rate": 9.14435178335e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504960000.0,
+              "rate_ms": 1797506280000.0,
               "predicted": null,
               "avg24h": 0.0001,
               "avg7d": 2.535033996958421e-05,
@@ -748,10 +748,10 @@
             {
               "exchange": "bitget-perp",
               "symbol": "SOLUSDT",
-              "rate": 4.8e-05,
+              "rate": 4.4e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504900000.0,
+              "rate_ms": 1797506280000.0,
               "predicted": null,
               "avg24h": 3.2500000000000004e-05,
               "avg7d": 9.05263157894737e-06,
@@ -760,10 +760,10 @@
             {
               "exchange": "gate-futures",
               "symbol": "SOLUSDT",
-              "rate": 5.36e-05,
+              "rate": 5.51e-05,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504960000.0,
+              "rate_ms": 1797506340000.0,
               "predicted": null,
               "avg24h": 9.73e-05,
               "avg7d": 2.6727777777777774e-05,
@@ -775,7 +775,7 @@
               "rate": 0.0001,
               "interval_hours": 8.0,
               "next_funding_ms": 1797523200000.0,
-              "rate_ms": 1797504960000.0,
+              "rate_ms": 1797506280000.0,
               "predicted": null,
               "avg24h": 4.4500000000000004e-05,
               "avg7d": 3.055e-05,
@@ -786,8 +786,8 @@
               "symbol": "SOLUSD",
               "rate": 1.25e-05,
               "interval_hours": 1.0,
-              "next_funding_ms": 1797505200000.0,
-              "rate_ms": 1797504900000.0,
+              "next_funding_ms": 1797508800000.0,
+              "rate_ms": 1797506280000.0,
               "predicted": null,
               "avg24h": 8.1711e-06,
               "avg7d": 3.895045000000001e-06,
@@ -812,14 +812,14 @@
       "No exchange-wallet netflow or whale-transfer feed is supplied by this adapter."
     ],
     "liquidations_window": {
-      "from_ms": 1797490734086,
-      "to_ms": 1797505134086,
+      "from_ms": 1797492097009,
+      "to_ms": 1797506497009,
       "source": "Marketlight liquidation summary, rolling 4h"
     }
   },
   "derivatives_fallback": {
     "provider": "Public perpetual venues (OKX, Hyperliquid, Bybit)",
-    "generated_at_utc": "2026-12-17T10:59:19.993888+00:00",
+    "generated_at_utc": "2026-12-17T11:22:04.936960+00:00",
     "read_only": true,
     "venue_order": [
       "OKX",
@@ -833,12 +833,12 @@
           "venue": "OKX",
           "rate_pct": 0.01,
           "interval_hours": 8.0,
-          "observed_ms": 1797505153547.0
+          "observed_ms": 1797506470886.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 1444167932.4241543,
-          "observed_ms": 1797505160335.0
+          "usd": 1485510304.255204,
+          "observed_ms": 1797506525295.0
         },
         "unavailable": {}
       },
@@ -846,14 +846,14 @@
         "asset": "ETH",
         "funding": {
           "venue": "OKX",
-          "rate_pct": 0.00910476450363,
+          "rate_pct": 0.01,
           "interval_hours": 8.0,
-          "observed_ms": 1797505153590.0
+          "observed_ms": 1797506470934.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 981768369.4893911,
-          "observed_ms": 1797505161094.0
+          "usd": 1012153359.7795208,
+          "observed_ms": 1797506526296.0
         },
         "unavailable": {}
       },
@@ -861,14 +861,14 @@
         "asset": "SOL",
         "funding": {
           "venue": "OKX",
-          "rate_pct": 0.009667390860269999,
+          "rate_pct": 0.009059901949309999,
           "interval_hours": 8.0,
-          "observed_ms": 1797505153639.0
+          "observed_ms": 1797506470986.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 159424583.3253001,
-          "observed_ms": 1797505161586.0
+          "usd": 160243457.63200012,
+          "observed_ms": 1797506526755.0
         },
         "unavailable": {}
       }
@@ -880,38 +880,38 @@
     ]
   },
   "orderbook_intelligence": {
-    "generated_at": "2026-12-17T10:59:21.761847+00:00",
+    "generated_at": "2026-12-17T11:22:06.932064+00:00",
     "source": "Public exchange REST order-book snapshots",
     "mode": "shadow_only",
     "assets": {
       "BTC": {
         "asset": "BTC",
-        "generated_at": "2026-12-17T10:59:21.761847+00:00",
+        "generated_at": "2026-12-17T11:22:06.932064+00:00",
         "coverage": "3/5 order-book endpoints",
-        "cross_venue_depth_imbalance": 0.1444,
+        "cross_venue_depth_imbalance": 0.2232,
         "cross_venue_bias": "BID_HEAVY",
         "observations": {
           "okx_spot": {
             "provider": "okx",
             "market_type": "spot",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 45432.55,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 45784.05,
             "spread_bps": 0.022,
-            "bid_depth_1pct_usd": 2984455.47,
-            "ask_depth_1pct_usd": 4345225.26,
-            "depth_imbalance": -0.1857,
+            "bid_depth_1pct_usd": 3761824.69,
+            "ask_depth_1pct_usd": 3061270.53,
+            "depth_imbalance": 0.1027,
             "largest_bid_wall_2pct": {
-              "price": 45361.6,
-              "size": 9.51773,
-              "notional_usd": 431739.46,
-              "distance_from_mid_pct": -0.1562,
+              "price": 45659.7,
+              "size": 20.47484622,
+              "notional_usd": 934875.34,
+              "distance_from_mid_pct": -0.2716,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 45575.8,
-              "size": 20.43040921,
-              "notional_usd": 931132.24,
-              "distance_from_mid_pct": 0.3153,
+              "price": 45914.2,
+              "size": 21.20163686,
+              "notional_usd": 973456.2,
+              "distance_from_mid_pct": 0.2843,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -919,24 +919,24 @@
           "okx_swap": {
             "provider": "okx",
             "market_type": "swap",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 45411.95,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 45758.45,
             "spread_bps": 0.022,
-            "bid_depth_1pct_usd": 873997850.08,
-            "ask_depth_1pct_usd": 473500802.1,
-            "depth_imbalance": 0.2972,
+            "bid_depth_1pct_usd": 573411472.72,
+            "ask_depth_1pct_usd": 353444095.63,
+            "depth_imbalance": 0.2373,
             "largest_bid_wall_2pct": {
-              "price": 45375.0,
-              "size": 1714.68,
-              "notional_usd": 77803605.0,
-              "distance_from_mid_pct": -0.0814,
+              "price": 45750.0,
+              "size": 946.76,
+              "notional_usd": 43314270.0,
+              "distance_from_mid_pct": -0.0185,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 45464.9,
-              "size": 793.39,
-              "notional_usd": 36071397.01,
-              "distance_from_mid_pct": 0.1166,
+              "price": 45806.2,
+              "size": 1129.05,
+              "notional_usd": 51717490.11,
+              "distance_from_mid_pct": 0.1044,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -944,24 +944,24 @@
           "coinbase_spot": {
             "provider": "coinbase",
             "market_type": "spot",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 45373.155,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 45717.015,
             "spread_bps": 0.002,
-            "bid_depth_1pct_usd": 11444054.76,
-            "ask_depth_1pct_usd": 5872933.47,
-            "depth_imbalance": 0.3217,
+            "bid_depth_1pct_usd": 11878388.77,
+            "ask_depth_1pct_usd": 5989380.12,
+            "depth_imbalance": 0.3296,
             "largest_bid_wall_2pct": {
-              "price": 44960.12,
-              "size": 46.660161,
-              "notional_usd": 2097846.44,
-              "distance_from_mid_pct": -0.9103,
+              "price": 45366.17,
+              "size": 49.291105,
+              "notional_usd": 2236148.65,
+              "distance_from_mid_pct": -0.7674,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 45484.18,
-              "size": 10.736643,
-              "notional_usd": 488347.4,
-              "distance_from_mid_pct": 0.2447,
+              "price": 46500.0,
+              "size": 19.01097477,
+              "notional_usd": 884010.33,
+              "distance_from_mid_pct": 1.7127,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -980,32 +980,32 @@
       },
       "ETH": {
         "asset": "ETH",
-        "generated_at": "2026-12-17T10:59:21.761847+00:00",
+        "generated_at": "2026-12-17T11:22:06.932064+00:00",
         "coverage": "3/5 order-book endpoints",
-        "cross_venue_depth_imbalance": 0.2057,
+        "cross_venue_depth_imbalance": 0.2519,
         "cross_venue_bias": "BID_HEAVY",
         "observations": {
           "okx_spot": {
             "provider": "okx",
             "market_type": "spot",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 1423.885,
-            "spread_bps": 0.07,
-            "bid_depth_1pct_usd": 3017701.68,
-            "ask_depth_1pct_usd": 2380359.56,
-            "depth_imbalance": 0.1181,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 1439.715,
+            "spread_bps": 0.069,
+            "bid_depth_1pct_usd": 3515630.8,
+            "ask_depth_1pct_usd": 2443775.77,
+            "depth_imbalance": 0.1799,
             "largest_bid_wall_2pct": {
-              "price": 1421.04,
-              "size": 291.9733,
-              "notional_usd": 414905.74,
-              "distance_from_mid_pct": -0.1998,
+              "price": 1437.51,
+              "size": 256.891551,
+              "notional_usd": 369284.17,
+              "distance_from_mid_pct": -0.1532,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 1427.54,
-              "size": 306.88007,
-              "notional_usd": 438083.58,
-              "distance_from_mid_pct": 0.2567,
+              "price": 1443.67,
+              "size": 276.79617,
+              "notional_usd": 399602.33,
+              "distance_from_mid_pct": 0.2747,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1013,24 +1013,24 @@
           "okx_swap": {
             "provider": "okx",
             "market_type": "swap",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 1423.415,
-            "spread_bps": 0.07,
-            "bid_depth_1pct_usd": 191963468.81,
-            "ask_depth_1pct_usd": 144583633.64,
-            "depth_imbalance": 0.1408,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 1439.195,
+            "spread_bps": 0.069,
+            "bid_depth_1pct_usd": 151574257.1,
+            "ask_depth_1pct_usd": 118456978.79,
+            "depth_imbalance": 0.1226,
             "largest_bid_wall_2pct": {
-              "price": 1419.85,
-              "size": 14698.14,
-              "notional_usd": 20869154.08,
-              "distance_from_mid_pct": -0.2505,
+              "price": 1435.78,
+              "size": 12334.54,
+              "notional_usd": 17709685.84,
+              "distance_from_mid_pct": -0.2373,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 1426.8,
-              "size": 7854.16,
-              "notional_usd": 11206315.49,
-              "distance_from_mid_pct": 0.2378,
+              "price": 1443.08,
+              "size": 9488.31,
+              "notional_usd": 13692390.39,
+              "distance_from_mid_pct": 0.2699,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1038,24 +1038,24 @@
           "coinbase_spot": {
             "provider": "coinbase",
             "market_type": "spot",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 1422.185,
-            "spread_bps": 0.352,
-            "bid_depth_1pct_usd": 7065544.6,
-            "ask_depth_1pct_usd": 3338744.03,
-            "depth_imbalance": 0.3582,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 1437.57,
+            "spread_bps": 0.278,
+            "bid_depth_1pct_usd": 8064243.08,
+            "ask_depth_1pct_usd": 3035491.94,
+            "depth_imbalance": 0.4531,
             "largest_bid_wall_2pct": {
-              "price": 1410.36,
-              "size": 868.541303,
-              "notional_usd": 1224955.91,
-              "distance_from_mid_pct": -0.8315,
+              "price": 1425.77,
+              "size": 859.376287,
+              "notional_usd": 1225272.93,
+              "distance_from_mid_pct": -0.8208,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 1427.0,
-              "size": 182.63329147,
-              "notional_usd": 260617.71,
-              "distance_from_mid_pct": 0.3386,
+              "price": 1441.52,
+              "size": 168.914533,
+              "notional_usd": 243493.68,
+              "distance_from_mid_pct": 0.2748,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1074,32 +1074,32 @@
       },
       "SOL": {
         "asset": "SOL",
-        "generated_at": "2026-12-17T10:59:21.761847+00:00",
+        "generated_at": "2026-12-17T11:22:06.932064+00:00",
         "coverage": "3/5 order-book endpoints",
-        "cross_venue_depth_imbalance": 0.2162,
+        "cross_venue_depth_imbalance": 0.1972,
         "cross_venue_bias": "BID_HEAVY",
         "observations": {
           "okx_spot": {
             "provider": "okx",
             "market_type": "spot",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 56.815,
-            "spread_bps": 1.76,
-            "bid_depth_1pct_usd": 1990466.75,
-            "ask_depth_1pct_usd": 1067321.23,
-            "depth_imbalance": 0.3019,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 56.995,
+            "spread_bps": 1.755,
+            "bid_depth_1pct_usd": 1950949.98,
+            "ask_depth_1pct_usd": 1020896.83,
+            "depth_imbalance": 0.313,
             "largest_bid_wall_2pct": {
-              "price": 56.39,
-              "size": 5642.026596,
-              "notional_usd": 318153.88,
-              "distance_from_mid_pct": -0.748,
+              "price": 56.63,
+              "size": 5709.758335,
+              "notional_usd": 323343.61,
+              "distance_from_mid_pct": -0.6404,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 57.02,
-              "size": 2564.596062,
-              "notional_usd": 146233.27,
-              "distance_from_mid_pct": 0.3608,
+              "price": 57.19,
+              "size": 2533.244683,
+              "notional_usd": 144876.26,
+              "distance_from_mid_pct": 0.3421,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1107,24 +1107,24 @@
           "okx_swap": {
             "provider": "okx",
             "market_type": "swap",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 56.785,
-            "spread_bps": 1.761,
-            "bid_depth_1pct_usd": 8383262.25,
-            "ask_depth_1pct_usd": 6886065.57,
-            "depth_imbalance": 0.0981,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 56.965,
+            "spread_bps": 1.755,
+            "bid_depth_1pct_usd": 7726145.89,
+            "ask_depth_1pct_usd": 7021891.56,
+            "depth_imbalance": 0.0478,
             "largest_bid_wall_2pct": {
-              "price": 56.41,
-              "size": 27548.63,
-              "notional_usd": 1554018.22,
-              "distance_from_mid_pct": -0.6604,
+              "price": 56.55,
+              "size": 27636.81,
+              "notional_usd": 1562861.61,
+              "distance_from_mid_pct": -0.7285,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 57.21,
-              "size": 26607.34,
-              "notional_usd": 1522205.92,
-              "distance_from_mid_pct": 0.7484,
+              "price": 57.34,
+              "size": 26912.11,
+              "notional_usd": 1543140.39,
+              "distance_from_mid_pct": 0.6583,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1132,24 +1132,24 @@
           "coinbase_spot": {
             "provider": "coinbase",
             "market_type": "spot",
-            "observed_at": "2026-12-17T10:59:21.761847+00:00",
-            "mid_price": 56.745,
-            "spread_bps": 1.762,
-            "bid_depth_1pct_usd": 4389204.08,
-            "ask_depth_1pct_usd": 2640865.15,
-            "depth_imbalance": 0.2487,
+            "observed_at": "2026-12-17T11:22:06.932064+00:00",
+            "mid_price": 56.915,
+            "spread_bps": 1.757,
+            "bid_depth_1pct_usd": 3396761.62,
+            "ask_depth_1pct_usd": 2122365.86,
+            "depth_imbalance": 0.2309,
             "largest_bid_wall_2pct": {
               "price": 56.43,
-              "size": 9639.85282128,
-              "notional_usd": 543976.89,
-              "distance_from_mid_pct": -0.5551,
+              "size": 8476.44883499,
+              "notional_usd": 478326.01,
+              "distance_from_mid_pct": -0.8521,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 57.0,
-              "size": 6101.34599502,
-              "notional_usd": 347776.72,
-              "distance_from_mid_pct": 0.4494,
+              "price": 57.86,
+              "size": 3997.98421731,
+              "notional_usd": 231323.37,
+              "distance_from_mid_pct": 1.6604,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1169,7 +1169,7 @@
     }
   },
   "shadow_signals": {
-    "generated_at_utc": "2026-12-17T10:59:27.033707+00:00",
+    "generated_at_utc": "2026-12-17T11:22:12.231358+00:00",
     "mode": "shadow_only",
     "scores_influenced": false,
     "assets": {
@@ -1178,8 +1178,8 @@
           "status": "ON-CHAIN FLOW WATCH",
           "direction": "exchange inflow / potential sell-side supply",
           "evidence": [
-            "Coinpred labeled exchange-wallet 24h flows: inflows $477,723,581, outflows $190,973,221, net $286,750,360 (into exchanges).",
-            "Coinpred 24h event feed: 1 exchange deposits, 0 withdrawals, 15 large whale-transfer events."
+            "Coinpred labeled exchange-wallet 24h flows: inflows $476,231,539, outflows $190,973,221, net $285,258,318 (into exchanges).",
+            "Coinpred 24h event feed: 1 exchange deposits, 0 withdrawals, 13 large whale-transfer events."
           ],
           "missing": [],
           "coverage": 1,
@@ -1194,7 +1194,7 @@
           "direction": "mixed",
           "evidence": [
             "Funding is 0.000100 per venue interval from OKX.",
-            "Marketlight covered-exchange 4h liquidations: longs $2,760,018, shorts $5,527,524."
+            "Marketlight covered-exchange 4h liquidations: longs $2,746,866, shorts $7,486,031."
           ],
           "missing": [
             "Fresh account long/short ratio (not published by every venue)"
@@ -1225,10 +1225,10 @@
         "data_quality": {
           "derivatives_funding_venue": "OKX",
           "derivatives_open_interest_venue": "OKX",
-          "derivatives_funding_age_minutes": 0.2,
+          "derivatives_funding_age_minutes": 1.0,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": 0.5,
-          "spot_taker_age_minutes": 179.3,
+          "liquidations_age_minutes": 0.6,
+          "spot_taker_age_minutes": 202.0,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
           "marketlight_available": true
@@ -1239,8 +1239,8 @@
           "status": "ON-CHAIN FLOW WATCH",
           "direction": "exchange inflow / potential sell-side supply",
           "evidence": [
-            "Coinpred labeled exchange-wallet 24h flows: inflows $455,939,922, outflows $239,966,421, net $215,973,501 (into exchanges).",
-            "Coinpred 24h event feed: 24 exchange deposits, 31 withdrawals, 77 large whale-transfer events."
+            "Coinpred labeled exchange-wallet 24h flows: inflows $456,571,488, outflows $241,144,465, net $215,427,023 (into exchanges).",
+            "Coinpred 24h event feed: 27 exchange deposits, 32 withdrawals, 73 large whale-transfer events."
           ],
           "missing": [],
           "coverage": 1,
@@ -1254,8 +1254,8 @@
           "status": "POSITIONING WATCH",
           "direction": "mixed",
           "evidence": [
-            "Funding is 0.000091 per venue interval from OKX.",
-            "Marketlight covered-exchange 4h liquidations: longs $435,556, shorts $6,723,145."
+            "Funding is 0.000100 per venue interval from OKX.",
+            "Marketlight covered-exchange 4h liquidations: longs $446,781, shorts $9,686,622."
           ],
           "missing": [
             "Fresh account long/short ratio (not published by every venue)"
@@ -1286,10 +1286,10 @@
         "data_quality": {
           "derivatives_funding_venue": "OKX",
           "derivatives_open_interest_venue": "OKX",
-          "derivatives_funding_age_minutes": 0.2,
+          "derivatives_funding_age_minutes": 1.0,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": 0.5,
-          "spot_taker_age_minutes": 179.3,
+          "liquidations_age_minutes": 0.6,
+          "spot_taker_age_minutes": 202.0,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
           "marketlight_available": true
@@ -1314,8 +1314,8 @@
           "status": "POSITIONING WATCH",
           "direction": "mixed",
           "evidence": [
-            "Funding is 0.000097 per venue interval from OKX.",
-            "Marketlight covered-exchange 4h liquidations: longs $9,929, shorts $2,495,838."
+            "Funding is 0.000091 per venue interval from OKX.",
+            "Marketlight covered-exchange 4h liquidations: longs $9,935, shorts $2,510,037."
           ],
           "missing": [
             "Fresh account long/short ratio (not published by every venue)"
@@ -1346,10 +1346,10 @@
         "data_quality": {
           "derivatives_funding_venue": "OKX",
           "derivatives_open_interest_venue": "OKX",
-          "derivatives_funding_age_minutes": 0.2,
+          "derivatives_funding_age_minutes": 1.0,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": 0.5,
-          "spot_taker_age_minutes": 179.3,
+          "liquidations_age_minutes": 0.6,
+          "spot_taker_age_minutes": 202.0,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
           "marketlight_available": true
@@ -1360,7 +1360,7 @@
   },
   "coinpred_onchain": {
     "provider": "Coinpred public on-chain API",
-    "generated_at_utc": "2026-12-17T10:59:24.321283+00:00",
+    "generated_at_utc": "2026-12-17T11:22:08.986090+00:00",
     "available": true,
     "assets": {
       "BTC": {
@@ -1786,77 +1786,10 @@
             "actor": "bc1qwxhg6wzhrcjd0cz6nh32pk8yf5m0yf5aq90n0e",
             "tags": [],
             "text": "2,904 BTC (~$131M) moved from address bc1qw\u202690n0e to address bc1qv\u2026dpjdr"
-          },
-          {
-            "id": 39220,
-            "uid": "btc:2a3e2c08dc316419885f1cb69559e9850936f6f9c7a9f0547ea3ea84b934c993",
-            "chain": "btc",
-            "kind": "whale",
-            "ts": 1797498808,
-            "day": "2026-12-17",
-            "block": 980533,
-            "tx": "2a3e2c08dc316419885f1cb69559e9850936f6f9c7a9f0547ea3ea84b934c993",
-            "from": "1Gp7qkStJ5NhNBycX1gD5G9hQFqqg7Dm3w",
-            "fromLabel": null,
-            "to": "1NpkQ8qGerbVsxvZ5vcqSpbYGBQDQtYTXF",
-            "toLabel": null,
-            "entity": null,
-            "asset": "BTC",
-            "amount": 297.6008653,
-            "usd": 13415847.007724,
-            "meta": {
-              "toType": null,
-              "outputs": 2,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "1Gp7qkStJ5NhNBycX1gD5G9hQFqqg7Dm3w",
-            "tags": [],
-            "text": "297.6 BTC (~$13.4M) moved from address 1Gp7q\u20267Dm3w to address 1NpkQ\u2026tYTXF"
-          },
-          {
-            "id": 39219,
-            "uid": "btc:e66721e4e0f7d86f9c177b9b0e8ab536b2a20a9fed1705444788eb2062afdfec",
-            "chain": "btc",
-            "kind": "whale",
-            "ts": 1797498808,
-            "day": "2026-12-17",
-            "block": 980533,
-            "tx": "e66721e4e0f7d86f9c177b9b0e8ab536b2a20a9fed1705444788eb2062afdfec",
-            "from": "bc1q38fkz63drym6jts268cw0tescvl2z699jfsf4d",
-            "fromLabel": null,
-            "to": "bc1qsftdf3qmmzja5y0ntsnq0zk6hzltvdutzh82r8",
-            "toLabel": null,
-            "entity": null,
-            "asset": "BTC",
-            "amount": 224.57295523,
-            "usd": 10123748.8217684,
-            "meta": {
-              "toType": null,
-              "outputs": 5,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "bc1q38fkz63drym6jts268cw0tescvl2z699jfsf4d",
-            "tags": [],
-            "text": "224.57 BTC (~$10.1M) moved from address bc1q3\u2026fsf4d to address bc1qs\u2026h82r8"
           }
         ],
         "flow": {
           "series": [
-            {
-              "t": 1797415200,
-              "v": 0,
-              "inflow": 0,
-              "outflow": 0,
-              "n": 0
-            },
             {
               "t": 1797418800,
               "v": 1492042.27125576,
@@ -2024,17 +1957,1018 @@
               "inflow": 17056160.5389946,
               "outflow": 2383057.1278852,
               "n": 3
+            },
+            {
+              "t": 1797505200,
+              "v": 0,
+              "inflow": 0,
+              "outflow": 0,
+              "n": 0
             }
           ],
           "family": "BTC",
           "exchange": null,
-          "generated_at": "2026-12-17T10:59:26.501Z",
+          "generated_at": "2026-12-17T11:22:11.227Z",
           "source": "Coinpred on-chain monitor (labeled exchange wallets)"
         },
         "coverage": 1
       },
       "ETH": {
         "events": [
+          {
+            "id": 39396,
+            "uid": "eth:0xaf47bbb5189db168b8fb5551d949d2246c58323c94dafab3115224362bc3816f:n",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505907,
+            "day": "2026-12-17",
+            "block": 26649677,
+            "tx": "0xaf47bbb5189db168b8fb5551d949d2246c58323c94dafab3115224362bc3816f",
+            "from": "0xc4427b82d97f1a3ae7cbeff01a938abe56039227",
+            "fromLabel": null,
+            "to": "0x1bbf7ad1728fb6bada98b0c603b37ad9960ee41b",
+            "toLabel": null,
+            "entity": null,
+            "asset": "ETH",
+            "amount": 4000,
+            "usd": 5739560,
+            "meta": {
+              "f": {
+                "supply": 3e-05
+              },
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0xc4427b82d97f1a3ae7cbeff01a938abe56039227",
+            "tags": [],
+            "text": "4,000 ETH (~$5.7M) moved from address 0xc44\u202639227 to address 0x1bb\u2026ee41b"
+          },
+          {
+            "id": 39403,
+            "uid": "eth:0xdd1c17024e7a301f5ffb9f7623ab122d21fa1060cf6fe1430d441b719a4eafb3:635",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505895,
+            "day": "2026-12-17",
+            "block": 26649676,
+            "tx": "0xdd1c17024e7a301f5ffb9f7623ab122d21fa1060cf6fe1430d441b719a4eafb3",
+            "from": "0x9ab0f0d489d6dea8997d903f3d6f5a7fad1e9d0a",
+            "fromLabel": null,
+            "to": "0x100ae042ef0ea159ecc3513e9a378ff21f3829ba",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 5000000,
+            "usd": 5000000,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "contract": "from",
+              "fromType": null
+            },
+            "actor": "0x9ab0f0d489d6dea8997d903f3d6f5a7fad1e9d0a",
+            "tags": [],
+            "text": "5,000,000 USDC (~$5.0M) moved from address 0x9ab\u2026e9d0a to address 0x100\u2026829ba"
+          },
+          {
+            "id": 39402,
+            "uid": "eth:0xd8f4570ac4f21ac15c1792cc8df65ceeeb4d5b0ab52cc814e00b1cec0ba9d320:342",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505823,
+            "day": "2026-12-17",
+            "block": 26649670,
+            "tx": "0xd8f4570ac4f21ac15c1792cc8df65ceeeb4d5b0ab52cc814e00b1cec0ba9d320",
+            "from": "0x8a01f136c35823a158f95b04943a5fc3d8f794d9",
+            "fromLabel": null,
+            "to": "0x9ab0f0d489d6dea8997d903f3d6f5a7fad1e9d0a",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 5000000,
+            "usd": 5000000,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x8a01f136c35823a158f95b04943a5fc3d8f794d9",
+            "tags": [],
+            "text": "5,000,000 USDC (~$5.0M) moved from address 0x8a0\u2026794d9 to address 0x9ab\u2026e9d0a"
+          },
+          {
+            "id": 39395,
+            "uid": "eth:0xb60d22bcd14b57e6a715f32a84edbf78a8e2da0a82b0ab7804c54e3d9ebf2a43:n",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505787,
+            "day": "2026-12-17",
+            "block": 26649667,
+            "tx": "0xb60d22bcd14b57e6a715f32a84edbf78a8e2da0a82b0ab7804c54e3d9ebf2a43",
+            "from": "0x108532f9c6a6c3a94580886c0716ddb1788b17d1",
+            "fromLabel": null,
+            "to": "0x8dce3baef66979e34e28eedeae2359db65334f89",
+            "toLabel": null,
+            "entity": null,
+            "asset": "ETH",
+            "amount": 1908.0937665339152,
+            "usd": 2737904.66466185,
+            "meta": {
+              "f": {
+                "supply": 2e-05
+              },
+              "fresh": "from",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x108532f9c6a6c3a94580886c0716ddb1788b17d1",
+            "tags": [],
+            "text": "1,908 ETH (~$2.7M) moved from new address 0x108\u2026b17d1 to address 0x8dc\u202634f89"
+          },
+          {
+            "id": 39394,
+            "uid": "eth:0x4dff2aa17bf47917e5aab46a6afd288016b102759f6584d56591ccfae6192645:n",
+            "chain": "eth",
+            "kind": "exchange_out",
+            "ts": 1797505775,
+            "day": "2026-12-17",
+            "block": 26649666,
+            "tx": "0x4dff2aa17bf47917e5aab46a6afd288016b102759f6584d56591ccfae6192645",
+            "from": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
+            "fromLabel": "Binance PoR 8",
+            "to": "0xbc8a0f5e41857292d12ef620e2a5895ce65a5ce0",
+            "toLabel": null,
+            "entity": "binance",
+            "asset": "ETH",
+            "amount": 821,
+            "usd": 1178044.6900000002,
+            "meta": {
+              "f": {
+                "fanin": 2,
+                "supply": 1e-05
+              },
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": [
+                  {
+                    "c": "m",
+                    "k": "market_maker",
+                    "m": {
+                      "A": 38,
+                      "B": 78,
+                      "C": 63
+                    },
+                    "p": 61,
+                    "why": [
+                      "hop",
+                      "highFreq"
+                    ]
+                  }
+                ]
+              },
+              "fromType": "exchange"
+            },
+            "actor": "0xbc8a0f5e41857292d12ef620e2a5895ce65a5ce0",
+            "tags": [
+              {
+                "c": "m",
+                "k": "market_maker",
+                "m": {
+                  "A": 38,
+                  "B": 78,
+                  "C": 63
+                },
+                "p": 61,
+                "why": [
+                  "hop",
+                  "highFreq"
+                ]
+              }
+            ],
+            "text": "Address 0xbc8\u2026a5ce0 withdrew 821 ETH (~$1.2M) from Binance"
+          },
+          {
+            "id": 39401,
+            "uid": "eth:0xd613d4e45957568209464a7c5bab5a6a4e318128f5c4f253f300b3282954ff81:528",
+            "chain": "eth",
+            "kind": "burn",
+            "ts": 1797505763,
+            "day": "2026-12-17",
+            "block": 26649665,
+            "tx": "0xd613d4e45957568209464a7c5bab5a6a4e318128f5c4f253f300b3282954ff81",
+            "from": "0x55fe002aeff02f77364de339a1292923a15844b8",
+            "fromLabel": "Circle",
+            "to": "0x0000000000000000000000000000000000000000",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 20122856.6,
+            "usd": 20122856.6,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": "issuer"
+            },
+            "actor": null,
+            "tags": [],
+            "text": "Circle burned 20,122,857 USDC (~$20.1M)"
+          },
+          {
+            "id": 39398,
+            "uid": "eth:0xb010d7965fc4a80f2130e3b1c43a756feb1d6f0fe0d153101e8536c28c9aa953:1055",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505679,
+            "day": "2026-12-17",
+            "block": 26649658,
+            "tx": "0xb010d7965fc4a80f2130e3b1c43a756feb1d6f0fe0d153101e8536c28c9aa953",
+            "from": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+            "fromLabel": null,
+            "to": "0xc7128596e0cbfe72776eedbd306237baf34db9e6",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDT",
+            "amount": 7250000,
+            "usd": 7250000,
+            "meta": {
+              "f": {
+                "fanin": 2
+              },
+              "issuer": "Tether",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+            "tags": [],
+            "text": "7,250,000 USDT (~$7.3M) moved from address 0x091\u202618336 to address 0xc71\u2026db9e6"
+          },
+          {
+            "id": 39393,
+            "uid": "eth:0x060e46750a1e6071200af20427b59fb3fca62939b34a880ae88c273b89a2849a:n",
+            "chain": "eth",
+            "kind": "exchange_in",
+            "ts": 1797505631,
+            "day": "2026-12-17",
+            "block": 26649654,
+            "tx": "0x060e46750a1e6071200af20427b59fb3fca62939b34a880ae88c273b89a2849a",
+            "from": "0xbc8a0f5e41857292d12ef620e2a5895ce65a5ce0",
+            "fromLabel": null,
+            "to": "0x0003b5aa5e30e97fcc596bb5d0f3a75255e08d4e",
+            "toLabel": "OKX PoR 214",
+            "entity": "okx",
+            "asset": "ETH",
+            "amount": 915.0003922529,
+            "usd": 1312924.9128397638,
+            "meta": {
+              "f": {
+                "fanin": 2,
+                "supply": 1e-05
+              },
+              "toType": "exchange",
+              "behavior": {
+                "v": "b1",
+                "tags": [
+                  {
+                    "c": "h",
+                    "k": "market_maker",
+                    "m": {
+                      "A": 71,
+                      "B": 92,
+                      "C": 76
+                    },
+                    "p": 83,
+                    "why": [
+                      "hop",
+                      "multiEx",
+                      "highFreq"
+                    ]
+                  }
+                ]
+              },
+              "fromType": null
+            },
+            "actor": "0xbc8a0f5e41857292d12ef620e2a5895ce65a5ce0",
+            "tags": [
+              {
+                "c": "h",
+                "k": "market_maker",
+                "m": {
+                  "A": 71,
+                  "B": 92,
+                  "C": 76
+                },
+                "p": 83,
+                "why": [
+                  "hop",
+                  "multiEx",
+                  "highFreq"
+                ]
+              }
+            ],
+            "text": "Address 0xbc8\u2026a5ce0 deposited 915 ETH (~$1.3M) to OKX"
+          },
+          {
+            "id": 39397,
+            "uid": "eth:0x6151a009d68eae8803a820e3bd5b16a0090855149e1d97c6dcb942023e5cce2b:20",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505511,
+            "day": "2026-12-17",
+            "block": 26649644,
+            "tx": "0x6151a009d68eae8803a820e3bd5b16a0090855149e1d97c6dcb942023e5cce2b",
+            "from": "0x1d5c8e3adf22e219ecf13a20151bed088bfcbdb8",
+            "fromLabel": null,
+            "to": "0xa8481bf73577fe5bfcd4725edf81026dc19919df",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDT",
+            "amount": 5005577.410508,
+            "usd": 5005577.410508,
+            "meta": {
+              "issuer": "Tether",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x1d5c8e3adf22e219ecf13a20151bed088bfcbdb8",
+            "tags": [],
+            "text": "5,005,577 USDT (~$5.0M) moved from address 0x1d5\u2026cbdb8 to address 0xa84\u2026919df"
+          },
+          {
+            "id": 39400,
+            "uid": "eth:0x189175ed001a281c866c0e39a09d460a98d810d0b59ede1696d0129feeade5be:303",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505439,
+            "day": "2026-12-17",
+            "block": 26649638,
+            "tx": "0x189175ed001a281c866c0e39a09d460a98d810d0b59ede1696d0129feeade5be",
+            "from": "0x0a073212068b686310e260a3020d28b8cc60ee0f",
+            "fromLabel": null,
+            "to": "0x63aceec040a5f193f64910d26cef02c34bedd947",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 7628000,
+            "usd": 7628000,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x0a073212068b686310e260a3020d28b8cc60ee0f",
+            "tags": [],
+            "text": "7,628,000 USDC (~$7.6M) moved from address 0x0a0\u20260ee0f to address 0x63a\u2026dd947"
+          },
+          {
+            "id": 39399,
+            "uid": "eth:0x334e243fdf3dd969e2c2822a1eec8480192551a3d481ed6a781e7e64c68d194d:548",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505415,
+            "day": "2026-12-17",
+            "block": 26649636,
+            "tx": "0x334e243fdf3dd969e2c2822a1eec8480192551a3d481ed6a781e7e64c68d194d",
+            "from": "0x9151f5c7a37968d8ca8176c0647073dfe77bd918",
+            "fromLabel": null,
+            "to": "0x0a073212068b686310e260a3020d28b8cc60ee0f",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 7628000,
+            "usd": 7628000,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "contract": "from",
+              "fromType": null
+            },
+            "actor": "0x9151f5c7a37968d8ca8176c0647073dfe77bd918",
+            "tags": [],
+            "text": "7,628,000 USDC (~$7.6M) moved from address 0x915\u2026bd918 to address 0x0a0\u20260ee0f"
+          },
+          {
+            "id": 39392,
+            "uid": "eth:0xf2ab1ac8c0147a7af6de77eb308d546566f0c5918dfed2050ef0308faad64e2f:n",
+            "chain": "eth",
+            "kind": "exchange_in",
+            "ts": 1797505415,
+            "day": "2026-12-17",
+            "block": 26649636,
+            "tx": "0xf2ab1ac8c0147a7af6de77eb308d546566f0c5918dfed2050ef0308faad64e2f",
+            "from": "0x83a1a5842563efc4cd6203457b71fa61ea504395",
+            "fromLabel": null,
+            "to": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+            "toLabel": "Bybit",
+            "entity": "bybit",
+            "asset": "ETH",
+            "amount": 5290.008546182301,
+            "usd": 7590580.362831523,
+            "meta": {
+              "f": {
+                "supply": 4e-05
+              },
+              "toType": "exchange",
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x83a1a5842563efc4cd6203457b71fa61ea504395",
+            "tags": [],
+            "text": "Address 0x83a\u202604395 deposited 5,290 ETH (~$7.6M) to Bybit"
+          },
+          {
+            "id": 39382,
+            "uid": "eth:0xdff74dd1fca34f674a20f2c04234dc55e4e9ffbe7e09df24e8e35676dfe9babf:287",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505367,
+            "day": "2026-12-17",
+            "block": 26649632,
+            "tx": "0xdff74dd1fca34f674a20f2c04234dc55e4e9ffbe7e09df24e8e35676dfe9babf",
+            "from": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+            "fromLabel": null,
+            "to": "0xc7128596e0cbfe72776eedbd306237baf34db9e6",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDT",
+            "amount": 6499999.4,
+            "usd": 6499999.4,
+            "meta": {
+              "f": {
+                "fanin": 3,
+                "fanout": 3
+              },
+              "issuer": "Tether",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+            "tags": [],
+            "text": "6,499,999 USDT (~$6.5M) moved from address 0x091\u202618336 to address 0xc71\u2026db9e6"
+          },
+          {
+            "id": 39381,
+            "uid": "eth:0x197ddf5ba986aebec78bd6fbe166b92bd4310e14df03c122057bd1e38c34d89e:27",
+            "chain": "eth",
+            "kind": "exchange_out",
+            "ts": 1797505295,
+            "day": "2026-12-17",
+            "block": 26649626,
+            "tx": "0x197ddf5ba986aebec78bd6fbe166b92bd4310e14df03c122057bd1e38c34d89e",
+            "from": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
+            "fromLabel": "Binance PoR 8",
+            "to": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+            "toLabel": null,
+            "entity": "binance",
+            "asset": "USDT",
+            "amount": 6499999.4,
+            "usd": 6499999.4,
+            "meta": {
+              "f": {
+                "fanin": 3,
+                "fanout": 3
+              },
+              "issuer": "Tether",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": [
+                  {
+                    "c": "m",
+                    "k": "whale_accumulate",
+                    "m": {
+                      "A": 62,
+                      "B": 60,
+                      "C": 89
+                    },
+                    "p": 72,
+                    "why": [
+                      "repeatOut",
+                      "exOut"
+                    ]
+                  }
+                ]
+              },
+              "fromType": "exchange"
+            },
+            "actor": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+            "tags": [
+              {
+                "c": "m",
+                "k": "whale_accumulate",
+                "m": {
+                  "A": 62,
+                  "B": 60,
+                  "C": 89
+                },
+                "p": 72,
+                "why": [
+                  "repeatOut",
+                  "exOut"
+                ]
+              }
+            ],
+            "text": "Address 0x091\u202618336 withdrew 6,499,999 USDT (~$6.5M) from Binance"
+          },
+          {
+            "id": 39389,
+            "uid": "eth:0x1ff79ca519a26a73149ae3c6c243488074e925a5b6b3826124e57bb3f63a387c:255",
+            "chain": "eth",
+            "kind": "exchange_in",
+            "ts": 1797505283,
+            "day": "2026-12-17",
+            "block": 26649625,
+            "tx": "0x1ff79ca519a26a73149ae3c6c243488074e925a5b6b3826124e57bb3f63a387c",
+            "from": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
+            "fromLabel": null,
+            "to": "0xce43851485f437005ef3c1821e250c4d3c53b946",
+            "toLabel": "Binance PoR 105",
+            "entity": "binance",
+            "asset": "USDC",
+            "amount": 9999872,
+            "usd": 9999872,
+            "meta": {
+              "issuer": "Circle",
+              "toType": "exchange",
+              "behavior": {
+                "v": "b1",
+                "tags": [
+                  {
+                    "c": "l",
+                    "k": "whale_distribute",
+                    "m": {
+                      "A": 35,
+                      "B": 30,
+                      "C": 97
+                    },
+                    "p": 62,
+                    "why": [
+                      "exIn"
+                    ]
+                  }
+                ]
+              },
+              "fromType": null
+            },
+            "actor": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
+            "tags": [
+              {
+                "c": "l",
+                "k": "whale_distribute",
+                "m": {
+                  "A": 35,
+                  "B": 30,
+                  "C": 97
+                },
+                "p": 62,
+                "why": [
+                  "exIn"
+                ]
+              }
+            ],
+            "text": "Address 0x2f9\u20269d757 deposited 9,999,872 USDC (~$10.0M) to Binance"
+          },
+          {
+            "id": 39388,
+            "uid": "eth:0xf7be676bb96d1012b7e8ac4209a77b7c60bc49b82220fbc8e4570aaec1977338:507",
+            "chain": "eth",
+            "kind": "mint",
+            "ts": 1797505163,
+            "day": "2026-12-17",
+            "block": 26649615,
+            "tx": "0xf7be676bb96d1012b7e8ac4209a77b7c60bc49b82220fbc8e4570aaec1977338",
+            "from": "0x0000000000000000000000000000000000000000",
+            "fromLabel": null,
+            "to": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 9999872,
+            "usd": 9999872,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": null,
+            "tags": [],
+            "text": "Circle minted 9,999,872 USDC (~$10.0M)"
+          },
+          {
+            "id": 39390,
+            "uid": "eth:0xe70924f66e96f76dccf7bff7eb8b5beb3f68f9e52b3d3469ddc581ad476ae784:517",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505115,
+            "day": "2026-12-17",
+            "block": 26649611,
+            "tx": "0xe70924f66e96f76dccf7bff7eb8b5beb3f68f9e52b3d3469ddc581ad476ae784",
+            "from": "0xb213531aa8113f455c626a305feaef82da605e08",
+            "fromLabel": null,
+            "to": "0x5c647ce0ae10658ec44fa4e11a51c96e94efd1dd",
+            "toLabel": null,
+            "entity": null,
+            "asset": "cbBTC",
+            "amount": 22.76496798,
+            "usd": 1036193.04754566,
+            "meta": {
+              "f": {
+                "fanin": 2,
+                "fanout": 2,
+                "supply": 0
+              },
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0xb213531aa8113f455c626a305feaef82da605e08",
+            "tags": [],
+            "text": "22.76 cbBTC (~$1.0M) moved from address 0xb21\u202605e08 to address 0x5c6\u2026fd1dd"
+          },
+          {
+            "id": 39379,
+            "uid": "eth:0x47ab2556c3b0e1c38c8ca8097d1a17368a9e887dad11e1f7a74e6a3d5a508b47:n",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797505115,
+            "day": "2026-12-17",
+            "block": 26649611,
+            "tx": "0x47ab2556c3b0e1c38c8ca8097d1a17368a9e887dad11e1f7a74e6a3d5a508b47",
+            "from": "0x6f9e2a9514d13505f664ef58f04a184bec071cd6",
+            "fromLabel": null,
+            "to": "0xeac941ca020c3cdbaffe31e0c6babd80321f4c4b",
+            "toLabel": null,
+            "entity": null,
+            "asset": "ETH",
+            "amount": 9999.999993246784,
+            "usd": 14231299.990389297,
+            "meta": {
+              "f": {
+                "supply": 8e-05
+              },
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x6f9e2a9514d13505f664ef58f04a184bec071cd6",
+            "tags": [],
+            "text": "10,000 ETH (~$14.2M) moved from address 0x6f9\u202671cd6 to address 0xeac\u2026f4c4b"
+          },
+          {
+            "id": 39387,
+            "uid": "eth:0xf99329b2f92fb2c52e328088bfca17f84473e45dfa7e721c765a2573824a64f6:84",
+            "chain": "eth",
+            "kind": "exchange_out",
+            "ts": 1797505031,
+            "day": "2026-12-17",
+            "block": 26649604,
+            "tx": "0xf99329b2f92fb2c52e328088bfca17f84473e45dfa7e721c765a2573824a64f6",
+            "from": "0xce43851485f437005ef3c1821e250c4d3c53b946",
+            "fromLabel": "Binance PoR 105",
+            "to": "0x0405bb0dfcaf9983e0b2eece98a1df1cb54e291a",
+            "toLabel": null,
+            "entity": "binance",
+            "asset": "USDC",
+            "amount": 6463904,
+            "usd": 6463904,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": "exchange"
+            },
+            "actor": "0x0405bb0dfcaf9983e0b2eece98a1df1cb54e291a",
+            "tags": [],
+            "text": "Address 0x040\u2026e291a withdrew 6,463,904 USDC (~$6.5M) from Binance"
+          },
+          {
+            "id": 39380,
+            "uid": "eth:0x78b1f4fd9b2c066f90ae083e0db65aa284fe26e27797fe9df6ae4c9fd779cfa9:167",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797504971,
+            "day": "2026-12-17",
+            "block": 26649599,
+            "tx": "0x78b1f4fd9b2c066f90ae083e0db65aa284fe26e27797fe9df6ae4c9fd779cfa9",
+            "from": "0x5ee84d30c7ee57f63f71c92247ff31f95e26916b",
+            "fromLabel": null,
+            "to": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDT",
+            "amount": 6866168,
+            "usd": 6866168,
+            "meta": {
+              "issuer": "Tether",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x5ee84d30c7ee57f63f71c92247ff31f95e26916b",
+            "tags": [],
+            "text": "6,866,168 USDT (~$6.9M) moved from address 0x5ee\u20266916b to address 0x091\u202618336"
+          },
+          {
+            "id": 39386,
+            "uid": "eth:0xfa6b4add3d22c12fc0a8e9134981f7c92fd47912cea542556573069a7bf9ccad:19",
+            "chain": "eth",
+            "kind": "exchange_in",
+            "ts": 1797504923,
+            "day": "2026-12-17",
+            "block": 26649595,
+            "tx": "0xfa6b4add3d22c12fc0a8e9134981f7c92fd47912cea542556573069a7bf9ccad",
+            "from": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
+            "fromLabel": null,
+            "to": "0xce43851485f437005ef3c1821e250c4d3c53b946",
+            "toLabel": "Binance PoR 105",
+            "entity": "binance",
+            "asset": "USDC",
+            "amount": 9999873,
+            "usd": 9999873,
+            "meta": {
+              "issuer": "Circle",
+              "toType": "exchange",
+              "behavior": {
+                "v": "b1",
+                "tags": [
+                  {
+                    "c": "l",
+                    "k": "whale_distribute",
+                    "m": {
+                      "A": 35,
+                      "B": 30,
+                      "C": 97
+                    },
+                    "p": 62,
+                    "why": [
+                      "exIn"
+                    ]
+                  }
+                ]
+              },
+              "fromType": null
+            },
+            "actor": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
+            "tags": [
+              {
+                "c": "l",
+                "k": "whale_distribute",
+                "m": {
+                  "A": 35,
+                  "B": 30,
+                  "C": 97
+                },
+                "p": 62,
+                "why": [
+                  "exIn"
+                ]
+              }
+            ],
+            "text": "Address 0x2f9\u20269d757 deposited 9,999,873 USDC (~$10.0M) to Binance"
+          },
+          {
+            "id": 39385,
+            "uid": "eth:0xfa6a9a20a918d70b430cd2a1e204207108eb782304a335bb9ed8ef3cbe9da9fa:180",
+            "chain": "eth",
+            "kind": "burn",
+            "ts": 1797504911,
+            "day": "2026-12-17",
+            "block": 26649594,
+            "tx": "0xfa6a9a20a918d70b430cd2a1e204207108eb782304a335bb9ed8ef3cbe9da9fa",
+            "from": "0x1971773285a553c2100c97a3a3ad04519f4e2186",
+            "fromLabel": null,
+            "to": "0x0000000000000000000000000000000000000000",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 2000000,
+            "usd": 2000000,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": null,
+            "tags": [],
+            "text": "Circle burned 2,000,000 USDC (~$2.0M)"
+          },
+          {
+            "id": 39378,
+            "uid": "eth:0xd1fde1fdfc94b8d497ce65762c54a97e80457388a20d78348380fdf6a13d54d6:n",
+            "chain": "eth",
+            "kind": "whale",
+            "ts": 1797504827,
+            "day": "2026-12-17",
+            "block": 26649587,
+            "tx": "0xd1fde1fdfc94b8d497ce65762c54a97e80457388a20d78348380fdf6a13d54d6",
+            "from": "0x0134e46b9cc3443387e6d3a4d1098f35a0dcdb7a",
+            "fromLabel": null,
+            "to": "0x6f9e2a9514d13505f664ef58f04a184bec071cd6",
+            "toLabel": null,
+            "entity": null,
+            "asset": "ETH",
+            "amount": 10000,
+            "usd": 14231300.000000002,
+            "meta": {
+              "f": {
+                "supply": 8e-05
+              },
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": "0x0134e46b9cc3443387e6d3a4d1098f35a0dcdb7a",
+            "tags": [],
+            "text": "10,000 ETH (~$14.2M) moved from address 0x013\u2026cdb7a to address 0x6f9\u202671cd6"
+          },
+          {
+            "id": 39384,
+            "uid": "eth:0xc305aa9e1b97a16ffaa6f6d13596a27079fc44d3fa6b3772cd70d8acdc53c756:179",
+            "chain": "eth",
+            "kind": "mint",
+            "ts": 1797504815,
+            "day": "2026-12-17",
+            "block": 26649586,
+            "tx": "0xc305aa9e1b97a16ffaa6f6d13596a27079fc44d3fa6b3772cd70d8acdc53c756",
+            "from": "0x0000000000000000000000000000000000000000",
+            "fromLabel": null,
+            "to": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 9999873,
+            "usd": 9999873,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": null
+            },
+            "actor": null,
+            "tags": [],
+            "text": "Circle minted 9,999,873 USDC (~$10.0M)"
+          },
+          {
+            "id": 39383,
+            "uid": "eth:0x602ca97a91f66a6118637f46410d4b8c14bccf1ccee35eb650eeb4bcb3f2ae30:280",
+            "chain": "eth",
+            "kind": "burn",
+            "ts": 1797504791,
+            "day": "2026-12-17",
+            "block": 26649584,
+            "tx": "0x602ca97a91f66a6118637f46410d4b8c14bccf1ccee35eb650eeb4bcb3f2ae30",
+            "from": "0x55fe002aeff02f77364de339a1292923a15844b8",
+            "fromLabel": "Circle",
+            "to": "0x0000000000000000000000000000000000000000",
+            "toLabel": null,
+            "entity": null,
+            "asset": "USDC",
+            "amount": 3879245.81,
+            "usd": 3879245.81,
+            "meta": {
+              "issuer": "Circle",
+              "toType": null,
+              "behavior": {
+                "v": "b1",
+                "tags": []
+              },
+              "fromType": "issuer"
+            },
+            "actor": null,
+            "tags": [],
+            "text": "Circle burned 3,879,246 USDC (~$3.9M)"
+          },
+          {
+            "id": 39377,
+            "uid": "eth:0xbe014ed250b567632cc783fe0fde870701a8b070dac45240f6349867f31626fb:n",
+            "chain": "eth",
+            "kind": "exchange_in",
+            "ts": 1797504779,
+            "day": "2026-12-17",
+            "block": 26649583,
+            "tx": "0xbe014ed250b567632cc783fe0fde870701a8b070dac45240f6349867f31626fb",
+            "from": "0xa9c61fe59b5702b1d382fd1d5e495887ff34c21d",
+            "fromLabel": null,
+            "to": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
+            "toLabel": "Binance PoR 8",
+            "entity": "binance",
+            "asset": "ETH",
+            "amount": 2096.979670875357,
+            "usd": 2984274.679012847,
+            "meta": {
+              "f": {
+                "supply": 2e-05
+              },
+              "toType": "exchange",
+              "behavior": {
+                "v": "b1",
+                "tags": [
+                  {
+                    "c": "m",
+                    "k": "whale_distribute",
+                    "m": {
+                      "A": 62,
+                      "B": 60,
+                      "C": 89
+                    },
+                    "p": 71,
+                    "why": [
+                      "repeatIn",
+                      "exIn"
+                    ]
+                  }
+                ]
+              },
+              "fromType": null
+            },
+            "actor": "0xa9c61fe59b5702b1d382fd1d5e495887ff34c21d",
+            "tags": [
+              {
+                "c": "m",
+                "k": "whale_distribute",
+                "m": {
+                  "A": 62,
+                  "B": 60,
+                  "C": 89
+                },
+                "p": 71,
+                "why": [
+                  "repeatIn",
+                  "exIn"
+                ]
+              }
+            ],
+            "text": "Address 0xa9c\u20264c21d deposited 2,097 ETH (~$3.0M) to Binance"
+          },
           {
             "id": 39372,
             "uid": "eth:0xcad9123da9e8ef5dc5f586c8e4859c492823f9af0584b3d5ce81e7fbd4eed0e3:3",
@@ -3260,7 +4194,7 @@
                       "B": 60,
                       "C": 89
                     },
-                    "p": 71,
+                    "p": 72,
                     "why": [
                       "repeatOut",
                       "exOut"
@@ -3280,7 +4214,7 @@
                   "B": 60,
                   "C": 89
                 },
-                "p": 71,
+                "p": 72,
                 "why": [
                   "repeatOut",
                   "exOut"
@@ -3501,16 +4435,17 @@
                 "v": "b1",
                 "tags": [
                   {
-                    "c": "m",
+                    "c": "h",
                     "k": "market_maker",
                     "m": {
-                      "A": 38,
-                      "B": 78,
-                      "C": 64
+                      "A": 71,
+                      "B": 92,
+                      "C": 76
                     },
-                    "p": 61,
+                    "p": 83,
                     "why": [
                       "hop",
+                      "multiEx",
                       "highFreq"
                     ]
                   }
@@ -3521,16 +4456,17 @@
             "actor": "0xbc8a0f5e41857292d12ef620e2a5895ce65a5ce0",
             "tags": [
               {
-                "c": "m",
+                "c": "h",
                 "k": "market_maker",
                 "m": {
-                  "A": 38,
-                  "B": 78,
-                  "C": 64
+                  "A": 71,
+                  "B": 92,
+                  "C": 76
                 },
-                "p": 61,
+                "p": 83,
                 "why": [
                   "hop",
+                  "multiEx",
                   "highFreq"
                 ]
               }
@@ -8693,792 +9629,16 @@
             "actor": "0x37dab4f50b164cad717dda4de9c39a38cb7ab612",
             "tags": [],
             "text": "10,890 ETH (~$15.4M) moved from new address 0x37d\u2026ab612 to address 0xe19\u2026598b4"
-          },
-          {
-            "id": 39210,
-            "uid": "eth:0x2560212ccaa6037b6a1ccd7cc2a22e811f7c31527bae3fdb613f4a36702ad2ae:543",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499451,
-            "day": "2026-12-17",
-            "block": 26649141,
-            "tx": "0x2560212ccaa6037b6a1ccd7cc2a22e811f7c31527bae3fdb613f4a36702ad2ae",
-            "from": "0x8b03db6d5ad5e5e85f7a6f6e72c6d0dfa3d64f8f",
-            "fromLabel": null,
-            "to": "0x55fe002aeff02f77364de339a1292923a15844b8",
-            "toLabel": "Circle",
-            "entity": null,
-            "asset": "USDC",
-            "amount": 8000000,
-            "usd": 8000000,
-            "meta": {
-              "issuer": "Circle",
-              "toType": "issuer",
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0x8b03db6d5ad5e5e85f7a6f6e72c6d0dfa3d64f8f",
-            "tags": [],
-            "text": "8,000,000 USDC (~$8.0M) moved from address 0x8b0\u202664f8f to Circle"
-          },
-          {
-            "id": 39201,
-            "uid": "eth:0xffe60528c6b06fa011c0e2d3128263a754f27e944edcd8bdb2c67c0444a5e0ed:n",
-            "chain": "eth",
-            "kind": "exchange_in",
-            "ts": 1797499451,
-            "day": "2026-12-17",
-            "block": 26649141,
-            "tx": "0xffe60528c6b06fa011c0e2d3128263a754f27e944edcd8bdb2c67c0444a5e0ed",
-            "from": "0xf6a834c4e4d02e810fc5883cec7aac959405e2a7",
-            "fromLabel": null,
-            "to": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
-            "toLabel": "Binance PoR 8",
-            "entity": "binance",
-            "asset": "ETH",
-            "amount": 3009.122821493095,
-            "usd": 4250295.711674352,
-            "meta": {
-              "f": {
-                "supply": 2e-05
-              },
-              "toType": "exchange",
-              "behavior": {
-                "v": "b1",
-                "tags": [
-                  {
-                    "c": "m",
-                    "k": "whale_distribute",
-                    "m": {
-                      "A": 62,
-                      "B": 60,
-                      "C": 81
-                    },
-                    "p": 68,
-                    "why": [
-                      "repeatIn",
-                      "exIn"
-                    ]
-                  }
-                ]
-              },
-              "fromType": null
-            },
-            "actor": "0xf6a834c4e4d02e810fc5883cec7aac959405e2a7",
-            "tags": [
-              {
-                "c": "m",
-                "k": "whale_distribute",
-                "m": {
-                  "A": 62,
-                  "B": 60,
-                  "C": 81
-                },
-                "p": 68,
-                "why": [
-                  "repeatIn",
-                  "exIn"
-                ]
-              }
-            ],
-            "text": "Address 0xf6a\u20265e2a7 deposited 3,009 ETH (~$4.3M) to Binance"
-          },
-          {
-            "id": 39200,
-            "uid": "eth:0xb2d3c1279dafa4a5c07942c3b6ff524e64aac2d39473bada68b6b62696f3d4df:n",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499451,
-            "day": "2026-12-17",
-            "block": 26649141,
-            "tx": "0xb2d3c1279dafa4a5c07942c3b6ff524e64aac2d39473bada68b6b62696f3d4df",
-            "from": "0xeb3227aa18935b623eecc0f60e00521bccc469d4",
-            "fromLabel": null,
-            "to": "0xb0fbf0c5ad560c8d64a0b10c08a1d3423cd701b1",
-            "toLabel": null,
-            "entity": null,
-            "asset": "ETH",
-            "amount": 820.8630877685489,
-            "usd": 1159444.4855804422,
-            "meta": {
-              "f": {
-                "supply": 1e-05
-              },
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0xeb3227aa18935b623eecc0f60e00521bccc469d4",
-            "tags": [],
-            "text": "820.86 ETH (~$1.2M) moved from address 0xeb3\u2026469d4 to address 0xb0f\u2026701b1"
-          },
-          {
-            "id": 39216,
-            "uid": "eth:0xa6efd0340f8d8755b03dd6a893a264dcf2384b0c9b7df0b6ac244d4205c3fecd:1800",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499403,
-            "day": "2026-12-17",
-            "block": 26649137,
-            "tx": "0xa6efd0340f8d8755b03dd6a893a264dcf2384b0c9b7df0b6ac244d4205c3fecd",
-            "from": "0x585d44727129b9c69791b10238ca605932938b4f",
-            "fromLabel": null,
-            "to": "0x7117ca30af85706b964100dd8fbbe78f2fb6d3d8",
-            "toLabel": null,
-            "entity": null,
-            "asset": "WETH",
-            "amount": 1600,
-            "usd": 2259952,
-            "meta": {
-              "f": {
-                "supply": 1e-05
-              },
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "contract": "from",
-              "fromType": null
-            },
-            "actor": "0x585d44727129b9c69791b10238ca605932938b4f",
-            "tags": [],
-            "text": "1,600 ETH (~$2.3M) moved from address 0x585\u202638b4f to address 0x711\u20266d3d8"
-          },
-          {
-            "id": 39196,
-            "uid": "eth:0x2663c59ade04af4206133c7d6e2d6c71b1c96f598535709026aad1a74f0bf054:757",
-            "chain": "eth",
-            "kind": "mint",
-            "ts": 1797499367,
-            "day": "2026-12-17",
-            "block": 26649134,
-            "tx": "0x2663c59ade04af4206133c7d6e2d6c71b1c96f598535709026aad1a74f0bf054",
-            "from": "0x0000000000000000000000000000000000000000",
-            "fromLabel": null,
-            "to": "0xa188eec8f81263234da3622a406892f3d630f98c",
-            "toLabel": "Spark: Usds Psm Wrapper",
-            "entity": null,
-            "asset": "DAI",
-            "amount": 2449166.126568,
-            "usd": 2449166.126568,
-            "meta": {
-              "issuer": "Sky",
-              "toType": "protocol",
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": null,
-            "tags": [],
-            "text": "Sky minted 2,449,166 DAI (~$2.4M)"
-          },
-          {
-            "id": 39195,
-            "uid": "eth:0x5b97a0f8c9c522d79c6e162d409fe15d7123c6e2597f0059ae62e94160b624b8:128",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499295,
-            "day": "2026-12-17",
-            "block": 26649128,
-            "tx": "0x5b97a0f8c9c522d79c6e162d409fe15d7123c6e2597f0059ae62e94160b624b8",
-            "from": "0xa7af2a159cebdb41aa72fd562cbd5cf32798e05d",
-            "fromLabel": null,
-            "to": "0x8b03db6d5ad5e5e85f7a6f6e72c6d0dfa3d64f8f",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDC",
-            "amount": 8000000,
-            "usd": 8000000,
-            "meta": {
-              "f": {
-                "fanout": 2
-              },
-              "issuer": "Circle",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0xa7af2a159cebdb41aa72fd562cbd5cf32798e05d",
-            "tags": [],
-            "text": "8,000,000 USDC (~$8.0M) moved from address 0xa7a\u20268e05d to address 0x8b0\u202664f8f"
-          },
-          {
-            "id": 39194,
-            "uid": "eth:0x6fee8dacc7726767b7eeee21de7207b83698350b237ae1477e266d4e6bb9d9c3:59",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499283,
-            "day": "2026-12-17",
-            "block": 26649127,
-            "tx": "0x6fee8dacc7726767b7eeee21de7207b83698350b237ae1477e266d4e6bb9d9c3",
-            "from": "0xc7783ce874b4ae147bab9e4e5fbfca639b972460",
-            "fromLabel": null,
-            "to": "0x7bf5d1fcc941631bd8427bebf1bb59c12f929d92",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 15175951.42895,
-            "usd": 15175951.42895,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0xc7783ce874b4ae147bab9e4e5fbfca639b972460",
-            "tags": [],
-            "text": "15,175,951 USDT (~$15.2M) moved from address 0xc77\u202672460 to address 0x7bf\u202629d92"
-          },
-          {
-            "id": 39188,
-            "uid": "eth:0x7c07758d8dfc1ee95d5899ffce6c05925d51fa32ef98913d10dd87e2f2297094:n",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499235,
-            "day": "2026-12-17",
-            "block": 26649123,
-            "tx": "0x7c07758d8dfc1ee95d5899ffce6c05925d51fa32ef98913d10dd87e2f2297094",
-            "from": "0x0a073212068b686310e260a3020d28b8cc60ee0f",
-            "fromLabel": null,
-            "to": "0xf6a834c4e4d02e810fc5883cec7aac959405e2a7",
-            "toLabel": null,
-            "entity": null,
-            "asset": "ETH",
-            "amount": 3009.12286299,
-            "usd": 4225410.324210558,
-            "meta": {
-              "f": {
-                "supply": 2e-05
-              },
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0x0a073212068b686310e260a3020d28b8cc60ee0f",
-            "tags": [],
-            "text": "3,009 ETH (~$4.2M) moved from address 0x0a0\u20260ee0f to address 0xf6a\u20265e2a7"
-          },
-          {
-            "id": 39193,
-            "uid": "eth:0xa7f20f06fe12c07919973290ab5be6e2ca4eeb44a5f31d100bcccfb7532c6a8a:443",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499175,
-            "day": "2026-12-17",
-            "block": 26649118,
-            "tx": "0xa7f20f06fe12c07919973290ab5be6e2ca4eeb44a5f31d100bcccfb7532c6a8a",
-            "from": "0x83e220e5b12e02116ea9224206bdf606766544e7",
-            "fromLabel": null,
-            "to": "0xa7af2a159cebdb41aa72fd562cbd5cf32798e05d",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 7010580.712156,
-            "usd": 7010580.712156,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0x83e220e5b12e02116ea9224206bdf606766544e7",
-            "tags": [],
-            "text": "7,010,581 USDT (~$7.0M) moved from address 0x83e\u2026544e7 to address 0xa7a\u20268e05d"
-          },
-          {
-            "id": 39192,
-            "uid": "eth:0xc4bbdc2597d2ca6bc149fc86f3433ffe8febd95d72881bea703ccc7ee75a6e02:626",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797499067,
-            "day": "2026-12-17",
-            "block": 26649109,
-            "tx": "0xc4bbdc2597d2ca6bc149fc86f3433ffe8febd95d72881bea703ccc7ee75a6e02",
-            "from": "0x0fc356edfbe4248b5dc8dbb84355da39de391034",
-            "fromLabel": null,
-            "to": "0x83e220e5b12e02116ea9224206bdf606766544e7",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 7010580.712156,
-            "usd": 7010580.712156,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0x0fc356edfbe4248b5dc8dbb84355da39de391034",
-            "tags": [],
-            "text": "7,010,581 USDT (~$7.0M) moved from address 0x0fc\u202691034 to address 0x83e\u2026544e7"
-          },
-          {
-            "id": 39191,
-            "uid": "eth:0x7b7a2278644d8de5096ab274d7fe4ff11cc1b45f097e1cfec493cd1b810a7357:984",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498971,
-            "day": "2026-12-17",
-            "block": 26649101,
-            "tx": "0x7b7a2278644d8de5096ab274d7fe4ff11cc1b45f097e1cfec493cd1b810a7357",
-            "from": "0x6e6909315ccbdc4e7ba765838933a76e42278a06",
-            "fromLabel": null,
-            "to": "0x95ad969cd40be146d46f0ec05439ab9f515c2c7f",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 14999999.4,
-            "usd": 14999999.4,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "contract": "from",
-              "fromType": null
-            },
-            "actor": "0x6e6909315ccbdc4e7ba765838933a76e42278a06",
-            "tags": [],
-            "text": "14,999,999 USDT (~$15.0M) moved from address 0x6e6\u202678a06 to address 0x95a\u2026c2c7f"
-          },
-          {
-            "id": 39187,
-            "uid": "eth:0xbcd4a0ca49dae3d1cbc8ef172bb9f06807506435999dde8193149a240dc2e056:n",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498923,
-            "day": "2026-12-17",
-            "block": 26649097,
-            "tx": "0xbcd4a0ca49dae3d1cbc8ef172bb9f06807506435999dde8193149a240dc2e056",
-            "from": "0xdc431914a66389ea46142e91bd9413005dfc7aa0",
-            "fromLabel": null,
-            "to": "0xb0fbf0c5ad560c8d64a0b10c08a1d3423cd701b1",
-            "toLabel": null,
-            "entity": null,
-            "asset": "ETH",
-            "amount": 1420.5273,
-            "usd": 1994704.43466,
-            "meta": {
-              "f": {
-                "fanout": 2,
-                "supply": 1e-05
-              },
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0xdc431914a66389ea46142e91bd9413005dfc7aa0",
-            "tags": [],
-            "text": "1,421 ETH (~$2.0M) moved from address 0xdc4\u2026c7aa0 to address 0xb0f\u2026701b1"
-          },
-          {
-            "id": 39190,
-            "uid": "eth:0x200da93bcf3e78abf2720e973fb3861592dc6c0c8428a76f6a3742733a6a327e:38",
-            "chain": "eth",
-            "kind": "exchange_out",
-            "ts": 1797498875,
-            "day": "2026-12-17",
-            "block": 26649093,
-            "tx": "0x200da93bcf3e78abf2720e973fb3861592dc6c0c8428a76f6a3742733a6a327e",
-            "from": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
-            "fromLabel": "Binance PoR 8",
-            "to": "0x1d5c8e3adf22e219ecf13a20151bed088bfcbdb8",
-            "toLabel": null,
-            "entity": "binance",
-            "asset": "USDT",
-            "amount": 5004653.4,
-            "usd": 5004653.4,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": "exchange"
-            },
-            "actor": "0x1d5c8e3adf22e219ecf13a20151bed088bfcbdb8",
-            "tags": [],
-            "text": "Address 0x1d5\u2026cbdb8 withdrew 5,004,653 USDT (~$5.0M) from Binance"
-          },
-          {
-            "id": 39197,
-            "uid": "eth:0xcf86cad6bed0c3d62c711fde627585381fccd739e65e6b7ebf58c36055a0f510:294",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498803,
-            "day": "2026-12-17",
-            "block": 26649087,
-            "tx": "0xcf86cad6bed0c3d62c711fde627585381fccd739e65e6b7ebf58c36055a0f510",
-            "from": "0xe3d41d19564922c9952f692c5dd0563030f5f2ef",
-            "fromLabel": null,
-            "to": "0x75cf59a923a2649b84fa569bb97ea9694b6f26e4",
-            "toLabel": null,
-            "entity": null,
-            "asset": "WETH",
-            "amount": 1420.5273461404784,
-            "usd": 1994704.4994504598,
-            "meta": {
-              "f": {
-                "supply": 1e-05
-              },
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "contract": "from",
-              "fromType": null
-            },
-            "actor": "0xe3d41d19564922c9952f692c5dd0563030f5f2ef",
-            "tags": [],
-            "text": "1,421 ETH (~$2.0M) moved from address 0xe3d\u20265f2ef to address 0x75c\u2026f26e4"
-          },
-          {
-            "id": 39189,
-            "uid": "eth:0xa4eeb1cc4fff401271ad3b1848345e672e2e1d424de113c80bc66f99c1f483da:211",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498779,
-            "day": "2026-12-17",
-            "block": 26649085,
-            "tx": "0xa4eeb1cc4fff401271ad3b1848345e672e2e1d424de113c80bc66f99c1f483da",
-            "from": "0xa3763c6f7cb21cb6f7ba085a858a16493ebbbc93",
-            "fromLabel": null,
-            "to": "0x0fc356edfbe4248b5dc8dbb84355da39de391034",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 7010600.0001,
-            "usd": 7010600.0001,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0xa3763c6f7cb21cb6f7ba085a858a16493ebbbc93",
-            "tags": [],
-            "text": "7,010,600 USDT (~$7.0M) moved from address 0xa37\u2026bbc93 to address 0x0fc\u202691034"
-          },
-          {
-            "id": 39183,
-            "uid": "eth:0xd736d7f39b6f83925cfbd1c8fb85be1e8fd712c146f53f2f455083d2842fc47b:32",
-            "chain": "eth",
-            "kind": "exchange_in",
-            "ts": 1797498743,
-            "day": "2026-12-17",
-            "block": 26649082,
-            "tx": "0xd736d7f39b6f83925cfbd1c8fb85be1e8fd712c146f53f2f455083d2842fc47b",
-            "from": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
-            "fromLabel": null,
-            "to": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
-            "toLabel": "Binance PoR 8",
-            "entity": "binance",
-            "asset": "USDT",
-            "amount": 9999898,
-            "usd": 9999898,
-            "meta": {
-              "issuer": "Tether",
-              "toType": "exchange",
-              "behavior": {
-                "v": "b1",
-                "tags": [
-                  {
-                    "c": "l",
-                    "k": "whale_distribute",
-                    "m": {
-                      "A": 35,
-                      "B": 30,
-                      "C": 97
-                    },
-                    "p": 62,
-                    "why": [
-                      "exIn"
-                    ]
-                  }
-                ]
-              },
-              "fromType": null
-            },
-            "actor": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
-            "tags": [
-              {
-                "c": "l",
-                "k": "whale_distribute",
-                "m": {
-                  "A": 35,
-                  "B": 30,
-                  "C": 97
-                },
-                "p": 62,
-                "why": [
-                  "exIn"
-                ]
-              }
-            ],
-            "text": "Address 0x2f9\u20269d757 deposited 9,999,898 USDT (~$10.0M) to Binance"
-          },
-          {
-            "id": 39182,
-            "uid": "eth:0x6aa23e73803aa995a7a0c732d988d55acb3e190ec7bdf55a052ab8f14cc606f5:312",
-            "chain": "eth",
-            "kind": "exchange_out",
-            "ts": 1797498647,
-            "day": "2026-12-17",
-            "block": 26649074,
-            "tx": "0x6aa23e73803aa995a7a0c732d988d55acb3e190ec7bdf55a052ab8f14cc606f5",
-            "from": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
-            "fromLabel": "Binance PoR 8",
-            "to": "0x6e6909315ccbdc4e7ba765838933a76e42278a06",
-            "toLabel": null,
-            "entity": "binance",
-            "asset": "USDT",
-            "amount": 14999999.4,
-            "usd": 14999999.4,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "contract": "to",
-              "fromType": "exchange"
-            },
-            "actor": "0x6e6909315ccbdc4e7ba765838933a76e42278a06",
-            "tags": [],
-            "text": "Address 0x6e6\u202678a06 withdrew 14,999,999 USDT (~$15.0M) from Binance"
-          },
-          {
-            "id": 39181,
-            "uid": "eth:0xf9f9d19812e2e781ca43a6c365c46a9e940f3bf83e91ec427d6c26ba5e60d63a:1022",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498611,
-            "day": "2026-12-17",
-            "block": 26649071,
-            "tx": "0xf9f9d19812e2e781ca43a6c365c46a9e940f3bf83e91ec427d6c26ba5e60d63a",
-            "from": "0x6c96de32cea08842dcc4058c14d3aaad7fa41dee",
-            "fromLabel": "USDT0: OAdapterUpgradeable",
-            "to": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 9999897,
-            "usd": 9999897,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": "issuer"
-            },
-            "actor": "0x2f9e11d0b894d483df29819846c0cf0640d9d757",
-            "tags": [],
-            "text": "9,999,897 USDT (~$10.0M) moved from USDT0: OAdapterUpgradeable to address 0x2f9\u20269d757"
-          },
-          {
-            "id": 39185,
-            "uid": "eth:0xf263d357bba76add715701f269e5822d1939ebbc833ebf378aaabc8f4129f088:731",
-            "chain": "eth",
-            "kind": "burn",
-            "ts": 1797498503,
-            "day": "2026-12-17",
-            "block": 26649062,
-            "tx": "0xf263d357bba76add715701f269e5822d1939ebbc833ebf378aaabc8f4129f088",
-            "from": "0xa188eec8f81263234da3622a406892f3d630f98c",
-            "fromLabel": "Spark: Usds Psm Wrapper",
-            "to": "0x0000000000000000000000000000000000000000",
-            "toLabel": null,
-            "entity": null,
-            "asset": "DAI",
-            "amount": 1000000,
-            "usd": 1000000,
-            "meta": {
-              "issuer": "Sky",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": "protocol"
-            },
-            "actor": null,
-            "tags": [],
-            "text": "Sky burned 1,000,000 DAI (~$1.0M)"
-          },
-          {
-            "id": 39184,
-            "uid": "eth:0x545d68e5888dd661ad3d845aea9a06b6b632f87ce9fe704e07c27de3e003f3a8:350",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498467,
-            "day": "2026-12-17",
-            "block": 26649059,
-            "tx": "0x545d68e5888dd661ad3d845aea9a06b6b632f87ce9fe704e07c27de3e003f3a8",
-            "from": "0x100ae042ef0ea159ecc3513e9a378ff21f3829ba",
-            "fromLabel": null,
-            "to": "0x367c42a6f261ec54ffbecf5f41c226be12a3dca0",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDC",
-            "amount": 5275865.130426,
-            "usd": 5275865.130426,
-            "meta": {
-              "issuer": "Circle",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "contract": "from",
-              "fromType": null
-            },
-            "actor": "0x100ae042ef0ea159ecc3513e9a378ff21f3829ba",
-            "tags": [],
-            "text": "5,275,865 USDC (~$5.3M) moved from address 0x100\u2026829ba to address 0x367\u20263dca0"
-          },
-          {
-            "id": 39180,
-            "uid": "eth:0x084317252bfc8274fb5973951dc51d5e5d8849a3ff080135e4db92a9cb06682c:22",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498383,
-            "day": "2026-12-17",
-            "block": 26649052,
-            "tx": "0x084317252bfc8274fb5973951dc51d5e5d8849a3ff080135e4db92a9cb06682c",
-            "from": "0x650499c3aba2df2609212472b4f78c914b6fd814",
-            "fromLabel": null,
-            "to": "0xc7783ce874b4ae147bab9e4e5fbfca639b972460",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 15175951.42755,
-            "usd": 15175951.42755,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0x650499c3aba2df2609212472b4f78c914b6fd814",
-            "tags": [],
-            "text": "15,175,951 USDT (~$15.2M) moved from address 0x650\u2026fd814 to address 0xc77\u202672460"
-          },
-          {
-            "id": 39179,
-            "uid": "eth:0xbfc0be2ebd4acebce0e629f7576c9d6b2cf6961eb72aa49a9ad24c9c9c4dda7d:872",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498287,
-            "day": "2026-12-17",
-            "block": 26649044,
-            "tx": "0xbfc0be2ebd4acebce0e629f7576c9d6b2cf6961eb72aa49a9ad24c9c9c4dda7d",
-            "from": "0x104f1b069938b193f74e3dfed97ee908652809a4",
-            "fromLabel": null,
-            "to": "0x650499c3aba2df2609212472b4f78c914b6fd814",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 15175951.42625,
-            "usd": 15175951.42625,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0x104f1b069938b193f74e3dfed97ee908652809a4",
-            "tags": [],
-            "text": "15,175,951 USDT (~$15.2M) moved from address 0x104\u2026809a4 to address 0x650\u2026fd814"
-          },
-          {
-            "id": 39178,
-            "uid": "eth:0x892f7d034f2d046ecd16928b874d1d8f93da2ad81e215e293aa0ca8f2dbbd86d:362",
-            "chain": "eth",
-            "kind": "whale",
-            "ts": 1797498215,
-            "day": "2026-12-17",
-            "block": 26649039,
-            "tx": "0x892f7d034f2d046ecd16928b874d1d8f93da2ad81e215e293aa0ca8f2dbbd86d",
-            "from": "0x6661c3c6ef7505e6982cf51ce61717ea002116e0",
-            "fromLabel": null,
-            "to": "0xa3763c6f7cb21cb6f7ba085a858a16493ebbbc93",
-            "toLabel": null,
-            "entity": null,
-            "asset": "USDT",
-            "amount": 7010500,
-            "usd": 7010500,
-            "meta": {
-              "issuer": "Tether",
-              "toType": null,
-              "behavior": {
-                "v": "b1",
-                "tags": []
-              },
-              "fromType": null
-            },
-            "actor": "0x6661c3c6ef7505e6982cf51ce61717ea002116e0",
-            "tags": [],
-            "text": "7,010,500 USDT (~$7.0M) moved from address 0x666\u2026116e0 to address 0xa37\u2026bbc93"
           }
         ],
         "flow": {
           "series": [
             {
-              "t": 1797415200,
-              "v": -20496299.93031258,
-              "inflow": 0,
-              "outflow": 20496299.93031258,
-              "n": 1
-            },
-            {
               "t": 1797418800,
-              "v": 12320787.619759522,
-              "inflow": 12320787.619759522,
+              "v": 6508907.005585595,
+              "inflow": 6508907.005585595,
               "outflow": 0,
-              "n": 6
+              "n": 3
             },
             {
               "t": 1797422400,
@@ -9636,15 +9796,22 @@
             },
             {
               "t": 1797501600,
-              "v": -40366319.88321506,
-              "inflow": 3236722.4750106405,
+              "v": -36317471.37623262,
+              "inflow": 7285570.981993085,
               "outflow": 43603042.3582257,
-              "n": 18
+              "n": 20
+            },
+            {
+              "t": 1797505200,
+              "v": 7725460.585671286,
+              "inflow": 8903505.275671287,
+              "outflow": 1178044.6900000002,
+              "n": 3
             }
           ],
           "family": "ETH",
           "exchange": null,
-          "generated_at": "2026-12-17T10:59:26.782Z",
+          "generated_at": "2026-12-17T11:22:12.022Z",
           "source": "Coinpred on-chain monitor (labeled exchange wallets)"
         },
         "coverage": 1
@@ -9655,7 +9822,7 @@
         "coverage": 1,
         "exchange_balances": {
           "provider": "Solana public RPC (PublicNode)",
-          "observed_at_utc": "2026-12-17T10:59:27.033647+00:00",
+          "observed_at_utc": "2026-12-17T11:22:12.231302+00:00",
           "accounts": [
             {
               "label": "Coinbase",
@@ -9671,7 +9838,7 @@
           "total_sol": 9000070.732840829,
           "delta_sol_since_previous_scan": 0.0,
           "delta_usd_since_previous_scan": 0.0,
-          "previous_observed_at_utc": "2026-12-17T10:32:11.347075+00:00",
+          "previous_observed_at_utc": "2026-12-17T10:59:27.033647+00:00",
           "wallet_count": 2,
           "coverage_note": "Two community-labelled exchange wallets only; not total Solana exchange reserves or network-wide flows."
         }
@@ -9682,7 +9849,7 @@
       "feed": "https://coinpred.com/api/v1/onchain/feed",
       "flows": "https://coinpred.com/api/v1/onchain/flows"
     },
-    "feed_generated_at": "2026-12-17T10:59:25.046Z"
+    "feed_generated_at": "2026-12-17T11:22:09.734Z"
   },
   "errors": [],
   "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
