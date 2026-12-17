@@ -140,6 +140,10 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
                          else "tracked exchange wallet balances increased" if asset == "SOL" and sol_delta is not None and sol_delta > 0
                          else "tracked exchange wallet balances decreased" if asset == "SOL" and sol_delta is not None and sol_delta < 0
                          else "large-transfer activity; direction requires wallet context")
+            accumulation = _signal("ON-CHAIN FLOW WATCH", direction, accumulation_evidence,
+                                   accumulation_missing, 1, 1,
+                                   ["Exchange inflows/outflows are context, not proof of intent.",
+                                    "Solana coverage is limited to two labelled exchange wallets; it is not network-wide flow."])
         else:
             accumulation = _signal("INSUFFICIENT DATA", "unavailable", [],
                                    accumulation_missing or ["Coinpred feed unavailable"], 0, 1,
