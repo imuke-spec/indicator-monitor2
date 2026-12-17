@@ -78,7 +78,7 @@ def confirmed_state(candidate: dict[str, Any], history: list[dict[str, Any]], ti
     if not candidate["scan_fresh"]:
         state, explanation = "INSUFFICIENT DATA", "The published scan is stale or has no valid timestamp. No leverage entry is permitted."
     elif entry_streak >= 2:
-        state, explanation = "AMBER — CONDITIONS CONFIRMED / VALIDATION PENDING", "Two consecutive fresh scans passed the live trend and spot-flow gates. The historical test is only a trend-core proxy and the 2x product is not modelled, so GREEN remains blocked pending proper validation."
+        state, explanation = "GREEN — TECHNICAL ENTRY SIGNAL (UNVALIDATED)", "Two consecutive fresh scans passed the live trend and spot-flow gates. This is a technical signal only: the historical proxy underperformed spot in the current sample and Toros product NAV, effective leverage, borrowing costs and execution are not modelled. It is not a validated or automatic trade instruction."
     elif exit_streak >= 2:
         state, explanation = "RED — RISK-OFF CONFIRMED", "Two consecutive fresh scans show daily and 4-hour trend breakdown with negative momentum. Risk warning for leveraged exposure; not an automatic order."
     elif candidate["entry_candidate"]:
@@ -361,7 +361,7 @@ def build_rotation(scan_path: str, history_path: str, output_path: str,
         "generated_at": timestamp, "candidate": candidate, "confirmation": state,
         "backtest": backtest, "ema_macd_sma200_backtest": confluence_backtest, "read_only": True,
         "product_model": toros_product_model(),
-        "signal_policy": "GREEN remains blocked pending full strategy and product validation. No trades are executed."
+        "signal_policy": "GREEN means the live technical entry conditions passed two consecutive fresh scans. It does not mean the strategy or Toros product is validated; show validation warnings alongside the signal. No trades are executed."
     }
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     Path(output_path).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
