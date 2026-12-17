@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>Order-book Intelligence · Indicator Monitor 2</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--muted:#9aabc2;--line:#26364d;--green:#42d392;--red:#ff7185;--amber:#f4c66a;--blue:#7bb6ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101b2d);color:#edf4ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 20px 60px}header,.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:clamp(26px,4vw,38px);margin:0}h2{font-size:19px;margin:0}.sub,.muted,.notice{color:var(--muted)}.sub{margin:5px 0 20px}.btn{background:#203654;color:#eaf3ff;border:1px solid #38577d;padding:9px 13px;border-radius:9px;text-decoration:none;display:inline-block}.panel,.asset{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:16px;padding:18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}.asset{min-width:0}.big{font-size:24px;font-weight:750;margin:10px 0}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.small{font-size:12px;color:var(--muted);line-height:1.5}.venue{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.venue h3{font-size:14px;margin:0 0 8px}.wall{font-size:12px;color:var(--muted)}a{color:var(--blue)}footer{margin-top:16px}.error{color:var(--amber)}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><h1>Order-book Intelligence</h1><div class="sub">BTC · ETH · SOL · multi-exchange public depth snapshots</div></div><div><a class="btn" href="./index.html">Main monitor ↗</a> <a class="btn" href="./rotation.html">BTC rotation ↗</a></div></header>
+<section class="panel"><div class="top"><h2>Latest cross-exchange snapshot</h2><span class="pill" id="updated">Loading…</span></div><p class="notice">Reads public order books from OKX spot/perpetual, Coinbase spot, Binance spot and Bybit linear perpetual. Cross-venue imbalance is the simple mean of available venue snapshots, not a liquidity-weighted market-wide measure.</p></section>
+<section class="grid" id="assets"><article class="asset">Loading live order books…</article></section>
+<section class="panel"><h2>How to interpret this data</h2><p class="notice">Bid/ask depth is the notional value of resting orders within 1% of the mid-price. Walls are the largest individual resting levels within 2%. They can be cancelled, spoofed or consumed; they are not executed trades. This page does not calculate CVD, absorption or wall persistence because the current collector takes periodic REST snapshots rather than maintaining a continuous order-book stream.</p><p class="notice">This feed is shadow-only. It does not alter the market score, entry criteria or BTC spot-to-2x rotation state. A green order-book reading is not a trade instruction.</p></section>
+<footer class="small">Source: <a href="./data/scan.json">latest scan JSON</a> · Refreshes automatically every 60 seconds.</footer>
+</main>
+<script>
+const money=n=>n==null?"—":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+const pct=n=>n==null?"—":(n*100).toFixed(1)+"%";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function wall(w){return w?money(w.notional_usd)+" at $"+Number(w.price).toLocaleString("en-US",{maximumFractionDigits:4})+" ("+Number(w.distance_from_mid_pct).toFixed(2)+"% from mid)":"—"}
+async function load(){
+ const status=document.getElementById("updated"),root=document.getElementById("assets");
+ try{
+  const response=await fetch("./data/scan.json?ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Scan data HTTP "+response.status);
+  const scan=await response.json(),book=scan.orderbook_intelligence;if(!book)throw new Error("Order-book data not present in latest scan.");
+  status.textContent="Updated "+new Date(book.generated_at).toLocaleString();
+  root.innerHTML=Object.entries(book.assets||{}).map(([asset,data])=>{
+   const bias=data.cross_venue_bias||"UNAVAILABLE",cls=bias==="BID_HEAVY"?"good":bias==="ASK_HEAVY"?"bad":"warn";
+   const venues=Object.entries(data.observations||{}).map(([name,v])=>'<div class="venue"><h3>'+esc(name.replaceAll("_"," ").toUpperCase())+'</h3><div class="row"><span>Mid price</span><b>'+money(v.mid_price)+'</b></div><div class="row"><span>Spread</span><b>'+Number(v.spread_bps).toFixed(2)+' bps</b></div><div class="row"><span>Bid depth (1%)</span><b>'+money(v.bid_depth_1pct_usd)+'</b></div><div class="row"><span>Ask depth (1%)</span><b>'+money(v.ask_depth_1pct_usd)+'</b></div><div class="row"><span>Depth imbalance</span><b>'+pct(v.depth_imbalance)+'</b></div><div class="wall">Largest bid wall: '+wall(v.largest_bid_wall_2pct)+'<br>Largest ask wall: '+wall(v.largest_ask_wall_2pct)+'</div></div>').join("");
+   const unavailable=Object.entries(data.unavailable||{}).map(([k,v])=>'<div class="small">'+esc(k)+': '+esc(v)+'</div>').join("");
+   return '<article class="asset"><div class="top"><h2>'+esc(asset)+'</h2><span class="pill">'+esc(data.coverage||"0/5")+'</span></div><div class="big '+cls+'">'+esc(bias.replaceAll("_"," "))+'</div><div class="row"><span>Mean depth imbalance</span><b>'+pct(data.cross_venue_depth_imbalance)+'</b></div>'+venues+'<div class="venue"><h3>Unavailable feeds</h3>'+(unavailable||'<span class="small">None</span>')+'</div></article>';
+  }).join("");
+ }catch(e){status.textContent="Data unavailable";root.innerHTML='<article class="asset error">'+esc(e.message)+'</article>'}
+}
+load();setInterval(load,60000);
+</script></body></html>
