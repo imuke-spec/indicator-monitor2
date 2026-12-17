@@ -8,6 +8,8 @@ on:
       - "scripts/orderbook_intelligence.py"
       - "scripts/derivatives_fallback.py"
       - "scripts/marketlight_data.py"
+      - "scripts/coinpred_onchain.py"
+      - "tests/**"
       - "scripts/shadow_signals.py"
       - "scripts/btc_rotation.py"
       - "scripts/signal_history.py"
