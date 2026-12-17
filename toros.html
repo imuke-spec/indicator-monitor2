@@ -29,42 +29,45 @@ function json(url){return fetch(url,{headers:{'accept':'application/json'}}).the
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function card(p){
  var url='https://toros.finance/vault/'+p.address;
- return '<article class="card" id="p-'+p.asset+p.multiple+'"><div class="row"><span class="product">'+p.name+'</span><span class="tag">'+p.multiple+'× target</span></div><div class="price" id="price-'+p.asset+p.multiple+'">Checking on-chain vault…</div><div class="note">On-chain vault token price · Arbitrum · USD</div><div class="metrics"><div class="metric"><small>Total vault value</small><b id="nav-'+p.asset+p.multiple+'">—</b></div><div class="metric"><small>Vault token supply</small><b id="supply-'+p.asset+p.multiple+'">—</b></div></div><div class="metrics"><div class="metric"><small>DEX pool liquidity</small><b id="liq-'+p.asset+p.multiple+'">—</b></div><div class="metric"><small>24h DEX volume</small><b id="vol-'+p.asset+p.multiple+'">—</b></div></div><div class="note" id="dex-price-'+p.asset+p.multiple+'">DEX comparison: checking…</div><div class="row"><span>Product / contract</span><a href="'+url+'" target="_blank" rel="noopener">Open Toros vault ↗</a></div><div class="small">'+p.address+'</div><div class="row"><span>Position mechanism</span><b>${p.mechanism}</b></div><div class="row"><span>Live effective leverage</span><b class="amber">Awaiting ${p.asset} position read</b></div><div class="row"><span>Published trading fee</span><b>0.2% buy · 0.2% sell</b></div><div class="note" id="pool-'+p.asset+p.multiple+'">Checking public market data…</div></article>';
+ return '<article class="card" id="p-'+p.asset+p.multiple+'"><div class="row"><span class="product">'+p.name+'</span><span class="tag">'+p.multiple+'× target</span></div><div class="price" id="price-'+p.asset+p.multiple+'">Checking on-chain vault…</div><div class="note">On-chain vault token price · Arbitrum · USD</div><div class="metrics"><div class="metric"><small>Total vault value</small><b id="nav-'+p.asset+p.multiple+'">—</b></div><div class="metric"><small>Vault token supply</small><b id="supply-'+p.asset+p.multiple+'">—</b></div></div><div class="metrics"><div class="metric"><small>DEX pool liquidity</small><b id="liq-'+p.asset+p.multiple+'">—</b></div><div class="metric"><small>24h DEX volume</small><b id="vol-'+p.asset+p.multiple+'">—</b></div></div><div class="note" id="dex-price-'+p.asset+p.multiple+'">DEX comparison: checking…</div><div class="row"><span>Product / contract</span><a href="'+url+'" target="_blank" rel="noopener">Open Toros vault ↗</a></div><div class="small">'+p.address+'</div><div class="row"><span>Position mechanism</span><b>'+esc(p.mechanism)+'</b></div><div class="row"><span>Live effective leverage</span><b class="amber">Awaiting ${p.asset} position read</b></div><div class="row"><span>Published trading fee</span><b>0.2% buy · 0.2% sell</b></div><div class="note" id="pool-'+p.asset+p.multiple+'">Checking public market data…</div></article>';
 }
 var rpc = null;
-function getProvider(){
+function getProviders(){
  if(!window.ethers)throw new Error('On-chain library unavailable');
- if(!rpc)rpc=new ethers.JsonRpcProvider('https://arb1.arbitrum.io/rpc',42161,{staticNetwork:true});
+ if(!rpc)rpc=[
+  new ethers.JsonRpcProvider('https://arb1.arbitrum.io/rpc',42161,{staticNetwork:true}),
+  new ethers.JsonRpcProvider('https://arbitrum-one-rpc.publicnode.com',42161,{staticNetwork:true})
+ ];
  return rpc;
 }
 function loadOnchain(p){
  var id=p.asset+p.multiple;
  try{
-  var provider=getProvider();
+  var providers=getProviders();
   var abi=[
    'function tokenPrice() view returns (uint256)',
    'function getFundSummary() view returns (tuple(string name,uint256 totalSupply,uint256 totalFundValue,address manager,string managerName,uint256 creationTime,bool privatePool,uint256 performanceFeeNumerator,uint256 managerFeeNumerator,uint256 managerFeeDenominator,uint256 exitFeeNumerator,uint256 exitFeeDenominator,uint256 entryFeeNumerator))'
   ];
-  var vault=new ethers.Contract(p.address,abi,provider);
-  return Promise.all([vault.tokenPrice(),vault.getFundSummary(),provider.getBlockNumber()]).then(function(v){
-   var price=Number(ethers.formatUnits(v[0],18));
-   var summary=v[1];
-   var supply=Number(ethers.formatUnits(summary.totalSupply,18));
-   var fundValue=Number(ethers.formatUnits(summary.totalFundValue,18));
-   if(!Number.isFinite(price)||price<=0)throw new Error('Vault returned an invalid token price');
-   $('price-'+id).textContent=fmtUSD(price);
-   $('nav-'+id).textContent=compact(fundValue);
-   $('supply-'+id).textContent=compact(supply);
-   $('pool-'+id).textContent='On-chain Arbitrum vault read · block '+v[2]+'. Token price is the vault valuation, not a DEX execution quote.';
-  }).catch(function(e){
-   $('price-'+id).textContent='On-chain price unavailable';
-   $('nav-'+id).textContent='—';$('supply-'+id).textContent='—';
-   $('pool-'+id).textContent='On-chain read failed: '+e.message+'. DEX data is shown separately where available.';
+  function attempt(index){
+   var provider=providers[index],vault=new ethers.Contract(p.address,abi,provider);
+   return Promise.all([vault.tokenPrice(),vault.getFundSummary(),provider.getBlockNumber()]).then(function(v){
+    var price=Number(ethers.formatUnits(v[0],18)),summary=v[1];
+    var supply=Number(ethers.formatUnits(summary.totalSupply,18)),fundValue=Number(ethers.formatUnits(summary.totalFundValue,18));
+    if(!Number.isFinite(price)||price<=0||!Number.isFinite(supply)||!Number.isFinite(fundValue))throw new Error('Vault returned invalid on-chain values');
+    $('price-'+id).textContent=fmtUSD(price);$('nav-'+id).textContent=compact(fundValue);$('supply-'+id).textContent=compact(supply);
+    $('pool-'+id).textContent='On-chain Arbitrum vault read · block '+v[2]+'. Token price is the vault valuation, not a DEX execution quote.';
+    return true;
+   }).catch(function(e){if(index+1<providers.length)return attempt(index+1);throw e;});
+  }
+  return attempt(0).catch(function(e){
+   $('price-'+id).textContent='On-chain price unavailable';$('nav-'+id).textContent='—';$('supply-'+id).textContent='—';
+   $('pool-'+id).textContent='On-chain read failed on both RPCs: '+e.message+'. DEX data is shown separately where available.';
+   return false;
   });
  }catch(e){
-  $('price-'+id).textContent='On-chain price unavailable';
+  $('price-'+id).textContent='On-chain price unavailable';$('nav-'+id).textContent='—';$('supply-'+id).textContent='—';
   $('pool-'+id).textContent='On-chain read failed: '+e.message+'. DEX data is shown separately where available.';
-  return Promise.resolve();
+  return Promise.resolve(false);
  }
 }
 function loadDex(p){
@@ -75,9 +78,11 @@ function loadDex(p){
   var pair=pairs[0],price=Number(pair.priceUsd),liq=Number(pair.liquidity&&pair.liquidity.usd||0),vol=Number(pair.volume&&pair.volume.h24||0);
   $('liq-'+id).textContent=compact(liq);$('vol-'+id).textContent=compact(vol);
   $('dex-price-'+id).textContent='DEX quote: '+(Number.isFinite(price)&&price>0?fmtUSD(price):'unavailable')+' · '+(pair.dexId||'DEX');
+  return true;
  }).catch(function(e){
   var none=/No indexed/.test(e.message);$('liq-'+id).textContent=none?'No DEX pool':'—';$('vol-'+id).textContent=none?'No DEX pool':'—';
   $('dex-price-'+id).textContent='DEX comparison unavailable: '+e.message;
+  return false;
  });
 }
 function loadProduct(p){return Promise.all([loadOnchain(p),loadDex(p)]);}
@@ -88,12 +93,14 @@ function loadTVL(){
   if(!Number.isFinite(v)||v<=0){v=0;var c=d.currentChainTvls||{};Object.keys(c).forEach(function(k){if(k.indexOf('-')<0&&Number.isFinite(Number(c[k])))v+=Number(c[k]);});}
   if(!Number.isFinite(v)||v<=0)throw new Error('TVL field unavailable');
   $('tvl').textContent=compact(v);
- }).catch(function(){$('tvl').textContent='Unavailable'});
+  return true;
+ }).catch(function(){$('tvl').textContent='Unavailable';return false});
 }
 function refresh(){
  $('status').textContent='Refreshing six products…';
- Promise.all(products.map(loadProduct).concat([loadTVL()])).then(function(){
-  $('status').textContent='Checked · '+products.length+' product contracts';
+ Promise.all([Promise.all(products.map(loadProduct)),loadTVL()]).then(function(result){
+  var productResults=result[0],tvlOk=result[1],onchain=productResults.filter(function(x){return x[0]}).length,dex=productResults.filter(function(x){return x[1]}).length;
+  $('status').textContent='On-chain '+onchain+'/6 · DEX '+dex+'/6 · TVL '+(tvlOk?'OK':'unavailable');
   $('updated').textContent=new Date().toLocaleString();
  });
 }
