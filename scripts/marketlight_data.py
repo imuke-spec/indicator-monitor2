@@ -212,11 +212,15 @@ def fetch_marketlight_snapshots(transport: Callable[..., Any] = _http_get) -> di
             ratio_url = "https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio?" + urlencode({"ccy": asset, "period": "1H"})
             ratio_payload = _get_external(ratio_url, transport)
             result["request_count"] += 1
-            data = _rows(ratio_payload.get("data"))
-            latest = data[0] if data else None
-            ratio = _number(latest.get("ratio")) if latest else None
-            ts = _number(latest.get("ts")) if latest else None
-            age_ms = ( __import__("time").time() * 1000 - ts) if ts is not None else None
+            data = ratio_payload.get("data")
+            latest = data[0] if isinstance(data, list) and data else None
+            if isinstance(latest, list) and len(latest) >= 2:
+                ts, ratio = _number(latest[0]), _number(latest[1])
+            elif isinstance(latest, dict):
+                ts, ratio = _number(latest.get("ts")), _number(latest.get("ratio"))
+            else:
+                ts, ratio = None, None
+            age_ms = (__import__("time").time() * 1000 - ts) if ts is not None else None
             if ratio is not None and ratio > 0 and (age_ms is None or 0 <= age_ms <= 6 * 60 * 60 * 1000):
                 row["long_short"] = {
                     "updated_ms": ts,
@@ -232,6 +236,9 @@ def fetch_marketlight_snapshots(transport: Callable[..., Any] = _http_get) -> di
                 row["unavailable"]["long_short"] = "Marketlight and OKX returned no fresh valid account-ratio observation."
         except Exception as exc:
             row["unavailable"]["long_short"] = "Marketlight empty; OKX fallback: " + str(exc)
+
+    if all((result["assets"][asset].get("long_short") or {}).get("by_exchange") for asset in ASSETS):
+        result["unavailable"].pop("long_short", None)
 
     for asset in ASSETS:
         row = result["assets"][asset]
