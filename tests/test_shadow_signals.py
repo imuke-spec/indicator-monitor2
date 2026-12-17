@@ -33,6 +33,27 @@ class ShadowSignalTests(unittest.TestCase):
             self.assertEqual(result["assets"][asset]["squeeze"]["status"], "INSUFFICIENT DATA")
             self.assertEqual(result["assets"][asset]["reversal"]["status"], "INSUFFICIENT DATA")
 
+    def test_solana_tracked_exchange_balance_delta_is_shadow_only(self):
+        data = {"coinpred_onchain": {"assets": {"SOL": {"exchange_balances": {
+            "observed_at_utc": "2026-12-12T08:59:00Z",
+            "delta_sol_since_previous_scan": 1250.5,
+            "delta_usd_since_previous_scan": 150000
+        }}}}}
+        result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
+        sol = result["assets"]["SOL"]["accumulation"]
+        self.assertEqual(sol["status"], "ON-CHAIN FLOW WATCH")
+        self.assertEqual(sol["direction"], "tracked exchange wallet balances increased")
+        self.assertTrue(any("1250.50 SOL" in x for x in sol["evidence"]))
+        self.assertFalse(result["scores_influenced"])
+
+    def test_solana_first_snapshot_is_baseline_not_a_signal(self):
+        data = {"coinpred_onchain": {"assets": {"SOL": {"exchange_balances": {
+            "observed_at_utc": "2026-12-12T08:59:00Z",
+            "delta_sol_since_previous_scan": None
+        }}}}}
+        result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
+        self.assertEqual(result["assets"]["SOL"]["accumulation"]["status"], "INSUFFICIENT DATA")
+        self.assertTrue(any("baseline" in x.lower() for x in result["assets"]["SOL"]["accumulation"]["missing"]))
     def test_stale_positioning_does_not_count_as_coverage(self):
         data = self.fixture()
         data["derivatives_fallback"]["assets"]["BTC"]["funding"]["observed_ms"] = 1
