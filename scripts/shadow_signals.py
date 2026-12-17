@@ -120,16 +120,26 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
         elif asset in ("BTC", "ETH"):
             accumulation_missing.append("Recent labeled large-transfer events")
         else:
-            accumulation_missing.append("Native Solana whale/exchange-flow feed is not covered by this provider")
+            sol_exchange = cp.get("exchange_balances") or {}
+            sol_delta = _number(sol_exchange.get("delta_sol_since_previous_scan"))
+            sol_age = _age_minutes(sol_exchange.get("observed_at_utc"), now)
+            if sol_delta is not None and sol_age is not None and sol_age <= 120:
+                label = "increased" if sol_delta > 0 else "decreased" if sol_delta < 0 else "was unchanged"
+                delta_usd = _number(sol_exchange.get("delta_usd_since_previous_scan"))
+                if delta_usd is not None:
+                    accumulation_evidence.append(f"Solana tracked Coinbase/Binance wallet balances {label} by {sol_delta:+,.2f} SOL (${delta_usd:,.0f}) since the previous scan.")
+                else:
+                    accumulation_evidence.append(f"Solana tracked Coinbase/Binance wallet balances {label} by {sol_delta:+,.2f} SOL since the previous scan.")
+            else:
+                accumulation_missing.append("Second fresh Solana exchange-wallet snapshot (first scan establishes baseline)")
         if accumulation_evidence:
             net_value = (inflow - outflow) if asset in ("BTC", "ETH") and flow_age is not None and flow_age <= 120 else None
+            sol_delta = _number((cp.get("exchange_balances") or {}).get("delta_sol_since_previous_scan")) if asset == "SOL" else None
             direction = ("exchange inflow / potential sell-side supply" if net_value is not None and net_value > 0
                          else "exchange outflow / potential accumulation" if net_value is not None and net_value < 0
+                         else "tracked exchange wallet balances increased" if asset == "SOL" and sol_delta is not None and sol_delta > 0
+                         else "tracked exchange wallet balances decreased" if asset == "SOL" and sol_delta is not None and sol_delta < 0
                          else "large-transfer activity; direction requires wallet context")
-            accumulation = _signal("ON-CHAIN FLOW WATCH", direction, accumulation_evidence,
-                                   accumulation_missing, 1, 1,
-                                   ["Exchange inflows/outflows are context, not proof of intent.",
-                                    "Large transfers between unknown wallets are not labelled accumulation."])
         else:
             accumulation = _signal("INSUFFICIENT DATA", "unavailable", [],
                                    accumulation_missing or ["Coinpred feed unavailable"], 0, 1,
