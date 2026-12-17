@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:10:16.918088+00:00",
+  "generated_at": "2026-12-17T02:45:54.858577+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -14,35 +14,35 @@
       "four_hour_risk_break": true,
       "negative_24h_momentum": true
     },
-    "spot_flow_pct": 1.4531,
-    "spot_flow_age_minutes": 190.1,
-    "price_usd": 43736.8,
-    "daily_close_usd": 44238.6
+    "spot_flow_pct": 4.1177,
+    "spot_flow_age_minutes": 165.8,
+    "price_usd": 43980.8,
+    "daily_close_usd": 43980.8
   },
   "confirmation": {
-    "state": "AMBER \u2014 RISK-OFF WATCH",
-    "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
+    "state": "RED \u2014 RISK-OFF CONFIRMED",
+    "explanation": "Two consecutive fresh scans show daily and 4-hour trend breakdown with negative momentum. Risk warning for leveraged exposure; not an automatic order.",
     "entry_streak": 0,
-    "exit_streak": 1,
-    "consecutive_scan_gap_hours": 0.12
+    "exit_streak": 2,
+    "consecutive_scan_gap_hours": 3.59
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
     "observations": 720,
     "approx_days": 719,
-    "start_close_usd": 95645.0,
-    "end_close_usd": 44238.6,
+    "start_close_usd": 94148.9,
+    "end_close_usd": 43980.8,
     "buy_and_hold": {
-      "total_return_pct": -53.75,
+      "total_return_pct": -53.29,
       "max_drawdown_pct": -65.51
     },
     "rotation_2x_proxy": {
-      "total_return_pct": -54.6,
+      "total_return_pct": -54.27,
       "max_drawdown_pct": -71.77
     },
     "switches": 66,
-    "days_at_2x": 203,
-    "leveraged_day_pct": 28.2,
+    "days_at_2x": 202,
+    "leveraged_day_pct": 28.1,
     "assumptions": {
       "leverage": "Theoretical 2x daily-reset BTC exposure; daily return = 2 \u00d7 BTC daily return, floored at -100%.",
       "entry": "Two consecutive completed daily closes above rising EMA20 with positive 7-day momentum.",
@@ -67,18 +67,18 @@
     "test_days": 519,
     "warmup_days": 200,
     "buy_and_hold": {
-      "total_return_pct": -63.09,
+      "total_return_pct": -62.65,
       "max_drawdown_pct": -65.51,
-      "annualised_return_pct": -50.39
+      "annualised_return_pct": -49.97
     },
     "rotation_2x": {
-      "total_return_pct": -70.19,
+      "total_return_pct": -70.08,
       "max_drawdown_pct": -72.3,
-      "annualised_return_pct": -57.31
+      "annualised_return_pct": -57.2
     },
     "switches": 12,
-    "days_at_2x": 45,
-    "leveraged_day_pct": 8.7,
+    "days_at_2x": 44,
+    "leveraged_day_pct": 8.5,
     "rules": {
       "entry": "Two consecutive completed daily closes where close > SMA200, EMA20 > EMA50, MACD(12,26) > signal(9), and MACD > 0.",
       "exit": "Return to 1x spot when any bullish condition fails on a completed daily close.",
@@ -128,5 +128,5 @@
     ],
     "note": "Static terms are documentation-derived. Do not infer live NAV, leverage, borrowing rate, redemption capacity or executable price from these fields. GREEN remains blocked."
   },
-  "signal_policy": "GREEN remains blocked pending full strategy and product validation. No trades are executed."
+  "signal_policy": "GREEN means the live technical entry conditions passed two consecutive fresh scans. It does not mean the strategy or Toros product is validated; show validation warnings alongside the signal. No trades are executed."
 }
