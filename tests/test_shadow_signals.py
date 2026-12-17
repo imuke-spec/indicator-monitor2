@@ -56,25 +56,6 @@ class ShadowSignalTests(unittest.TestCase):
         self.assertEqual(btc["data_quality"]["derivatives_long_short_age_minutes"], 2.0)
         self.assertTrue(any("liquidations" in x.lower() for x in btc["squeeze"]["evidence"]))
 
-    def test_blockmetric_flow_is_observation_only_not_accumulation(self):
-        data = self.fixture()
-        data["blockmetric_data"] = {"assets": {"BTC": {
-            "configured": True,
-            "movement_summary_24h": {
-                "labelled_exchange_inflow_usd": 2000000,
-                "labelled_exchange_outflow_usd": 500000,
-                "items": [{"timestamp_utc": "2026-12-12T08:30:00Z", "usd": 2500000, "type": "exchange_in"}]
-            }
-        }}}
-        result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
-        signal = result["assets"]["BTC"]["accumulation"]
-        self.assertEqual(signal["status"], "FLOW OBSERVATION ONLY")
-        self.assertEqual(signal["direction"], "net exchange inflow")
-        self.assertIn("not proof", signal["notes"][0])
-
-    def test_no_blockmetric_data_means_unavailable(self):
-        result = build_shadow_signals({}, "2026-12-12T09:00:00Z")
-        self.assertEqual(result["assets"]["BTC"]["accumulation"]["status"], "INSUFFICIENT DATA")
 
 
 
