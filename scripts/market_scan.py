@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 
 from scripts.intelligence_primitives import completed_candles, validate_candles
 from scripts.public_market_data import fetch_market_snapshots
-from scripts.coinglass_data import fetch_coinglass_snapshots
 from scripts.blockmetric_data import fetch_blockmetric_snapshots
 from scripts.marketlight_data import fetch_marketlight_snapshots
 from scripts.derivatives_fallback import fetch_derivatives_fallback
@@ -224,8 +223,8 @@ def main():
         except Exception as exc:
             errors.append({"asset": name, "error": str(exc)})
     public_market_data = fetch_market_snapshots()
-    coinglass_data = fetch_coinglass_snapshots()
     marketlight_data = fetch_marketlight_snapshots()
+    blockmetric_data = fetch_blockmetric_snapshots()
     derivatives_fallback = fetch_derivatives_fallback()
     orderbook_intelligence = fetch_orderbook_intelligence()
     payload = {
@@ -234,15 +233,14 @@ def main():
         "timeframe": "4h market scan + completed 1d accumulation signals",
         "assets": results,
         "public_market_data": public_market_data,
-        "coinglass_data": coinglass_data,
-        "blockmetric_data": fetch_blockmetric_snapshots(),
+        "blockmetric_data": blockmetric_data,
         "marketlight_data": marketlight_data,
         "derivatives_fallback": derivatives_fallback,
         "orderbook_intelligence": orderbook_intelligence,
         "shadow_signals": build_shadow_signals({
             "assets": results,
             "public_market_data": public_market_data,
-            "coinglass_data": coinglass_data,
+            "blockmetric_data": blockmetric_data,
             "marketlight_data": marketlight_data,
             "derivatives_fallback": derivatives_fallback,
         }),
