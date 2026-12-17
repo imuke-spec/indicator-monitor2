@@ -1,4 +1,5 @@
 import unittest
+import time
 from scripts.marketlight_data import fetch_marketlight_snapshots
 
 class MarketlightTests(unittest.TestCase):
@@ -11,10 +12,10 @@ class MarketlightTests(unittest.TestCase):
                 "oi":{"total":1000,"change1h":0.01,"change4h":0.02,"change24h":0.03,"asOfMs":1900,
                       "byExchange":[{"exchange":"binance","symbol":asset+"USDT","usd":1000,"change1h":0.01,"change4h":0.02,"change24h":0.03,"asOfMs":1900}]},
                 "funding":{"byExchange":[{"exchange":"binance","symbol":asset+"USDT","rate":0.0001,"intervalHours":8,"nextFundingMs":3000,"avg24h":0.0002}]}}
-        if "/long-short" in url:
+        if "/bt/api/public/long-short" in url:
             return {"updatedMs":2000,"bases":{a:{"byExchange":[{"exchange":"binance","symbol":a+"USDT","ratio":1.5,"longPct":60,"t":1900,"change24h":0.1}]} for a in ("BTC","ETH","SOL")}}
-        if "/long-short-account-ratio" in url:
-            return {"data":[{"ts":"1800000000000","ratio":"1.25"}]}
+        if "/api/v5/rubik/stat/contracts/long-short-account-ratio" in url:
+            return {"data":[{"ts":str(int(time.time()*1000)),"ratio":"1.25"}]}
         raise AssertionError(url)
 
     def test_parses_all_assets_and_derivatives_feeds(self):
@@ -37,11 +38,29 @@ class MarketlightTests(unittest.TestCase):
         self.assertIsNone(result["assets"]["ETH"]["open_interest"])
         self.assertIn("long_short",result["assets"]["ETH"]["unavailable"])
 
+    def test_okx_fallback_supplies_long_short_when_marketlight_has_no_rows(self):
+        def sparse_with_okx(url, headers=None, timeout=15):
+            if "/liquidations/summary" in url:
+                return {"bySymbol":[]}
+            if "/derivatives" in url:
+                return {"oi":{"byExchange":[]},"funding":{"byExchange":[]}}
+            if "/bt/api/public/long-short" in url:
+                return {"bases":{}}
+            if "/api/v5/rubik/stat/contracts/long-short-account-ratio" in url:
+                return {"data":[{"ts":str(int(time.time()*1000)),"ratio":"1.25"}]}
+            raise AssertionError(url)
+
+        result=fetch_marketlight_snapshots(sparse_with_okx)
+        row=result["assets"]["BTC"]["long_short"]["by_exchange"][0]
+        self.assertEqual(row["exchange"],"okx")
+        self.assertEqual(row["ratio"],1.25)
+        self.assertAlmostEqual(row["long_pct"],55.5555,places=3)
+
     def test_provider_errors_are_visible_without_breaking_other_feeds(self):
         def busy(url, headers=None, timeout=15):
             if "/derivatives" in url: return {"error":"busy","message":"retry later"}
-            if "/long-short" in url: return {"bases":{}}
-            if "/long-short-account-ratio" in url: return {"data":[{"ts":"1800000000000","ratio":"1.2"}]}
+            if "/bt/api/public/long-short" in url: return {"bases":{}}
+            if "/api/v5/rubik/stat/contracts/long-short-account-ratio" in url: return {"data":[{"ts":str(int(time.time()*1000)),"ratio":"1.2"}]}
             return {"bySymbol":[]}
         result=fetch_marketlight_snapshots(busy)
         self.assertIn("Marketlight busy",result["assets"]["BTC"]["unavailable"]["derivatives"])
