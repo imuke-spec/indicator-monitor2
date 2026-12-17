@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:57:41.588534+00:00",
+  "generated_at": "2026-12-17T09:58:20.974662+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
@@ -161,13 +161,13 @@
     }
   ],
   "public_market_data": {
-    "generated_at_utc": "2026-12-17T09:57:35.005000+00:00",
+    "generated_at_utc": "2026-12-17T09:58:12.001000+00:00",
     "source": "Binance public Spot and USD-M Futures REST market data",
     "assets": {
       "BTC": {
         "asset": "BTC",
         "symbol": "BTCUSDT",
-        "generated_at_utc": "2026-12-17T09:57:33.143000+00:00",
+        "generated_at_utc": "2026-12-17T09:58:10.151000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 8.3573
         },
@@ -176,7 +176,7 @@
             "value": 8.3573,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-17T07:59:59.999000+00:00",
-            "age_seconds": 7053.1,
+            "age_seconds": 7090.2,
             "stale": false,
             "units": "% of base volume"
           }
@@ -196,7 +196,7 @@
       "ETH": {
         "asset": "ETH",
         "symbol": "ETHUSDT",
-        "generated_at_utc": "2026-12-17T09:57:33.759000+00:00",
+        "generated_at_utc": "2026-12-17T09:58:10.857000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 1.0087
         },
@@ -205,7 +205,7 @@
             "value": 1.0087,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-17T07:59:59.999000+00:00",
-            "age_seconds": 7053.8,
+            "age_seconds": 7090.9,
             "stale": false,
             "units": "% of base volume"
           }
@@ -225,7 +225,7 @@
       "SOL": {
         "asset": "SOL",
         "symbol": "SOLUSDT",
-        "generated_at_utc": "2026-12-17T09:57:34.389000+00:00",
+        "generated_at_utc": "2026-12-17T09:58:11.429000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 7.3968
         },
@@ -234,7 +234,7 @@
             "value": 7.3968,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-17T07:59:59.999000+00:00",
-            "age_seconds": 7054.4,
+            "age_seconds": 7091.4,
             "stale": false,
             "units": "% of base volume"
           }
@@ -819,7 +819,7 @@
   },
   "derivatives_fallback": {
     "provider": "Public perpetual venues (OKX, Hyperliquid, Bybit)",
-    "generated_at_utc": "2026-12-17T09:57:36.388999+00:00",
+    "generated_at_utc": "2026-12-17T09:58:15.168342+00:00",
     "read_only": true,
     "venue_order": [
       "OKX",
@@ -831,14 +831,14 @@
         "asset": "BTC",
         "funding": {
           "venue": "OKX",
-          "rate_pct": 0.00966059788168,
+          "rate_pct": 0.00970612789192,
           "interval_hours": 8.0,
-          "observed_ms": 1797501449610.0
+          "observed_ms": 1797501488588.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 1447070312.3182442,
-          "observed_ms": 1797501456679.0
+          "usd": 1447624279.150744,
+          "observed_ms": 1797501495444.0
         },
         "unavailable": {}
       },
@@ -846,14 +846,14 @@
         "asset": "ETH",
         "funding": {
           "venue": "OKX",
-          "rate_pct": 0.00628912056588,
+          "rate_pct": 0.006338008624250001,
           "interval_hours": 8.0,
-          "observed_ms": 1797501449655.0
+          "observed_ms": 1797501488634.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 996440055.6129007,
-          "observed_ms": 1797501457382.0
+          "usd": 996808042.6486808,
+          "observed_ms": 1797501496048.0
         },
         "unavailable": {}
       },
@@ -861,14 +861,14 @@
         "asset": "SOL",
         "funding": {
           "venue": "OKX",
-          "rate_pct": 0.00941215892982,
+          "rate_pct": 0.00943150930454,
           "interval_hours": 8.0,
-          "observed_ms": 1797501449717.0
+          "observed_ms": 1797501488657.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 158730696.2020001,
-          "observed_ms": 1797501457757.0
+          "usd": 158808836.45440012,
+          "observed_ms": 1797501496397.0
         },
         "unavailable": {}
       }
@@ -880,38 +880,38 @@
     ]
   },
   "orderbook_intelligence": {
-    "generated_at": "2026-12-17T09:57:37.846400+00:00",
+    "generated_at": "2026-12-17T09:58:16.516791+00:00",
     "source": "Public exchange REST order-book snapshots",
     "mode": "shadow_only",
     "assets": {
       "BTC": {
         "asset": "BTC",
-        "generated_at": "2026-12-17T09:57:37.846400+00:00",
+        "generated_at": "2026-12-17T09:58:16.516791+00:00",
         "coverage": "3/5 order-book endpoints",
-        "cross_venue_depth_imbalance": 0.0463,
+        "cross_venue_depth_imbalance": 0.038,
         "cross_venue_bias": "BALANCED",
         "observations": {
           "okx_spot": {
             "provider": "okx",
             "market_type": "spot",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 44942.55,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 44976.25,
             "spread_bps": 0.022,
-            "bid_depth_1pct_usd": 4422207.67,
-            "ask_depth_1pct_usd": 4985768.04,
-            "depth_imbalance": -0.0599,
+            "bid_depth_1pct_usd": 3538295.64,
+            "ask_depth_1pct_usd": 5170564.75,
+            "depth_imbalance": -0.1874,
             "largest_bid_wall_2pct": {
-              "price": 44847.0,
-              "size": 20.97466377,
-              "notional_usd": 940650.75,
-              "distance_from_mid_pct": -0.2126,
+              "price": 44887.1,
+              "size": 9.72565601,
+              "notional_usd": 436556.49,
+              "distance_from_mid_pct": -0.1982,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 45095.0,
-              "size": 21.33990585,
-              "notional_usd": 962323.05,
-              "distance_from_mid_pct": 0.3392,
+              "price": 45067.4,
+              "size": 21.53418223,
+              "notional_usd": 970489.6,
+              "distance_from_mid_pct": 0.2027,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -919,24 +919,24 @@
           "okx_swap": {
             "provider": "okx",
             "market_type": "swap",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 44924.75,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 44962.35,
             "spread_bps": 0.022,
-            "bid_depth_1pct_usd": 636635758.56,
-            "ask_depth_1pct_usd": 660417263.29,
-            "depth_imbalance": -0.0183,
+            "bid_depth_1pct_usd": 599792681.34,
+            "ask_depth_1pct_usd": 606935062.96,
+            "depth_imbalance": -0.0059,
             "largest_bid_wall_2pct": {
-              "price": 44924.7,
-              "size": 2048.49,
-              "notional_usd": 92027798.7,
-              "distance_from_mid_pct": -0.0001,
+              "price": 44946.7,
+              "size": 801.75,
+              "notional_usd": 36036016.72,
+              "distance_from_mid_pct": -0.0348,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 44964.8,
-              "size": 710.33,
-              "notional_usd": 31939846.38,
-              "distance_from_mid_pct": 0.0891,
+              "price": 45000.0,
+              "size": 1252.19,
+              "notional_usd": 56348550.0,
+              "distance_from_mid_pct": 0.0837,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -944,24 +944,24 @@
           "coinbase_spot": {
             "provider": "coinbase",
             "market_type": "spot",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 44884.675,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 44919.275,
             "spread_bps": 0.002,
-            "bid_depth_1pct_usd": 13684941.81,
-            "ask_depth_1pct_usd": 8803493.68,
-            "depth_imbalance": 0.2171,
+            "bid_depth_1pct_usd": 16719275.44,
+            "ask_depth_1pct_usd": 8857676.89,
+            "depth_imbalance": 0.3074,
             "largest_bid_wall_2pct": {
-              "price": 44500.0,
-              "size": 51.86360024,
-              "notional_usd": 2307930.21,
-              "distance_from_mid_pct": -0.857,
+              "price": 44531.08,
+              "size": 52.028838,
+              "notional_usd": 2316900.35,
+              "distance_from_mid_pct": -0.8642,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 45268.63,
-              "size": 40.397101,
-              "notional_usd": 1828721.42,
-              "distance_from_mid_pct": 0.8554,
+              "price": 45280.22,
+              "size": 39.982227,
+              "notional_usd": 1810404.03,
+              "distance_from_mid_pct": 0.8035,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -980,32 +980,32 @@
       },
       "ETH": {
         "asset": "ETH",
-        "generated_at": "2026-12-17T09:57:37.846400+00:00",
+        "generated_at": "2026-12-17T09:58:16.516791+00:00",
         "coverage": "3/5 order-book endpoints",
-        "cross_venue_depth_imbalance": 0.1484,
+        "cross_venue_depth_imbalance": 0.1117,
         "cross_venue_bias": "BID_HEAVY",
         "observations": {
           "okx_spot": {
             "provider": "okx",
             "market_type": "spot",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 1406.955,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 1407.595,
             "spread_bps": 0.071,
-            "bid_depth_1pct_usd": 2469740.32,
-            "ask_depth_1pct_usd": 3018256.08,
-            "depth_imbalance": -0.0999,
+            "bid_depth_1pct_usd": 2554475.94,
+            "ask_depth_1pct_usd": 3407245.85,
+            "depth_imbalance": -0.143,
             "largest_bid_wall_2pct": {
               "price": 1404.24,
               "size": 296.862,
               "notional_usd": 416865.49,
-              "distance_from_mid_pct": -0.193,
+              "distance_from_mid_pct": -0.2383,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 1409.5,
-              "size": 303.5729,
-              "notional_usd": 427886.0,
-              "distance_from_mid_pct": 0.1809,
+              "price": 1410.66,
+              "size": 303.4244,
+              "notional_usd": 428028.66,
+              "distance_from_mid_pct": 0.2177,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1013,24 +1013,24 @@
           "okx_swap": {
             "provider": "okx",
             "market_type": "swap",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 1406.425,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 1406.995,
             "spread_bps": 0.071,
-            "bid_depth_1pct_usd": 180695200.05,
-            "ask_depth_1pct_usd": 160074445.95,
-            "depth_imbalance": 0.0605,
+            "bid_depth_1pct_usd": 169978372.35,
+            "ask_depth_1pct_usd": 163941354.16,
+            "depth_imbalance": 0.0181,
             "largest_bid_wall_2pct": {
-              "price": 1402.89,
-              "size": 11800.83,
-              "notional_usd": 16555266.4,
-              "distance_from_mid_pct": -0.2513,
+              "price": 1404.86,
+              "size": 8970.59,
+              "notional_usd": 12602423.07,
+              "distance_from_mid_pct": -0.1517,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 1408.66,
-              "size": 7648.92,
-              "notional_usd": 10774727.65,
-              "distance_from_mid_pct": 0.1589,
+              "price": 1410.73,
+              "size": 10822.33,
+              "notional_usd": 15267385.6,
+              "distance_from_mid_pct": 0.2655,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1038,24 +1038,24 @@
           "coinbase_spot": {
             "provider": "coinbase",
             "market_type": "spot",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 1405.265,
-            "spread_bps": 1.21,
-            "bid_depth_1pct_usd": 7424420.97,
-            "ask_depth_1pct_usd": 2578443.35,
-            "depth_imbalance": 0.4845,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 1406.035,
+            "spread_bps": 0.213,
+            "bid_depth_1pct_usd": 7465059.76,
+            "ask_depth_1pct_usd": 2761783.0,
+            "depth_imbalance": 0.4599,
             "largest_bid_wall_2pct": {
               "price": 1393.36,
               "size": 771.023429,
               "notional_usd": 1074313.21,
-              "distance_from_mid_pct": -0.8472,
+              "distance_from_mid_pct": -0.9015,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
-              "price": 1410.75,
-              "size": 107.22442648,
-              "notional_usd": 151266.86,
-              "distance_from_mid_pct": 0.3903,
+              "price": 1409.04,
+              "size": 104.50484056,
+              "notional_usd": 147251.5,
+              "distance_from_mid_pct": 0.2137,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1074,32 +1074,32 @@
       },
       "SOL": {
         "asset": "SOL",
-        "generated_at": "2026-12-17T09:57:37.846400+00:00",
+        "generated_at": "2026-12-17T09:58:16.516791+00:00",
         "coverage": "3/5 order-book endpoints",
-        "cross_venue_depth_imbalance": 0.1894,
+        "cross_venue_depth_imbalance": 0.2358,
         "cross_venue_bias": "BID_HEAVY",
         "observations": {
           "okx_spot": {
             "provider": "okx",
             "market_type": "spot",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 56.335,
-            "spread_bps": 1.775,
-            "bid_depth_1pct_usd": 1811123.3,
-            "ask_depth_1pct_usd": 1122030.24,
-            "depth_imbalance": 0.2349,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 56.355,
+            "spread_bps": 1.774,
+            "bid_depth_1pct_usd": 2005721.97,
+            "ask_depth_1pct_usd": 975706.97,
+            "depth_imbalance": 0.3455,
             "largest_bid_wall_2pct": {
               "price": 55.95,
               "size": 5705.701061,
               "notional_usd": 319233.97,
-              "distance_from_mid_pct": -0.6834,
+              "distance_from_mid_pct": -0.7187,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
               "price": 56.52,
               "size": 2791.831075,
               "notional_usd": 157794.29,
-              "distance_from_mid_pct": 0.3284,
+              "distance_from_mid_pct": 0.2928,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1107,24 +1107,24 @@
           "okx_swap": {
             "provider": "okx",
             "market_type": "swap",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 56.315,
-            "spread_bps": 1.776,
-            "bid_depth_1pct_usd": 7794406.26,
-            "ask_depth_1pct_usd": 7585655.18,
-            "depth_imbalance": 0.0136,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 56.325,
+            "spread_bps": 1.775,
+            "bid_depth_1pct_usd": 8180686.88,
+            "ask_depth_1pct_usd": 7217621.66,
+            "depth_imbalance": 0.0625,
             "largest_bid_wall_2pct": {
               "price": 55.84,
               "size": 27692.17,
               "notional_usd": 1546330.77,
-              "distance_from_mid_pct": -0.8435,
+              "distance_from_mid_pct": -0.8611,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
               "price": 56.79,
               "size": 27037.47,
               "notional_usd": 1535457.92,
-              "distance_from_mid_pct": 0.8435,
+              "distance_from_mid_pct": 0.8256,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1132,24 +1132,24 @@
           "coinbase_spot": {
             "provider": "coinbase",
             "market_type": "spot",
-            "observed_at": "2026-12-17T09:57:37.846400+00:00",
-            "mid_price": 56.265,
-            "spread_bps": 1.777,
-            "bid_depth_1pct_usd": 4331256.79,
-            "ask_depth_1pct_usd": 2233058.63,
-            "depth_imbalance": 0.3196,
+            "observed_at": "2026-12-17T09:58:16.516791+00:00",
+            "mid_price": 56.29,
+            "spread_bps": 3.553,
+            "bid_depth_1pct_usd": 4094836.73,
+            "ask_depth_1pct_usd": 2207775.35,
+            "depth_imbalance": 0.2994,
             "largest_bid_wall_2pct": {
               "price": 55.98,
               "size": 8743.69842229,
               "notional_usd": 489472.24,
-              "distance_from_mid_pct": -0.5065,
+              "distance_from_mid_pct": -0.5507,
               "side": "bid"
             },
             "largest_ask_wall_2pct": {
               "price": 57.33,
               "size": 4382.42940559,
               "notional_usd": 251244.68,
-              "distance_from_mid_pct": 1.8928,
+              "distance_from_mid_pct": 1.8476,
               "side": "ask"
             },
             "interpretation": "Snapshot of resting orders only; walls can be cancelled and are not executed trades."
@@ -1169,7 +1169,7 @@
     }
   },
   "shadow_signals": {
-    "generated_at_utc": "2026-12-17T09:57:41.588552+00:00",
+    "generated_at_utc": "2026-12-17T09:58:20.974666+00:00",
     "mode": "shadow_only",
     "scores_influenced": false,
     "assets": {
@@ -1227,8 +1227,8 @@
           "derivatives_open_interest_venue": "OKX",
           "derivatives_funding_age_minutes": 0.2,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": 0.3,
-          "spot_taker_age_minutes": 117.6,
+          "liquidations_age_minutes": 0.9,
+          "spot_taker_age_minutes": 118.2,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
           "marketlight_available": true
@@ -1288,8 +1288,8 @@
           "derivatives_open_interest_venue": "OKX",
           "derivatives_funding_age_minutes": 0.2,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": 0.3,
-          "spot_taker_age_minutes": 117.6,
+          "liquidations_age_minutes": 0.9,
+          "spot_taker_age_minutes": 118.2,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
           "marketlight_available": true
@@ -1347,8 +1347,8 @@
           "derivatives_open_interest_venue": "OKX",
           "derivatives_funding_age_minutes": 0.2,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": 0.3,
-          "spot_taker_age_minutes": 117.6,
+          "liquidations_age_minutes": 0.9,
+          "spot_taker_age_minutes": 118.2,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
           "marketlight_available": true
@@ -1359,7 +1359,7 @@
   },
   "coinpred_onchain": {
     "provider": "Coinpred public on-chain API",
-    "generated_at_utc": "2026-12-17T09:57:39.544355+00:00",
+    "generated_at_utc": "2026-12-17T09:58:18.536063+00:00",
     "available": true,
     "assets": {
       "BTC": {
@@ -4047,7 +4047,7 @@
           ],
           "family": "BTC",
           "exchange": null,
-          "generated_at": "2026-12-17T09:57:41.212Z",
+          "generated_at": "2026-12-17T09:58:20.144Z",
           "source": "Coinpred on-chain monitor (labeled exchange wallets)"
         },
         "coverage": 1
@@ -7998,10 +7998,10 @@
           "series": [
             {
               "t": 1797411600,
-              "v": 6786631.819494706,
-              "inflow": 6786631.819494706,
+              "v": 4511660.939494706,
+              "inflow": 4511660.939494706,
               "outflow": 0,
-              "n": 2
+              "n": 1
             },
             {
               "t": 1797415200,
@@ -8174,7 +8174,7 @@
           ],
           "family": "ETH",
           "exchange": null,
-          "generated_at": "2026-12-17T09:57:41.473Z",
+          "generated_at": "2026-12-17T09:58:20.734Z",
           "source": "Coinpred on-chain monitor (labeled exchange wallets)"
         },
         "coverage": 1
@@ -8182,7 +8182,29 @@
       "SOL": {
         "events": [],
         "flow": null,
-        "coverage": 0
+        "coverage": 1,
+        "exchange_balances": {
+          "provider": "Solana public RPC (PublicNode)",
+          "observed_at_utc": "2026-12-17T09:58:20.974595+00:00",
+          "accounts": [
+            {
+              "label": "Coinbase",
+              "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+              "balance_sol": 9000003.43702498
+            },
+            {
+              "label": "Binance",
+              "address": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+              "balance_sol": 67.295815847
+            }
+          ],
+          "total_sol": 9000070.732840829,
+          "delta_sol_since_previous_scan": null,
+          "delta_usd_since_previous_scan": null,
+          "previous_observed_at_utc": null,
+          "wallet_count": 2,
+          "coverage_note": "Two community-labelled exchange wallets only; not total Solana exchange reserves or network-wide flows."
+        }
       }
     },
     "errors": [],
@@ -8190,7 +8212,7 @@
       "feed": "https://coinpred.com/api/v1/onchain/feed",
       "flows": "https://coinpred.com/api/v1/onchain/flows"
     },
-    "feed_generated_at": "2026-12-17T09:57:39.752Z"
+    "feed_generated_at": "2026-12-17T09:58:19.054Z"
   },
   "errors": [],
   "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
