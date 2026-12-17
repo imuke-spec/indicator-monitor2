@@ -226,7 +226,14 @@ def main():
     marketlight_data = fetch_marketlight_snapshots()
     derivatives_fallback = fetch_derivatives_fallback()
     orderbook_intelligence = fetch_orderbook_intelligence()
-    coinpred_onchain = fetch_coinpred_onchain()
+    previous_scan = {}
+    try:
+        with open("data/scan.json", "r", encoding="utf-8") as previous_file:
+            previous_scan = json.load(previous_file)
+    except (OSError, json.JSONDecodeError):
+        previous_scan = {}
+    sol_row = next((row for row in results if row.get("asset") == "SOL"), {})
+    coinpred_onchain = fetch_coinpred_onchain(previous_scan, sol_row.get("price_usd"))
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "Kraken public 4-hour OHLC candles",
