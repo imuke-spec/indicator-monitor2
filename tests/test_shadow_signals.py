@@ -46,6 +46,18 @@ class ShadowSignalTests(unittest.TestCase):
         self.assertTrue(any("1,250.50 SOL" in x for x in sol["evidence"]))
         self.assertFalse(result["scores_influenced"])
 
+    def test_solana_unchanged_balances_do_not_create_flow_watch(self):
+        data = {"coinpred_onchain": {"assets": {"SOL": {"exchange_balances": {
+            "observed_at_utc": "2026-12-12T08:59:00Z",
+            "delta_sol_since_previous_scan": 0,
+            "delta_usd_since_previous_scan": 0
+        }}}}}
+        result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
+        sol = result["assets"]["SOL"]["accumulation"]
+        self.assertEqual(sol["status"], "NO MATERIAL CHANGE")
+        self.assertEqual(sol["direction"], "no net change in tracked wallet balances")
+        self.assertFalse(result["scores_influenced"])
+
     def test_solana_first_snapshot_is_baseline_not_a_signal(self):
         data = {"coinpred_onchain": {"assets": {"SOL": {"exchange_balances": {
             "observed_at_utc": "2026-12-12T08:59:00Z",
