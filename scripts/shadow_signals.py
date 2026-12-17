@@ -69,6 +69,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
     fallback = scan.get("derivatives_fallback") or {}
     public = scan.get("public_market_data") or {}
     marketlight = scan.get("marketlight_data") or {}
+    coinpred = scan.get("coinpred_onchain") or {}
     assets = {row.get("asset"): row for row in scan.get("assets", []) if isinstance(row, dict)}
     output = {"generated_at_utc": now.isoformat(), "mode": "shadow_only",
               "scores_influenced": False, "assets": {},
@@ -81,10 +82,58 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
         ml = (marketlight.get("assets") or {}).get(asset, {})
         observations = pub.get("observations") or {}
 
-        # Whale/on-chain activity is manual research only; it never affects automated scores.
-        accumulation = _signal("MANUAL RESEARCH ONLY", "unavailable", [],
-            ["No automated whale-flow provider is configured; use the external public dashboards in the UI"],
-            0, 1, ["External dashboard observations are not imported and cannot change the BTC rotation signal."])
+        # Coinpred is a keyless public on-chain fallback. Its documented feed covers
+        # BTC/ETH chains; it does not provide native Solana chain whale-flow coverage.
+        cp = (coinpred.get("assets") or {}).get(asset, {})
+        cp_events = cp.get("events") if isinstance(cp.get("events"), list) else []
+        cp_flow = cp.get("flow") if isinstance(cp.get("flow"), dict) else None
+        flow_series = (cp_flow or {}).get("series") or []
+        flow_rows = [x for x in flow_series if isinstance(x, dict) and _number(x.get("v")) is not None]
+        latest_flow = max(flow_rows, key=lambda x: _number(x.get("t")) or 0) if flow_rows else None
+        flow_age = _age_minutes(latest_flow.get("t"), now) if latest_flow else None
+        recent_events = []
+        for event in cp_events:
+            if not isinstance(event, dict):
+                continue
+            event_age = _age_minutes(event.get("ts"), now)
+            if event_age is not None and event_age <= 24 * 60:
+                recent_events.append(event)
+        accumulation_evidence, accumulation_missing = [], []
+        if asset in ("BTC", "ETH") and flow_age is not None and flow_age <= 120:
+            inflow = sum(_number(x.get("inflow")) or 0 for x in flow_rows
+                         if (_age_minutes(x.get("t"), now) or 999999) <= 24 * 60)
+            outflow = sum(_number(x.get("outflow")) or 0 for x in flow_rows
+                          if (_age_minutes(x.get("t"), now) or 999999) <= 24 * 60)
+            net = inflow - outflow
+            accumulation_evidence.append(
+                f"Coinpred labeled exchange-wallet 24h flows: inflows ${inflow:,.0f}, "
+                f"outflows ${outflow:,.0f}, net ${net:,.0f} "
+                f"({'into' if net > 0 else 'out of' if net < 0 else 'no net direction'} exchanges).")
+        else:
+            accumulation_missing.append("Fresh labeled exchange netflow (Coinpred currently covers BTC/ETH only)")
+        if asset in ("BTC", "ETH") and recent_events:
+            exchange_in = sum(1 for x in recent_events if str(x.get("kind", "")).lower() == "exchange_in")
+            exchange_out = sum(1 for x in recent_events if str(x.get("kind", "")).lower() == "exchange_out")
+            whales = sum(1 for x in recent_events if str(x.get("kind", "")).lower() == "whale")
+            accumulation_evidence.append(
+                f"Coinpred 24h event feed: {exchange_in} exchange deposits, {exchange_out} withdrawals, {whales} large whale-transfer events.")
+        elif asset in ("BTC", "ETH"):
+            accumulation_missing.append("Recent labeled large-transfer events")
+        else:
+            accumulation_missing.append("Native Solana whale/exchange-flow feed is not covered by this provider")
+        if accumulation_evidence:
+            net_value = (inflow - outflow) if asset in ("BTC", "ETH") and flow_age is not None and flow_age <= 120 else None
+            direction = ("exchange inflow / potential sell-side supply" if net_value is not None and net_value > 0
+                         else "exchange outflow / potential accumulation" if net_value is not None and net_value < 0
+                         else "large-transfer activity; direction requires wallet context")
+            accumulation = _signal("ON-CHAIN FLOW WATCH", direction, accumulation_evidence,
+                                   accumulation_missing, 1, 1,
+                                   ["Exchange inflows/outflows are context, not proof of intent.",
+                                    "Large transfers between unknown wallets are not labelled accumulation."])
+        else:
+            accumulation = _signal("INSUFFICIENT DATA", "unavailable", [],
+                                   accumulation_missing or ["Coinpred feed unavailable"], 0, 1,
+                                   ["Automated provider configured; waiting for fresh supported-asset observations."])
 
         # Funding: prefer the selected public venue fallback, then freshest
         # Marketlight venue observation. Rate is normalized to decimal units.
