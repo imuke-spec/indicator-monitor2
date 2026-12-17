@@ -47,12 +47,6 @@ def _solana_exchange_snapshot(previous_scan: dict | None = None, sol_price_usd: 
         "previous_observed_at_utc": previous.get("observed_at_utc"),
         "wallet_count": len(accounts),
         "coverage_note": "Two community-labelled exchange wallets only; not total Solana exchange reserves or network-wide flows."}
-    try:
-        result["assets"]["SOL"]["exchange_balances"] = _solana_exchange_snapshot(previous_scan, sol_price_usd)
-        result["assets"]["SOL"]["coverage"] = 1
-        result["available"] = True
-    except Exception as exc:
-        result["errors"].append("SOL exchange balance snapshot: " + str(exc))
     return result
 
 def _get(path: str, params: dict | None = None) -> dict:
@@ -113,4 +107,10 @@ def fetch_coinpred_onchain(previous_scan: dict | None = None, sol_price_usd: flo
             result["available"] = True
         except Exception as exc:
             result["errors"].append(f"{asset} flows: {exc}")
+    try:
+        result["assets"]["SOL"]["exchange_balances"] = _solana_exchange_snapshot(previous_scan, sol_price_usd)
+        result["assets"]["SOL"]["coverage"] = 1
+        result["available"] = True
+    except Exception as exc:
+        result["errors"].append("SOL exchange balance snapshot: " + str(exc))
     return result
