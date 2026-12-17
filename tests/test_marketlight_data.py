@@ -13,6 +13,8 @@ class MarketlightTests(unittest.TestCase):
                 "funding":{"byExchange":[{"exchange":"binance","symbol":asset+"USDT","rate":0.0001,"intervalHours":8,"nextFundingMs":3000,"avg24h":0.0002}]}}
         if "/long-short" in url:
             return {"updatedMs":2000,"bases":{a:{"byExchange":[{"exchange":"binance","symbol":a+"USDT","ratio":1.5,"longPct":60,"t":1900,"change24h":0.1}]} for a in ("BTC","ETH","SOL")}}
+        if "/long-short-account-ratio" in url:
+            return {"data":[{"ts":"1800000000000","ratio":"1.25"}]}
         raise AssertionError(url)
 
     def test_parses_all_assets_and_derivatives_feeds(self):
@@ -28,6 +30,7 @@ class MarketlightTests(unittest.TestCase):
         def sparse(url, headers=None, timeout=15):
             if "/liquidations/summary" in url: return {"bySymbol":[{"symbol":"BTCUSDT","long":1,"short":2}]}
             if "/derivatives" in url: return {"oi":{"byExchange":[]},"funding":{"byExchange":[]}}
+            if "/long-short-account-ratio" in url: return {"data":[]}
             return {"bases":{"BTC":{"byExchange":[]},"ETH":{"byExchange":[]},"SOL":{"byExchange":[]}}}
         result=fetch_marketlight_snapshots(sparse)
         self.assertFalse(result["assets"]["ETH"]["available"])
@@ -38,6 +41,7 @@ class MarketlightTests(unittest.TestCase):
         def busy(url, headers=None, timeout=15):
             if "/derivatives" in url: return {"error":"busy","message":"retry later"}
             if "/long-short" in url: return {"bases":{}}
+            if "/long-short-account-ratio" in url: return {"data":[{"ts":"1800000000000","ratio":"1.2"}]}
             return {"bySymbol":[]}
         result=fetch_marketlight_snapshots(busy)
         self.assertIn("Marketlight busy",result["assets"]["BTC"]["unavailable"]["derivatives"])
