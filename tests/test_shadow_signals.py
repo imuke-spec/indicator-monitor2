@@ -41,6 +41,35 @@ class ShadowSignalTests(unittest.TestCase):
         result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
         self.assertEqual(result["assets"]["BTC"]["squeeze"]["status"], "INSUFFICIENT DATA")
 
+    def test_marketlight_liquidations_and_funding_are_used(self):
+        data = self.fixture()
+        data["marketlight_data"] = {"liquidations_window": {"to_ms": 1797066000000},
+            "assets": {"BTC": {
+                "available": True,
+                "liquidations_4h": {"long_usd": 1000, "short_usd": 2000, "to_ms": 1797066000000},
+                "funding": {"by_exchange": [{"exchange": "Binance", "rate": 0.0001, "rate_ms": 1797065880000}]},
+                "long_short": {"by_exchange": [{"exchange": "Binance", "ratio": 2.2, "timestamp_ms": 1797065880000}]},
+                "open_interest": {"total_usd": 1000000, "as_of_ms": 1797065880000}
+            }}}
+        result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
+        btc = result["assets"]["BTC"]
+        self.assertEqual(btc["squeeze"]["status"], "POSITIONING WATCH")
+        self.assertEqual(btc["data_quality"]["derivatives_long_short_age_minutes"], 2.0)
+        self.assertTrue(any("liquidations" in x.lower() for x in btc["squeeze"]["evidence"]))
+
+    def test_coinglass_balance_schema_is_read_without_claiming_accumulation(self):
+        data = self.fixture()
+        data["coinglass_data"]["assets"]["BTC"]["observations"] = {
+            "exchange_balance_change_1d": {
+                "net_change_coins": -12.5,
+                "retrieved_at_utc": "2026-12-12T08:30:00Z"
+            }
+        }
+        result = build_shadow_signals(data, "2026-12-12T09:00:00Z")
+        signal = result["assets"]["BTC"]["accumulation"]
+        self.assertEqual(signal["status"], "OBSERVATION ONLY")
+        self.assertIn("not proof", signal["notes"][0])
+
 
 if __name__ == "__main__":
     unittest.main()
