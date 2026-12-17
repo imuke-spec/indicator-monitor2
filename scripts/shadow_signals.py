@@ -2,7 +2,7 @@
 
 Missing/stale inputs stay unavailable. Marketlight provides public aggregate
 liquidations, exchange-level funding/OI and optional account long/short ratios.
-CoinGlass exchange balances are retrieval-timestamped, not source-timestamped.
+Blockmetric large movements are sampled provider-labelled observations, not a complete chain ledger.
 """
 from __future__ import annotations
 from datetime import datetime, timezone
@@ -66,7 +66,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
         now = datetime.now(timezone.utc)
     fallback = scan.get("derivatives_fallback") or {}
     public = scan.get("public_market_data") or {}
-    glass = scan.get("coinglass_data") or {}
+    blockmetric = scan.get("blockmetric_data") or {}
     marketlight = scan.get("marketlight_data") or {}
     assets = {row.get("asset"): row for row in scan.get("assets", []) if isinstance(row, dict)}
     output = {"generated_at_utc": now.isoformat(), "mode": "shadow_only",
@@ -77,26 +77,33 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
         tech = assets.get(asset, {})
         deriv = (fallback.get("assets") or {}).get(asset, {})
         pub = (public.get("assets") or {}).get(asset, {})
-        cg = (glass.get("assets") or {}).get(asset, {})
+        bm = (blockmetric.get("assets") or {}).get(asset, {})
         ml = (marketlight.get("assets") or {}).get(asset, {})
         observations = pub.get("observations") or {}
 
-        # Exchange-balance observations have retrieval time, not a source timestamp.
-        # Keep them explicitly observational; never call them whale accumulation.
-        flow = (cg.get("observations") or {}).get("exchange_balance_change_1d") or {}
-        flow_value = _number(flow.get("net_change_coins"))
-        flow_age = _age_minutes(flow.get("retrieved_at_utc"), now)
-        if flow_value is None:
-            # Backward compatibility with the earlier normalized shape.
-            flow_value = _number(flow.get("value"))
-            flow_age = _age_minutes(flow.get("observed_at_utc"), now)
-        if flow_value is not None and flow_age is not None and flow_age <= 180:
-            accumulation = _signal("OBSERVATION ONLY", "unclassified",
-                [f"Provider-labelled exchange balances changed by {flow_value:+.4f} {asset} (retrieval age {flow_age:.0f}m); source refresh time is not supplied."],
-                [], 1, 1, ["Exchange balance change is not proof of accumulation, net buying or exchange-wide flows; no source observation timestamp is supplied."])
+        # Blockmetric large movements are sampled flow observations, not proof of whale accumulation.
+        movement = bm.get("movement_summary_24h") or {}
+        movement_items = movement.get("items") or []
+        valid_movements = []
+        for item in movement_items:
+            if not isinstance(item, dict):
+                continue
+            age = _age_minutes(item.get("timestamp_utc"), now)
+            amount = _number(item.get("usd"))
+            if age is not None and age <= 180 and amount is not None and amount > 0:
+                valid_movements.append((item, age, amount))
+        inflow = _number(movement.get("labelled_exchange_inflow_usd"))
+        outflow = _number(movement.get("labelled_exchange_outflow_usd"))
+        if valid_movements and inflow is not None and outflow is not None:
+            net_flow = inflow - outflow
+            flow_direction = "net exchange inflow" if net_flow > 0 else "net exchange outflow" if net_flow < 0 else "balanced"
+            accumulation = _signal("FLOW OBSERVATION ONLY", flow_direction,
+                [f"Blockmetric sampled large movements: {len(valid_movements)} fresh labelled observations; exchange inflow \${inflow:,.0f}, outflow \${outflow:,.0f}, net \${net_flow:+,.0f} over the provider's 24h window."],
+                [], 1, 1, ["Exchange flow is not proof of whale accumulation, buying or selling intent. The movement feed is sampled, provider-labelled and incomplete."])
         else:
             accumulation = _signal("UNAVAILABLE", "unavailable", [],
-                ["Fresh provider-labelled exchange-balance observation"], 0, 1)
+                ["Fresh Blockmetric large-movement observations and labelled exchange-flow totals"],
+                0, 1, ["No CoinGlass data is used. Blockmetric requires an API key and confirmed public-display permission."])
 
         # Funding: prefer the selected public venue fallback, then freshest
         # Marketlight venue observation. Rate is normalized to decimal units.
@@ -190,7 +197,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
                 "derivatives_fallback_available": bool(funding is not None or oi.get("usd") is not None),
                 "spot_taker_available": taker is not None,
                 "marketlight_available": bool(ml.get("available")),
-                "coinglass_configured": bool(cg.get("configured")),
+                "blockmetric_configured": bool(bm.get("configured")),
             },
         }
     return output
