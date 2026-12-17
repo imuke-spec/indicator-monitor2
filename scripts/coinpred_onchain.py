@@ -7,6 +7,54 @@ from datetime import datetime, timezone
 
 BASE = "https://coinpred.com/api/v1/onchain"
 
+SOLANA_RPC = "https://solana-rpc.publicnode.com"
+# Community-labelled exchange hot wallets: a small sample, not total reserves.
+SOLANA_EXCHANGE_WALLETS = {
+    "Coinbase": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+    "Binance": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9",
+}
+
+def _solana_exchange_snapshot(previous_scan: dict | None = None, sol_price_usd: float | None = None) -> dict:
+    addresses = list(SOLANA_EXCHANGE_WALLETS.values())
+    body = {"jsonrpc": "2.0", "id": 1, "method": "getMultipleAccounts",
+            "params": [addresses, {"encoding": "base64", "commitment": "confirmed"}]}
+    req = urllib.request.Request(SOLANA_RPC, data=json.dumps(body).encode(),
+        headers={"User-Agent": "indicator-monitor2/1.0", "Content-Type": "application/json",
+                 "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=25) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("error"):
+        raise RuntimeError(str(payload["error"]))
+    values = (payload.get("result") or {}).get("value")
+    if not isinstance(values, list) or len(values) != len(addresses):
+        raise RuntimeError("Solana RPC returned an incomplete account snapshot")
+    accounts = []
+    for (label, address), account in zip(SOLANA_EXCHANGE_WALLETS.items(), values):
+        if not isinstance(account, dict) or not isinstance(account.get("lamports"), int):
+            raise RuntimeError(f"Solana RPC did not return a balance for labelled {label} wallet")
+        accounts.append({"label": label, "address": address,
+                         "balance_sol": account["lamports"] / 1_000_000_000})
+    total = sum(x["balance_sol"] for x in accounts)
+    old = (((previous_scan or {}).get("coinpred_onchain") or {}).get("assets") or {}).get("SOL") or {}
+    previous = old.get("exchange_balances") or {}
+    old_total = previous.get("total_sol")
+    delta = total - float(old_total) if isinstance(old_total, (int, float)) else None
+    result = {"provider": "Solana public RPC (PublicNode)",
+        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "accounts": accounts, "total_sol": total,
+        "delta_sol_since_previous_scan": delta,
+        "delta_usd_since_previous_scan": delta * sol_price_usd if delta is not None and isinstance(sol_price_usd, (int, float)) else None,
+        "previous_observed_at_utc": previous.get("observed_at_utc"),
+        "wallet_count": len(accounts),
+        "coverage_note": "Two community-labelled exchange wallets only; not total Solana exchange reserves or network-wide flows."}
+    try:
+        result["assets"]["SOL"]["exchange_balances"] = _solana_exchange_snapshot(previous_scan, sol_price_usd)
+        result["assets"]["SOL"]["coverage"] = 1
+        result["available"] = True
+    except Exception as exc:
+        result["errors"].append("SOL exchange balance snapshot: " + str(exc))
+    return result
+
 def _get(path: str, params: dict | None = None) -> dict:
     query = urllib.parse.urlencode(params or {})
     url = BASE + path + ("?" + query if query else "")
@@ -20,7 +68,7 @@ def _get(path: str, params: dict | None = None) -> dict:
         raise RuntimeError("Coinpred returned an invalid or unsuccessful response")
     return payload
 
-def fetch_coinpred_onchain() -> dict:
+def fetch_coinpred_onchain(previous_scan: dict | None = None, sol_price_usd: float | None = None) -> dict:
     """Fetch one event feed and BTC/ETH hourly exchange flows; no key required."""
     result = {
         "provider": "Coinpred public on-chain API",
