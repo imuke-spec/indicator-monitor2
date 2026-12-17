@@ -189,6 +189,39 @@ def fetch_marketlight_snapshots(transport: Callable[..., Any] = _http_get) -> di
         for asset in ASSETS:
             result["assets"][asset]["unavailable"]["long_short"] = str(exc)
 
+    # Independent OKX public account-ratio fallback. The ratio is long
+    # accounts / short accounts, not position size; retain the venue label.
+    for asset in ASSETS:
+        row = result["assets"][asset]
+        if row.get("long_short") and row["long_short"].get("by_exchange"):
+            continue
+        try:
+            ratio_payload = _get(
+                "/api/v5/rubik/stat/contracts/long-short-account-ratio",
+                {"ccy": asset, "period": "1H"}, transport
+            )
+            result["request_count"] += 1
+            data = _rows(ratio_payload.get("data"))
+            latest = data[0] if data else None
+            ratio = _number(latest.get("ratio")) if latest else None
+            ts = _number(latest.get("ts")) if latest else None
+            age_ms = ( __import__("time").time() * 1000 - ts) if ts is not None else None
+            if ratio is not None and ratio > 0 and (age_ms is None or 0 <= age_ms <= 6 * 60 * 60 * 1000):
+                row["long_short"] = {
+                    "updated_ms": ts,
+                    "by_exchange": [{
+                        "exchange": "okx", "symbol": asset + "-USDT-SWAP",
+                        "ratio": ratio, "long_pct": ratio / (1 + ratio) * 100,
+                        "timestamp_ms": ts, "change24h": None
+                    }],
+                    "measure": "OKX net-long account count / net-short account count; not position size"
+                }
+                row["unavailable"].pop("long_short", None)
+            else:
+                row["unavailable"]["long_short"] = "Marketlight and OKX returned no fresh valid account-ratio observation."
+        except Exception as exc:
+            row["unavailable"]["long_short"] = "Marketlight empty; OKX fallback: " + str(exc)
+
     for asset in ASSETS:
         row = result["assets"][asset]
         row["available"] = any(row.get(key) for key in ("liquidations_4h", "open_interest", "funding", "long_short"))
