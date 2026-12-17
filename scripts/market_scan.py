@@ -9,6 +9,7 @@ from scripts.marketlight_data import fetch_marketlight_snapshots
 from scripts.derivatives_fallback import fetch_derivatives_fallback
 from scripts.orderbook_intelligence import fetch_orderbook_intelligence
 from scripts.shadow_signals import build_shadow_signals
+from scripts.coinpred_onchain import fetch_coinpred_onchain
 
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
 BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
@@ -225,6 +226,7 @@ def main():
     marketlight_data = fetch_marketlight_snapshots()
     derivatives_fallback = fetch_derivatives_fallback()
     orderbook_intelligence = fetch_orderbook_intelligence()
+    coinpred_onchain = fetch_coinpred_onchain()
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "Kraken public 4-hour OHLC candles",
@@ -239,7 +241,9 @@ def main():
             "public_market_data": public_market_data,
             "marketlight_data": marketlight_data,
             "derivatives_fallback": derivatives_fallback,
+            "coinpred_onchain": coinpred_onchain,
         }),
+        "coinpred_onchain": coinpred_onchain,
         "errors": errors,
         "toros_product_data": "Not fetched. Leverage rows are hypothetical underlying-return scenarios, not Toros NAV, live leverage or product signals.",
         "disclaimer": "Research only; heuristic scores are not validated predictions or guaranteed profitable signals. Accumulation alerts are rule-based prompts, not trade instructions. No trades are placed."
