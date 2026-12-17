@@ -1,7 +1,8 @@
 """Conservative, shadow-only signal summaries from provider observations.
 
-These are evidence labels, not forecasts or trade instructions. Missing/stale
-inputs stay unavailable. Derivatives context uses a named public venue per asset.
+Missing/stale inputs stay unavailable. Marketlight provides public aggregate
+liquidations, exchange-level funding/OI and optional account long/short ratios.
+CoinGlass exchange balances are retrieval-timestamped, not source-timestamped.
 """
 from __future__ import annotations
 from datetime import datetime, timezone
@@ -42,79 +43,115 @@ def _signal(status: str, direction: str, evidence: list[str], missing: list[str]
             "coverage": coverage, "required_coverage": required, "notes": notes or []}
 
 
+def _freshest(rows: Any, timestamp_key: str, now: datetime, max_age: float) -> tuple[dict | None, float | None]:
+    if not isinstance(rows, list):
+        return None, None
+    candidates = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        age = _age_minutes(row.get(timestamp_key), now)
+        if age is not None and age <= max_age:
+            candidates.append((age, row))
+    if not candidates:
+        return None, None
+    age, row = min(candidates, key=lambda item: item[0])
+    return row, age
+
+
 def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> dict[str, Any]:
     """Build per-asset accumulation, squeeze and reversal shadow evidence."""
     now = _utc(now_utc) if now_utc else datetime.now(timezone.utc)
     if now is None:
         now = datetime.now(timezone.utc)
-    fallback, public, glass = (scan.get("derivatives_fallback") or {},
-                                scan.get("public_market_data") or {},
-                                scan.get("coinglass_data") or {})
+    fallback = scan.get("derivatives_fallback") or {}
+    public = scan.get("public_market_data") or {}
+    glass = scan.get("coinglass_data") or {}
+    marketlight = scan.get("marketlight_data") or {}
     assets = {row.get("asset"): row for row in scan.get("assets", []) if isinstance(row, dict)}
     output = {"generated_at_utc": now.isoformat(), "mode": "shadow_only",
               "scores_influenced": False, "assets": {},
               "method_note": "Evidence coverage is not predictive confidence. Exploratory signals are excluded from all existing scores."}
+
     for asset in ("BTC", "ETH", "SOL"):
         tech = assets.get(asset, {})
         deriv = (fallback.get("assets") or {}).get(asset, {})
         pub = (public.get("assets") or {}).get(asset, {})
         cg = (glass.get("assets") or {}).get(asset, {})
+        ml = (marketlight.get("assets") or {}).get(asset, {})
+        observations = pub.get("observations") or {}
+
+        # Exchange-balance observations have retrieval time, not a source timestamp.
+        # Keep them explicitly observational; never call them whale accumulation.
+        flow = (cg.get("observations") or {}).get("exchange_balance_change_1d") or {}
+        flow_value = _number(flow.get("net_change_coins"))
+        flow_age = _age_minutes(flow.get("retrieved_at_utc"), now)
+        if flow_value is None:
+            # Backward compatibility with the earlier normalized shape.
+            flow_value = _number(flow.get("value"))
+            flow_age = _age_minutes(flow.get("observed_at_utc"), now)
+        if flow_value is not None and flow_age is not None and flow_age <= 180:
+            accumulation = _signal("OBSERVATION ONLY", "unclassified",
+                [f"Provider-labelled exchange balances changed by {flow_value:+.4f} {asset} (retrieval age {flow_age:.0f}m); source refresh time is not supplied."],
+                [], 1, 1, ["Not proof of accumulation, net buying or exchange-wide flows; no source observation timestamp is supplied."])
+        else:
+            accumulation = _signal("UNAVAILABLE", "unavailable", [],
+                ["Fresh provider-labelled exchange-balance observation"], 0, 1)
+
+        # Funding: prefer the selected public venue fallback, then freshest
+        # Marketlight venue observation. Rate is normalized to decimal units.
         funding_row = deriv.get("funding") or {}
         funding = _number(funding_row.get("rate_pct"))
         funding = funding / 100 if funding is not None else None
         funding_age = _age_minutes(funding_row.get("observed_ms"), now)
-        observations = pub.get("observations") or {}
+        funding_venue = funding_row.get("venue")
+        ml_funding, ml_funding_age = _freshest(
+            (ml.get("funding") or {}).get("by_exchange"), "rate_ms", now, 30)
+        if (funding is None or funding_age is None or funding_age > 30) and ml_funding:
+            funding = _number(ml_funding.get("rate"))
+            funding_age = ml_funding_age
+            funding_venue = "Marketlight / " + str(ml_funding.get("exchange", "unknown"))
 
-        # No whale inference from transfer counts or derivatives positioning.
-        whale_obs = (cg.get("observations") or {}).get("exchange_balance_change_1d")
-        if whale_obs and whale_obs.get("value") is not None and not whale_obs.get("stale"):
-            accumulation = _signal("OBSERVATION ONLY", "unclassified",
-                ["Provider-labelled exchange balance change is available; it is not proof of accumulation."],
-                [], 1, 1, ["Large transfers are contextual only; transfer intent is not inferred."])
-        else:
-            accumulation = _signal("UNAVAILABLE", "unavailable", [],
-                ["Timestamped exchange-flow / labelled whale evidence"], 0, 1)
-
-        # Positioning is explicitly one selected perpetual venue per asset.
-        ls_hist = []
-        latest_ls = next((row for row in reversed(ls_hist) if isinstance(row, dict) and _number(row.get("r")) is not None), None)
-        ratio = _number(latest_ls.get("r")) if latest_ls else None
-        ls_age = _age_minutes(latest_ls.get("t"), now) if latest_ls else None
+        # Marketlight account long/short ratio is a current snapshot, not a history.
+        ls_bundle = ml.get("long_short") or {}
+        ls_rows = ls_bundle.get("by_exchange") or []
+        ls_row, ls_age = _freshest(ls_rows, "timestamp_ms", now, 360)
+        ratio = _number(ls_row.get("ratio")) if ls_row else None
         squeeze_evidence, squeeze_missing = [], []
         direction = "mixed"
-        if ratio is not None and ls_age is not None and ls_age <= 360:
+        if ratio is not None:
             if ratio >= 2.0:
-                squeeze_evidence.append(f"Selected venue long/short ratio is {ratio:.2f}:1, indicating crowded long positioning.")
+                squeeze_evidence.append(f"{ls_row.get('exchange', 'Selected venue')} account long/short ratio is {ratio:.2f}:1; long crowding is elevated.")
                 direction = "Long-liquidation risk elevated; short-squeeze risk comparatively lower"
             elif ratio <= 0.8:
-                squeeze_evidence.append(f"Selected venue long/short ratio is {ratio:.2f}:1, indicating crowded short positioning.")
+                squeeze_evidence.append(f"{ls_row.get('exchange', 'Selected venue')} account long/short ratio is {ratio:.2f}:1; short crowding is elevated.")
                 direction = "Short-squeeze risk elevated"
             else:
-                squeeze_evidence.append(f"Selected venue long/short ratio is {ratio:.2f}:1; no extreme crowding threshold met.")
+                squeeze_evidence.append(f"{ls_row.get('exchange', 'Selected venue')} account long/short ratio is {ratio:.2f}:1; no extreme crowding threshold met.")
         else:
-            squeeze_missing.append("Fresh long/short ratio history")
+            squeeze_missing.append("Fresh account long/short ratio (not published by every venue)")
         if funding is not None and funding_age is not None and funding_age <= 30:
-            squeeze_evidence.append(f"Selected venue funding is {funding:.6f} in provider decimal units.")
+            squeeze_evidence.append(f"Funding is {funding:.6f} per venue interval from {funding_venue or 'public venue'}.")
         else:
             squeeze_missing.append("Fresh funding snapshot")
-        liq_hist = []
-        latest_liq = next((row for row in reversed(liq_hist) if isinstance(row, dict)
-                           and _number(row.get("l")) is not None and _number(row.get("s")) is not None), None)
-        liq_age = _age_minutes(latest_liq.get("t"), now) if latest_liq else None
-        if latest_liq and liq_age is not None and liq_age <= 360:
-            squeeze_evidence.append("Recent same-venue 4h liquidation observations exist; these are realised liquidations, not future liquidation levels.")
+        liq = ml.get("liquidations_4h") or {}
+        liq_end = liq.get("to_ms") or (marketlight.get("liquidations_window") or {}).get("to_ms")
+        liq_age = _age_minutes(liq_end, now)
+        long_liq, short_liq = _number(liq.get("long_usd")), _number(liq.get("short_usd"))
+        if long_liq is not None and short_liq is not None and liq_age is not None and liq_age <= 360:
+            squeeze_evidence.append(f"Marketlight covered-exchange 4h liquidations: longs ${long_liq:,.0f}, shorts ${short_liq:,.0f}.")
         else:
-            squeeze_missing.append("Recent same-venue liquidation history")
+            squeeze_missing.append("Fresh aggregated 4h liquidation window")
         squeeze = _signal("POSITIONING WATCH", direction, squeeze_evidence, squeeze_missing,
-            len(squeeze_evidence), 2, ["One selected perpetual market only; not a whole-market aggregate.",
-            "Long/short ratios describe account positioning, not leverage or notional exposure."])
+            len(squeeze_evidence), 2, ["Liquidations are realised events, not future liquidation levels.",
+            "Account ratios count accounts, not position size; exchange coverage is partial."])
 
-        # Divergence proxy only; requires fresh spot flow plus price and RSI context.
+        # Divergence proxy: completed-candle spot aggressor flow + price/RSI.
         taker = _number((pub.get("features") or {}).get("spot_taker_imbalance_pct"))
-        taker_age = _number((observations.get("spot_taker_imbalance_pct") or {}).get("age_seconds"))
+        taker_age_seconds = _number((observations.get("spot_taker_imbalance_pct") or {}).get("age_seconds"))
         momentum, rsi = _number(tech.get("momentum_24h_pct")), _number(tech.get("rsi14"))
         rev_evidence, rev_missing = [], []
-        if taker is not None and taker_age is not None and taker_age <= 21600:
+        if taker is not None and taker_age_seconds is not None and taker_age_seconds <= 21600:
             rev_evidence.append(f"Fresh spot taker imbalance proxy: {taker:+.2f}% of base volume.")
         else:
             rev_missing.append("Fresh spot taker imbalance")
@@ -133,17 +170,27 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
             len(rev_evidence), 3, ["Spot taker imbalance is a Binance-local proxy, not whole-market CVD.",
             "Divergence is speculative and requires price-structure confirmation."])
 
+        oi = deriv.get("open_interest") or {}
+        ml_oi = ml.get("open_interest") or {}
+        oi_age = _age_minutes(oi.get("observed_ms"), now)
+        if oi.get("usd") is None or oi_age is None or oi_age > 60:
+            oi = {"venue": "Marketlight aggregate", "usd": ml_oi.get("total_usd"),
+                  "observed_ms": ml_oi.get("as_of_ms")}
+            oi_age = _age_minutes(oi.get("observed_ms"), now)
+
         output["assets"][asset] = {
             "accumulation": accumulation, "squeeze": squeeze, "reversal": reversal,
             "data_quality": {
-                "derivatives_funding_venue": funding_row.get("venue"),
-                "derivatives_open_interest_venue": (deriv.get("open_interest") or {}).get("venue"),
+                "derivatives_funding_venue": funding_venue,
+                "derivatives_open_interest_venue": oi.get("venue"),
                 "derivatives_funding_age_minutes": round(funding_age, 1) if funding_age is not None else None,
-                "derivatives_long_short_age_minutes": None,
-                "spot_taker_age_minutes": round(taker_age / 60, 1) if taker_age is not None else None,
-                "derivatives_fallback_available": bool(deriv.get("funding") or deriv.get("open_interest")),
+                "derivatives_long_short_age_minutes": round(ls_age, 1) if ls_age is not None else None,
+                "liquidations_age_minutes": round(liq_age, 1) if liq_age is not None else None,
+                "spot_taker_age_minutes": round(taker_age_seconds / 60, 1) if taker_age_seconds is not None else None,
+                "derivatives_fallback_available": bool(funding is not None or oi.get("usd") is not None),
                 "spot_taker_available": taker is not None,
-                "coinglass_configured": bool(glass.get("configured")),
+                "marketlight_available": bool(ml.get("available")),
+                "coinglass_configured": bool(cg.get("configured")),
             },
         }
     return output
