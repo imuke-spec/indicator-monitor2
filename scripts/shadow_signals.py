@@ -36,8 +36,11 @@ def _age_minutes(value: Any, now: datetime) -> float | None:
 def _signal(status: str, direction: str, evidence: list[str], missing: list[str],
             coverage: int, required: int, notes: list[str] | None = None) -> dict[str, Any]:
     available = coverage >= required
-    return {"status": status if available else "INSUFFICIENT DATA",
-            "direction": direction if available else "unavailable",
+    # Manual research is a deliberate operating mode, not a failed automated feed.
+    # Keep zero automated coverage explicit without mislabelling it as a live signal.
+    manual = status == "MANUAL RESEARCH ONLY"
+    return {"status": status if available or manual else "INSUFFICIENT DATA",
+            "direction": direction if available else ("manual review required" if manual else "unavailable"),
             "evidence": evidence if available else [], "missing": missing,
             "coverage": coverage, "required_coverage": required, "notes": notes or []}
 
