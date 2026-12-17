@@ -227,12 +227,38 @@ function renderShadowSignals(bundle){
 }
 function renderGlobalM2(d){
  const target=el('globalM2Chart'),metrics=el('globalM2Metrics'),stamp=el('globalM2AsOf');
- if(!d||!Array.isArray(d.years)||!d.years.length)throw Error('Global M2 history missing');
- const years=d.years.filter(x=>Number.isFinite(x.global_m2)&&Number.isFinite(x.bitcoin));
- const latest=d.global_m2_usd_bn, yoy=d.change_1y*100, latestYear=d.years[d.years.length-1], local=latestYear.global_m2_local_currencies*100;
+ if(!d||!Array.isArray(d.years)||d.years.length<2)throw Error('Global M2 history missing or too short');
+ const years=d.years.filter(v=>Number.isFinite(v.global_m2)&&Number.isFinite(v.bitcoin));
+ if(years.length<2)throw Error('Global M2 / Bitcoin history has insufficient overlapping years');
+ const latest=Number(d.global_m2_usd_bn),yoy=Number(d.change_1y)*100;
+ const latestYear=d.years[d.years.length-1],local=Number(latestYear.global_m2_local_currencies)*100;
+ if(!Number.isFinite(latest)||!Number.isFinite(yoy)||!Number.isFinite(local))throw Error('Global M2 headline metrics are invalid');
  stamp.textContent='Latest observation '+d.month+' · fetched '+d.fetched;
- metrics.innerHTML='<div class="metric"><small>Global M2 · USD</small><b>
+ metrics.innerHTML='<div class="metric"><small>Global M2 · USD</small><b>'+(latest/1000).toFixed(2)+'T</b></div>'+
+  '<div class="metric"><small>Global M2 · 12m USD growth</small><b class="'+(yoy>=0?'green':'red')+'">'+(yoy>=0?'+':'')+yoy.toFixed(2)+'%</b></div>'+
+  '<div class="metric"><small>Constant-FX · latest annual series</small><b class="'+(local>=0?'green':'red')+'">'+(local>=0?'+':'')+local.toFixed(2)+'%</b></div>';
+ const W=900,L=64,R=18;
+ const panel=(key,label,top,height,color)=>{
+  const vals=years.map(v=>Number(v[key])*100),rawMin=Math.min(...vals),rawMax=Math.max(...vals);
+  const pad=Math.max((rawMax-rawMin)*0.12,1),min=rawMin-pad,max=rawMax+pad;
+  const xx=i=>L+(i/(years.length-1))*(W-L-R),yy=v=>top+22+(max-v)/(max-min)*(height-48);
+  const path=vals.map((v,i)=>(i?'L':'M')+xx(i).toFixed(1)+','+yy(v).toFixed(1)).join(' ');
+  const grid=[0,1,2,3].map(i=>{
+   const value=min+(max-min)*i/3,py=yy(value);
+   return '<line x1="'+L+'" y1="'+py+'" x2="'+(W-R)+'" y2="'+py+'" stroke="#26364d"/><text x="'+(L-8)+'" y="'+(py+4)+'" text-anchor="end" fill="#9aabc2" font-size="11">'+value.toFixed(0)+'%</text>';
+  }).join('');
+  const dots=vals.map((v,i)=>'<circle cx="'+xx(i)+'" cy="'+yy(v)+'" r="3" fill="'+color+'"><title>'+years[i].year+' · '+label+' '+v.toFixed(2)+'%</title></circle>').join('');
+  const labels=years.map((v,i)=>i%2===0||i===years.length-1?'<text x="'+xx(i)+'" y="'+(top+height-5)+'" text-anchor="middle" fill="#9aabc2" font-size="11">'+v.year+'</text>':'').join('');
+  return '<g><text x="'+L+'" y="'+(top+12)+'" fill="'+color+'" font-size="13" font-weight="600">'+label+' · annual change</text>'+grid+'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.8"/>'+dots+labels+'</g>';
+ };
+ target.innerHTML='<svg viewBox="0 0 '+W+' 360" role="img" aria-label="Annual percentage changes in global M2 and Bitcoin on separate scales" style="width:100%;height:auto;display:block">'+
+  panel('global_m2','Global M2 · USD',0,170,'#42d392')+
+  panel('bitcoin','Bitcoin',180,170,'#7bb6ff')+'</svg>';
+}
+async function loadScheduled(){
  try{
+  try{const gm=await fetch('https://godric.io/bitcoin-vs-global-m2.json?ts='+Date.now(),{cache:'no-store'});if(!gm.ok)throw Error('HTTP '+gm.status);renderGlobalM2(await gm.json());}catch(e){el('globalM2Chart').innerHTML='<p class="error">Global M2 feed unavailable: '+e.message+'. Existing market indicators are unaffected.</p>';el('globalM2AsOf').textContent='Data unavailable';}
+
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
   const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
@@ -281,58 +307,7 @@ async function refresh(){
  }
  finally{el('refresh').disabled=false;}
 }
-el('refresh').addEventListener('click',refresh);
-refresh();loadScheduled();
-setInterval(refresh,15*60*1000);setInterval(loadScheduled,15*60*1000);
-</script><script src="./view-toggle.js"></script>
-</body></html>
-+(latest/1000).toFixed(2)+'T</b></div><div class="metric"><small>Global M2 · 12m USD growth</small><b class="'+(yoy>=0?'green':'red')+'">'+(yoy>=0?'+':'')+yoy.toFixed(2)+'%</b></div><div class="metric"><small>Constant-FX · 12m growth</small><b class="'+(local>=0?'green':'red')+'">'+(local>=0?'+':'')+local.toFixed(2)+'%</b></div>';
- const W=900,H=270,L=58,R=18,T=16,B=36,iw=W-L-R,ih=H-T-B;
- const vals=years.flatMap(x=>[x.global_m2*100,x.bitcoin*100]),lo=Math.min(-100,...vals),hi=Math.max(100,...vals),pad=(hi-lo)*.08,min=lo-pad,max=hi+pad;
- const x=i=>L+(i/(years.length-1))*iw,y=v=>T+(max-v)/(max-min)*ih;
- const path=k=>years.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v[k]*100).toFixed(1)).join(' ');
- const grid=[-100,-50,0,50,100,150,200,250,300].filter(v=>v>=min&&v<=max).map(v=>'<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="#26364d"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="#9aabc2" font-size="11">'+v+'%</text>').join('');
- const labels=years.map((v,i)=>i%2===0||i===years.length-1?'<text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle" fill="#9aabc2" font-size="11">'+v.year+'</text>':'').join('');
- const dots=years.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v.global_m2*100)+'" r="3" fill="#42d392"><title>'+v.year+' · Global M2 '+(v.global_m2*100).toFixed(2)+'%</title></circle><circle cx="'+x(i)+'" cy="'+y(v.bitcoin*100)+'" r="3" fill="#7bb6ff"><title>'+v.year+' · BTC '+(v.bitcoin*100).toFixed(2)+'%</title></circle>').join('');
- target.innerHTML='<div style="display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px;font-size:12px"><span class="green">● Global M2 · USD YoY</span><span style="color:#7bb6ff">● Bitcoin · YoY</span><span class="muted">Annual change · %</span></div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Annual percentage change in global M2 and Bitcoin from 2011 onward" style="width:100%;height:auto;display:block">'+grid+'<line x1="'+L+'" y1="'+y(0)+'" x2="'+(W-R)+'" y2="'+y(0)+'" stroke="#9aabc2" stroke-dasharray="4 4"/><path d="'+path('global_m2')+'" fill="none" stroke="#42d392" stroke-width="2.8"/><path d="'+path('bitcoin')+'" fill="none" stroke="#7bb6ff" stroke-width="2.8"/>'+dots+labels+'</svg>';
-}
-async function loadScheduled(){
- try{
-  try{const gm=await fetch('https://godric.io/bitcoin-vs-global-m2.json?ts='+Date.now(),{cache:'no-store'});if(!gm.ok)throw Error('HTTP '+gm.status);renderGlobalM2(await gm.json());}catch(e){el('globalM2Chart').innerHTML='<p class="error">Global M2 feed unavailable: '+e.message+'. Existing market indicators are unaffected.</p>';el('globalM2AsOf').textContent='Data unavailable';}
 
-  const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
-  const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
-  renderPublicMarketData(d.public_market_data,d.derivatives_fallback);
-  renderOnchainData(d.marketlight_data)
-  renderShadowSignals(d.shadow_signals);
-  try{const history=await fetch('./data/signal_history_summary.json?ts='+Date.now(),{cache:'no-store'});if(history.ok)renderSignalValidation(await history.json());else renderSignalValidation(null);}catch(_){renderSignalValidation(null);}
-  const assets=Array.isArray(d.assets)?d.assets:[];
-  const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
-  el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
-  const btc=assets.find(a=>a.asset==='BTC'),eth=assets.find(a=>a.asset==='ETH');
-  el('readinessCards').innerHTML=[btc,eth].filter(Boolean).map(readinessCard).join('')||'<p class="notice">BTC/ETH scan data unavailable.</p>';
-  el('readinessUpdated').textContent='Scan: '+stamp;
-  const cards=assets.filter(a=>(a.asset==='BTC'||a.asset==='ETH')&&a.accumulation).map(a=>{
-   const s=a.accumulation;
-   const cls=s.status==='RECOVERY CONFIRMED'?'green':s.status==='WAIT'?'red':'amber';
-   return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">1D completed</span></div><div class="signal '+cls+'" style="margin-top:14px">'+s.status+'</div><p class="notice">'+s.reason+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+s.rsi14_daily+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(s.drawdown_from_20d_high_pct)+'</b></div><div class="metric"><small>MACD</small><b>'+(s.macd_bullish?'Bullish':'Not bullish')+'</b></div></div><p class="notice">Daily close $'+fmt(s.daily_close_usd)+' · EMA20 $'+fmt(s.ema20_daily)+'</p></article>';
-  }).join('');
-  el('accumulationSignals').innerHTML=cards||'<p class="notice">No BTC/ETH accumulation fields found in the published scan.</p>';
-  if(btc)renderPiCycle(btc.pi_cycle_bottom);
- }catch(error){
-  el('scheduledScan').innerHTML='<p class="error">'+error.message+'. Check the GitHub Actions market-scan workflow.</p>';
-  el('accumulationSignals').innerHTML='<p class="notice">Accumulation data could not be loaded until a successful scan is published.</p>';
-  el('readinessCards').innerHTML='<p class="error">Investment readiness unavailable until the scheduled scan publishes successfully.</p>';
-  el('readinessUpdated').textContent='Scan unavailable';
- }
-}
-async function refresh(){
- el('status').textContent='Refreshing…';el('refresh').disabled=true;
- try{const data=await Promise.all(symbols.map(scan));renderLive(data);}
- catch(error){el('status').textContent='Live feed unavailable';el('radar').innerHTML='<p class="error">'+error.message+'. Public market data may be temporarily unavailable or rate-limited.</p>';}
- finally{el('refresh').disabled=false;}
-}
 el('refresh').addEventListener('click',refresh);
 refresh();loadScheduled();
 setInterval(refresh,15*60*1000);setInterval(loadScheduled,15*60*1000);
