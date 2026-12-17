@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:45:54.858577+00:00",
+  "generated_at": "2026-12-17T02:50:39.570316+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -15,16 +15,16 @@
       "negative_24h_momentum": true
     },
     "spot_flow_pct": 4.1177,
-    "spot_flow_age_minutes": 165.8,
+    "spot_flow_age_minutes": 170.5,
     "price_usd": 43980.8,
     "daily_close_usd": 43980.8
   },
   "confirmation": {
-    "state": "RED \u2014 RISK-OFF CONFIRMED",
-    "explanation": "Two consecutive fresh scans show daily and 4-hour trend breakdown with negative momentum. Risk warning for leveraged exposure; not an automatic order.",
+    "state": "AMBER \u2014 RISK-OFF WATCH",
+    "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
     "entry_streak": 0,
-    "exit_streak": 2,
-    "consecutive_scan_gap_hours": 3.59
+    "exit_streak": 1,
+    "consecutive_scan_gap_hours": 0.08
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
