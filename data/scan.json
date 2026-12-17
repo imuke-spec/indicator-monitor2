@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:50:39.570316+00:00",
+  "generated_at": "2026-12-17T02:51:17.334940+00:00",
   "source": "Kraken public 4-hour OHLC candles",
   "timeframe": "4h market scan + completed 1d accumulation signals",
   "assets": [
@@ -161,13 +161,13 @@
     }
   ],
   "public_market_data": {
-    "generated_at_utc": "2026-12-17T02:50:33.289000+00:00",
+    "generated_at_utc": "2026-12-17T02:51:12.182000+00:00",
     "source": "Binance public Spot and USD-M Futures REST market data",
     "assets": {
       "BTC": {
         "asset": "BTC",
         "symbol": "BTCUSDT",
-        "generated_at_utc": "2026-12-17T02:50:31.279000+00:00",
+        "generated_at_utc": "2026-12-17T02:51:10+00:00",
         "features": {
           "spot_taker_imbalance_pct": 4.1177
         },
@@ -176,7 +176,7 @@
             "value": 4.1177,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-16T23:59:59.999000+00:00",
-            "age_seconds": 10231.3,
+            "age_seconds": 10270.0,
             "stale": false,
             "units": "% of base volume"
           }
@@ -196,7 +196,7 @@
       "ETH": {
         "asset": "ETH",
         "symbol": "ETHUSDT",
-        "generated_at_utc": "2026-12-17T02:50:32.029000+00:00",
+        "generated_at_utc": "2026-12-17T02:51:10.811000+00:00",
         "features": {
           "spot_taker_imbalance_pct": -1.0612
         },
@@ -205,7 +205,7 @@
             "value": -1.0612,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-16T23:59:59.999000+00:00",
-            "age_seconds": 10232.0,
+            "age_seconds": 10270.8,
             "stale": false,
             "units": "% of base volume"
           }
@@ -225,7 +225,7 @@
       "SOL": {
         "asset": "SOL",
         "symbol": "SOLUSDT",
-        "generated_at_utc": "2026-12-17T02:50:32.645000+00:00",
+        "generated_at_utc": "2026-12-17T02:51:11.507000+00:00",
         "features": {
           "spot_taker_imbalance_pct": 5.1244
         },
@@ -234,7 +234,7 @@
             "value": 5.1244,
             "source": "Binance Spot klines (last 24h, completed 4h bars)",
             "observed_at_utc": "2026-12-16T23:59:59.999000+00:00",
-            "age_seconds": 10232.6,
+            "age_seconds": 10271.5,
             "stale": false,
             "units": "% of base volume"
           }
@@ -256,14 +256,14 @@
   },
   "coinglass_data": {
     "provider": "CoinGlass public API v4",
-    "generated_at_utc": "2026-12-17T02:50:33.289000+00:00",
+    "generated_at_utc": "2026-12-17T02:51:12.182000+00:00",
     "configured": true,
     "read_only": true,
     "assets": {
       "BTC": {
         "asset": "BTC",
         "configured": true,
-        "retrieved_at_utc": "2026-12-17T02:50:33.289000+00:00",
+        "retrieved_at_utc": "2026-12-17T02:51:12.182000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -284,7 +284,7 @@
       "ETH": {
         "asset": "ETH",
         "configured": true,
-        "retrieved_at_utc": "2026-12-17T02:50:33.289000+00:00",
+        "retrieved_at_utc": "2026-12-17T02:51:12.182000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -305,7 +305,7 @@
       "SOL": {
         "asset": "SOL",
         "configured": true,
-        "retrieved_at_utc": "2026-12-17T02:50:33.289000+00:00",
+        "retrieved_at_utc": "2026-12-17T02:51:12.182000+00:00",
         "features": {},
         "observations": {},
         "unavailable": {
@@ -327,7 +327,7 @@
   },
   "blockmetric_data": {
     "provider": "Blockmetric API v1",
-    "generated_at_utc": "2026-12-17T02:50:39.570334+00:00",
+    "generated_at_utc": "2026-12-17T02:51:17.334954+00:00",
     "configured": false,
     "access_mode": "disabled",
     "request_count": 0,
@@ -390,12 +390,12 @@
         "asset": "BTC",
         "available": true,
         "liquidations_4h": {
-          "long_usd": 2276306.7946650004,
+          "long_usd": 2175285.8632950005,
           "short_usd": 19111339.317005,
-          "total_usd": 21387646.111670002,
+          "total_usd": 21286625.1803,
           "source": "Marketlight Free API \u00b7 aggregated covered exchanges",
-          "from_ms": 1797461393335,
-          "to_ms": 1797475793335,
+          "from_ms": 1797461453499,
+          "to_ms": 1797475853499,
           "units": "USD"
         },
         "open_interest": {
@@ -571,11 +571,11 @@
         "available": true,
         "liquidations_4h": {
           "long_usd": 232212.66431999998,
-          "short_usd": 6639454.0881,
-          "total_usd": 6871666.752420001,
+          "short_usd": 6681153.23773,
+          "total_usd": 6913365.90205,
           "source": "Marketlight Free API \u00b7 aggregated covered exchanges",
-          "from_ms": 1797461393335,
-          "to_ms": 1797475793335,
+          "from_ms": 1797461453499,
+          "to_ms": 1797475853499,
           "units": "USD"
         },
         "open_interest": {
@@ -754,8 +754,8 @@
           "short_usd": 995267.0895540001,
           "total_usd": 1018755.0934540001,
           "source": "Marketlight Free API \u00b7 aggregated covered exchanges",
-          "from_ms": 1797461393335,
-          "to_ms": 1797475793335,
+          "from_ms": 1797461453499,
+          "to_ms": 1797475853499,
           "units": "USD"
         },
         "open_interest": {
@@ -937,14 +937,14 @@
       "No exchange-wallet netflow or whale-transfer feed is supplied by this adapter."
     ],
     "liquidations_window": {
-      "from_ms": 1797461393335,
-      "to_ms": 1797475793335,
+      "from_ms": 1797461453499,
+      "to_ms": 1797475853499,
       "source": "Marketlight liquidation summary, rolling 4h"
     }
   },
   "derivatives_fallback": {
     "provider": "Public perpetual venues (OKX, Hyperliquid, Bybit)",
-    "generated_at_utc": "2026-12-17T02:50:38.168508+00:00",
+    "generated_at_utc": "2026-12-17T02:51:15.601539+00:00",
     "read_only": true,
     "venue_order": [
       "OKX",
@@ -962,8 +962,8 @@
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 1413146712.6555443,
-          "observed_ms": 1797475838433.0
+          "usd": 1412843892.3995247,
+          "observed_ms": 1797475876003.0
         },
         "unavailable": {}
       },
@@ -971,14 +971,14 @@
         "asset": "ETH",
         "funding": {
           "venue": "OKX",
-          "rate_pct": -0.00102877903695,
+          "rate_pct": -0.00107683435146,
           "interval_hours": 8.0,
-          "observed_ms": 1797475815632.0
+          "observed_ms": 1797475875684.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 956369103.9879209,
-          "observed_ms": 1797475839124.0
+          "usd": 956502855.1936009,
+          "observed_ms": 1797475876732.0
         },
         "unavailable": {}
       },
@@ -986,14 +986,14 @@
         "asset": "SOL",
         "funding": {
           "venue": "OKX",
-          "rate_pct": 0.0053165542451000004,
+          "rate_pct": 0.00536053447259,
           "interval_hours": 8.0,
-          "observed_ms": 1797475815685.0
+          "observed_ms": 1797475875736.0
         },
         "open_interest": {
           "venue": "OKX",
-          "usd": 158961371.42500004,
-          "observed_ms": 1797475839475.0
+          "usd": 158832262.51400003,
+          "observed_ms": 1797475877169.0
         },
         "unavailable": {}
       }
@@ -1005,7 +1005,7 @@
     ]
   },
   "shadow_signals": {
-    "generated_at_utc": "2026-12-17T02:50:39.570354+00:00",
+    "generated_at_utc": "2026-12-17T02:51:17.334969+00:00",
     "mode": "shadow_only",
     "scores_influenced": false,
     "assets": {
@@ -1022,14 +1022,16 @@
           "notes": []
         },
         "squeeze": {
-          "status": "INSUFFICIENT DATA",
-          "direction": "unavailable",
-          "evidence": [],
-          "missing": [
-            "Fresh account long/short ratio (not published by every venue)",
-            "Fresh aggregated 4h liquidation window"
+          "status": "POSITIONING WATCH",
+          "direction": "mixed",
+          "evidence": [
+            "Funding is 0.000045 per venue interval from OKX.",
+            "Marketlight covered-exchange 4h liquidations: longs $2,175,286, shorts $19,111,339."
           ],
-          "coverage": 1,
+          "missing": [
+            "Fresh account long/short ratio (not published by every venue)"
+          ],
+          "coverage": 2,
           "required_coverage": 2,
           "notes": [
             "Liquidations are realised events, not future liquidation levels.",
@@ -1055,13 +1057,13 @@
         "data_quality": {
           "derivatives_funding_venue": "OKX",
           "derivatives_open_interest_venue": "OKX",
-          "derivatives_funding_age_minutes": 0.4,
+          "derivatives_funding_age_minutes": 1.0,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": null,
-          "spot_taker_age_minutes": 170.5,
+          "liquidations_age_minutes": 0.4,
+          "spot_taker_age_minutes": 171.2,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
-          "marketlight_available": false,
+          "marketlight_available": true,
           "coinglass_configured": true
         }
       },
@@ -1078,14 +1080,16 @@
           "notes": []
         },
         "squeeze": {
-          "status": "INSUFFICIENT DATA",
-          "direction": "unavailable",
-          "evidence": [],
-          "missing": [
-            "Fresh account long/short ratio (not published by every venue)",
-            "Fresh aggregated 4h liquidation window"
+          "status": "POSITIONING WATCH",
+          "direction": "mixed",
+          "evidence": [
+            "Funding is -0.000011 per venue interval from OKX.",
+            "Marketlight covered-exchange 4h liquidations: longs $232,213, shorts $6,681,153."
           ],
-          "coverage": 1,
+          "missing": [
+            "Fresh account long/short ratio (not published by every venue)"
+          ],
+          "coverage": 2,
           "required_coverage": 2,
           "notes": [
             "Liquidations are realised events, not future liquidation levels.",
@@ -1111,13 +1115,13 @@
         "data_quality": {
           "derivatives_funding_venue": "OKX",
           "derivatives_open_interest_venue": "OKX",
-          "derivatives_funding_age_minutes": 0.4,
+          "derivatives_funding_age_minutes": 0.0,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": null,
-          "spot_taker_age_minutes": 170.5,
+          "liquidations_age_minutes": 0.4,
+          "spot_taker_age_minutes": 171.2,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
-          "marketlight_available": false,
+          "marketlight_available": true,
           "coinglass_configured": true
         }
       },
@@ -1134,14 +1138,16 @@
           "notes": []
         },
         "squeeze": {
-          "status": "INSUFFICIENT DATA",
-          "direction": "unavailable",
-          "evidence": [],
-          "missing": [
-            "Fresh account long/short ratio (not published by every venue)",
-            "Fresh aggregated 4h liquidation window"
+          "status": "POSITIONING WATCH",
+          "direction": "mixed",
+          "evidence": [
+            "Funding is 0.000054 per venue interval from OKX.",
+            "Marketlight covered-exchange 4h liquidations: longs $23,488, shorts $995,267."
           ],
-          "coverage": 1,
+          "missing": [
+            "Fresh account long/short ratio (not published by every venue)"
+          ],
+          "coverage": 2,
           "required_coverage": 2,
           "notes": [
             "Liquidations are realised events, not future liquidation levels.",
@@ -1167,13 +1173,13 @@
         "data_quality": {
           "derivatives_funding_venue": "OKX",
           "derivatives_open_interest_venue": "OKX",
-          "derivatives_funding_age_minutes": 0.4,
+          "derivatives_funding_age_minutes": 0.0,
           "derivatives_long_short_age_minutes": null,
-          "liquidations_age_minutes": null,
-          "spot_taker_age_minutes": 170.5,
+          "liquidations_age_minutes": 0.4,
+          "spot_taker_age_minutes": 171.2,
           "derivatives_fallback_available": true,
           "spot_taker_available": true,
-          "marketlight_available": false,
+          "marketlight_available": true,
           "coinglass_configured": true
         }
       }
