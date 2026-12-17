@@ -240,6 +240,7 @@ def main():
             "assets": results,
             "public_market_data": public_market_data,
             "coinglass_data": coinglass_data,
+            "marketlight_data": marketlight_data,
             "derivatives_fallback": derivatives_fallback,
         }),
         "errors": errors,
