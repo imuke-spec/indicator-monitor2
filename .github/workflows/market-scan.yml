@@ -8,7 +8,6 @@ on:
       - "scripts/orderbook_intelligence.py"
       - "scripts/blockmetric_data.py"
       - "scripts/derivatives_fallback.py"
-      - "scripts/coinglass_data.py"
       - "scripts/marketlight_data.py"
       - "scripts/shadow_signals.py"
       - "scripts/btc_rotation.py"
@@ -46,7 +45,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run BTC ETH SOL scan
         env:
-          COINGLASS_API_KEY: ${{ secrets.COINGLASS_API_KEY }}
           BLOCKMETRIC_API_KEY: ${{ secrets.BLOCKMETRIC_API_KEY }}
           BLOCKMETRIC_PUBLIC_DISPLAY_ALLOWED: ${{ vars.BLOCKMETRIC_PUBLIC_DISPLAY_ALLOWED }}
         run: python -m scripts.market_scan
