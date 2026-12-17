@@ -82,7 +82,7 @@ def confirmed_state(candidate: dict[str, Any], history: list[dict[str, Any]], ti
     elif exit_streak >= 2:
         state, explanation = "RED — RISK-OFF CONFIRMED", "Two consecutive fresh scans show daily and 4-hour trend breakdown with negative momentum. Risk warning for leveraged exposure; not an automatic order."
     elif candidate["entry_candidate"]:
-        state, explanation = "AMBER — CONFIRMATION 1/2", "One qualifying scan. A second qualifying scan 3–6 hours later is required; remain in spot under this research framework."
+        state, explanation = f"AMBER — VALIDATION PENDING ({entry_streak}/3)", "A qualifying scan has been observed, but three consecutive fresh scans 3–6 hours apart are required before a GREEN technical state; remain in spot under this research framework."
     elif candidate["exit_candidate"]:
         state, explanation = "AMBER — RISK-OFF WATCH", "One bearish scan. A second qualifying scan is required to confirm the risk-off state."
     else:
