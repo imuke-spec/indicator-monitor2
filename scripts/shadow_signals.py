@@ -93,7 +93,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
         if flow_value is not None and flow_age is not None and flow_age <= 180:
             accumulation = _signal("OBSERVATION ONLY", "unclassified",
                 [f"Provider-labelled exchange balances changed by {flow_value:+.4f} {asset} (retrieval age {flow_age:.0f}m); source refresh time is not supplied."],
-                [], 1, 1, ["Not proof of accumulation, net buying or exchange-wide flows; no source observation timestamp is supplied."])
+                [], 1, 1, ["Exchange balance change is not proof of accumulation, net buying or exchange-wide flows; no source observation timestamp is supplied."])
         else:
             accumulation = _signal("UNAVAILABLE", "unavailable", [],
                 ["Fresh provider-labelled exchange-balance observation"], 0, 1)
