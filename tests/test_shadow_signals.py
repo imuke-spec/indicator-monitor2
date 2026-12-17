@@ -21,7 +21,7 @@ class ShadowSignalTests(unittest.TestCase):
         btc = result["assets"]["BTC"]
         self.assertEqual(result["mode"], "shadow_only")
         self.assertFalse(result["scores_influenced"])
-        self.assertEqual(btc["accumulation"]["status"], "INSUFFICIENT DATA")
+        self.assertEqual(btc["accumulation"]["status"], "MANUAL RESEARCH ONLY")
         self.assertEqual(btc["squeeze"]["status"], "INSUFFICIENT DATA")
         self.assertEqual(btc["squeeze"]["direction"], "unavailable")
         self.assertEqual(btc["reversal"]["direction"], "bullish divergence watch")
@@ -29,7 +29,7 @@ class ShadowSignalTests(unittest.TestCase):
     def test_missing_data_remains_unavailable_for_all_assets(self):
         result = build_shadow_signals({}, "2026-12-12T09:00:00Z")
         for asset in ("BTC", "ETH", "SOL"):
-            self.assertEqual(result["assets"][asset]["accumulation"]["status"], "INSUFFICIENT DATA")
+            self.assertEqual(result["assets"][asset]["accumulation"]["status"], "MANUAL RESEARCH ONLY")
             self.assertEqual(result["assets"][asset]["squeeze"]["status"], "INSUFFICIENT DATA")
             self.assertEqual(result["assets"][asset]["reversal"]["status"], "INSUFFICIENT DATA")
 
