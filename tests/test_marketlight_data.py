@@ -15,7 +15,7 @@ class MarketlightTests(unittest.TestCase):
         if "/bt/api/public/long-short" in url:
             return {"updatedMs":2000,"bases":{a:{"byExchange":[{"exchange":"binance","symbol":a+"USDT","ratio":1.5,"longPct":60,"t":1900,"change24h":0.1}]} for a in ("BTC","ETH","SOL")}}
         if "/api/v5/rubik/stat/contracts/long-short-account-ratio" in url:
-            return {"data":[{"ts":str(int(time.time()*1000)),"ratio":"1.25"}]}
+            return {"data":[[str(int(time.time()*1000)),"1.25"]]}
         raise AssertionError(url)
 
     def test_parses_all_assets_and_derivatives_feeds(self):
@@ -60,7 +60,7 @@ class MarketlightTests(unittest.TestCase):
         def busy(url, headers=None, timeout=15):
             if "/derivatives" in url: return {"error":"busy","message":"retry later"}
             if "/bt/api/public/long-short" in url: return {"bases":{}}
-            if "/api/v5/rubik/stat/contracts/long-short-account-ratio" in url: return {"data":[{"ts":str(int(time.time()*1000)),"ratio":"1.2"}]}
+            if "/api/v5/rubik/stat/contracts/long-short-account-ratio" in url: return {"data":[[str(int(time.time()*1000)),"1.2"]]}
             return {"bySymbol":[]}
         result=fetch_marketlight_snapshots(busy)
         self.assertIn("Marketlight busy",result["assets"]["BTC"]["unavailable"]["derivatives"])
