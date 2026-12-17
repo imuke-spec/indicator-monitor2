@@ -1,16 +1,16 @@
 {
-  "observations": 27,
+  "observations": 28,
   "assets": {
     "BTC": {
-      "observations": 27,
+      "observations": 28,
       "horizons": {
         "4h": {
-          "matured": 2,
+          "matured": 5,
           "mean_forward_return_pct": 0.5579,
           "positive_return_pct": 100.0,
           "directional": {
             "reversal": {
-              "samples": 2,
+              "samples": 5,
               "hit_rate_pct": 100.0
             }
           }
@@ -48,10 +48,10 @@
       }
     },
     "ETH": {
-      "observations": 27,
+      "observations": 28,
       "horizons": {
         "4h": {
-          "matured": 2,
+          "matured": 5,
           "mean_forward_return_pct": 0.6287,
           "positive_return_pct": 100.0,
           "directional": {}
@@ -89,15 +89,15 @@
       }
     },
     "SOL": {
-      "observations": 27,
+      "observations": 28,
       "horizons": {
         "4h": {
-          "matured": 2,
+          "matured": 5,
           "mean_forward_return_pct": 0.7067,
           "positive_return_pct": 100.0,
           "directional": {
             "reversal": {
-              "samples": 2,
+              "samples": 5,
               "hit_rate_pct": 100.0
             }
           }
