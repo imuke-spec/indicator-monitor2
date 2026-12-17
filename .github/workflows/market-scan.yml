@@ -16,6 +16,7 @@ on:
       - ".github/workflows/market-scan.yml"
       - "index.html"
       - "rotation.html"
+      - "orderbook.html"
       - "toros.html"
   schedule:
     - cron: "17 */4 * * *"
