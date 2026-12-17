@@ -25,6 +25,12 @@ DEX prices and pool liquidity are not NAV, redemption capacity or guaranteed exi
 
 The SOL Bull 2X vault is linked directly at `https://toros.finance/vault/0xe9a71f5230a41aa09f4099a41d24450e85462fe1`. Contract and product identity should be rechecked against the official Toros page before any use.
 
+## Bitcoin on-chain valuation module
+
+- The main dashboard embeds the publisher-hosted Checkonchain Onchain Originals chart: Price, Cointime Price, Balanced Price, Delta Price, True Mean Price, Realised Price, Vaulted Price and MVRV standard-deviation bands.
+- The chart remains hosted by Checkonchain; this is not a locally calculated or independently refreshed data feed. The repository snapshot inspected for the integration contained observations through 2026-02-19, so users must check the chart's latest plotted date before relying on it.
+- On-chain valuation is display-only and does not affect opportunity scores, accumulation triggers or BTC Rotation Engine decisions. No valuation status is generated until a current, licensed/reusable underlying data feed is validated.
+
 ## Important limitations
 
 - Research and paper signals only; no trades are placed.
