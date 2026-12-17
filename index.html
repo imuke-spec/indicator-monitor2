@@ -78,7 +78,7 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
 <div class="row"><span><b>Protocol health</b><br><small class="muted">TVL and fee history for additional due diligence.</small></span><a href="https://defillama.com/protocol/toros" target="_blank" rel="noopener">DefiLlama ↗</a></div>
 <p class="notice">No direct Revolut or Toros account/API access. This dashboard uses public market data and venue links only.</p></div>
 <div class="panel"><h2>Method &amp; current scan</h2><div class="notice">Score combines EMA20/EMA50 trend, RSI, 4-hour momentum and relative volume. ATR is shown as a volatility reference, not a guaranteed stop.</div>
-<div class="row"><span>Live dashboard updated</span><b id="updated">—</b></div><div class="row"><span>Live source</span><b>Binance public market data</b></div><div class="row"><span>Scheduled source</span><b>Kraken OHLC</b></div></div></section>
+<div class="row"><span>Live dashboard updated</span><b id="updated">—</b></div><div class="row"><span>Live source</span><b>Kraken public OHLC · 4H</b></div><div class="row"><span>Scheduled source</span><b>Kraken OHLC</b></div></div></section>
 <footer class="notice">For research and education only. Crypto is volatile; leveraged DeFi products can lose substantial value. Verify figures, product terms, liquidity, fees and redemption conditions independently.</footer>
 </main>
 <script>
@@ -110,14 +110,14 @@ async function scan(sym){
  score=Math.max(0,Math.min(100,Math.round(score)));
  return{sym,price,score,direction:score>=68?'Bullish candidate':score<=32?'Bearish candidate':'No clear edge',strength,momentum,rel,e20,e50,atr:atr(k),source:'Kraken public OHLC'};
 }
-function renderLive(data){
+function renderLive(data,statusText){
  el('assets').innerHTML=data.map(x=>{
  const cls=x.score>=68?'green':x.score<=32?'red':'amber';
  return '<article class="asset"><div class="asset-top"><span class="symbol">'+x.sym.replace('USDT','')+' <small class="muted">'+names[x.sym]+'</small></span><span class="pill">4H</span></div><div class="price">$'+fmt(x.price)+'</div><div class="signal '+cls+'">'+x.direction+'</div><div class="metrics"><div class="metric"><small>Opportunity score</small><b>'+x.score+'/100</b></div><div class="metric"><small>RSI (14)</small><b>'+x.strength.toFixed(1)+'</b></div><div class="metric"><small>4h momentum</small><b>'+pct(x.momentum)+'</b></div></div><div class="bar"><span style="width:'+x.score+'%"></span></div><p class="notice">Price '+(x.price>x.e20?'above':'below')+' EMA20 · EMA20 '+(x.e20>x.e50?'above':'below')+' EMA50<br>Relative volume '+x.rel.toFixed(2)+'× · 2×ATR reference $'+fmt(x.price-2*x.atr)+'</p></article>';
  }).join('');
  const sorted=[...data].sort((a,b)=>b.score-a.score);
  el('radar').innerHTML=sorted.map(x=>'<div class="row"><span>'+x.sym.replace('USDT','')+' — '+x.direction+'</span><b class="'+(x.score>=68?'green':x.score<=32?'red':'amber')+'">'+x.score+'/100</b></div>').join('')+'<p class="notice">Bullish candidate ≥68; bearish candidate ≤32. Heuristic classification, not a guaranteed signal.</p>';
- el('updated').textContent=new Date().toLocaleString();el('status').textContent='Live public data · updated';
+ el('updated').textContent=new Date().toLocaleString();el('status').textContent=statusText||'Live Kraken public data · updated';
 }
 function renderSignalValidation(summary){
  const target=el('validationCards'),updated=el('validationUpdated');
@@ -256,16 +256,14 @@ function renderGlobalM2(d){
   panel('bitcoin','Bitcoin',180,170,'#7bb6ff')+'</svg>';
 }
 async function loadScheduled(){
+ const showError=(id,label,error)=>{
+  const node=el(id);if(node)node.innerHTML='<p class="error">'+label+' failed: '+String(error&&error.message||error)+'</p>';
+  console.error(label+' failed',error);
+ };
  try{
-  try{const gm=await fetch('https://godric.io/bitcoin-vs-global-m2.json?ts='+Date.now(),{cache:'no-store'});if(!gm.ok)throw Error('HTTP '+gm.status);renderGlobalM2(await gm.json());}catch(e){el('globalM2Chart').innerHTML='<p class="error">Global M2 feed unavailable: '+e.message+'. Existing market indicators are unaffected.</p>';el('globalM2AsOf').textContent='Data unavailable';}
-
   const response=await fetch('./data/scan.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
   const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
-  renderPublicMarketData(d.public_market_data,d.derivatives_fallback);
-  renderOnchainData(d.marketlight_data)
-  renderShadowSignals(d.shadow_signals);
-  try{const history=await fetch('./data/signal_history_summary.json?ts='+Date.now(),{cache:'no-store'});if(history.ok)renderSignalValidation(await history.json());else renderSignalValidation(null);}catch(_){renderSignalValidation(null);}
   const assets=Array.isArray(d.assets)?d.assets:[];
   const rows=assets.map(a=>'<div class="row"><span><b>'+a.asset+'</b> · $'+fmt(a.price_usd)+' · '+a.signal+'<br><small>Score '+a.score+'/100 · RSI '+a.rsi14+' · 24h '+pct(a.momentum_24h_pct)+'</small></span><span>'+((a.leverage_scenarios||[]).map(v=>'<small>'+v.multiple+'× long '+pct(v.long_reference)+'<br>'+v.multiple+'× short '+pct(v.short_reference)+'</small>').join('<br>'))+'</span></div>').join('');
   el('scheduledScan').innerHTML='<div class="row"><span>Last GitHub scan</span><b>'+stamp+'</b></div>'+rows+(d.errors&&d.errors.length?'<p class="error">Feed issues: '+d.errors.map(e=>e.asset+': '+e.error).join('; ')+'</p>':'')+'<small>Source: '+d.source+' · '+d.disclaimer+'</small>';
@@ -273,12 +271,18 @@ async function loadScheduled(){
   el('readinessCards').innerHTML=[btc,eth].filter(Boolean).map(readinessCard).join('')||'<p class="notice">BTC/ETH scan data unavailable.</p>';
   el('readinessUpdated').textContent='Scan: '+stamp;
   const cards=assets.filter(a=>(a.asset==='BTC'||a.asset==='ETH')&&a.accumulation).map(a=>{
-   const s=a.accumulation;
-   const cls=s.status==='RECOVERY CONFIRMED'?'green':s.status==='WAIT'?'red':'amber';
-   return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">1D completed</span></div><div class="signal '+cls+'" style="margin-top:14px">'+s.status+'</div><p class="notice">'+s.reason+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+s.rsi14_daily+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(s.drawdown_from_20d_high_pct)+'</b></div><div class="metric"><small>MACD</small><b>'+(s.macd_bullish?'Bullish':'Not bullish')+'</b></div></div><p class="notice">Daily close $'+fmt(s.daily_close_usd)+' · EMA20 $'+fmt(s.ema20_daily)+'</p></article>';
+   const q=a.accumulation,cls=q.status==='RECOVERY CONFIRMED'?'green':q.status==='WAIT'?'red':'amber';
+   return '<article class="asset"><div class="asset-top"><span class="symbol">'+a.asset+'</span><span class="pill">1D completed</span></div><div class="signal '+cls+'" style="margin-top:14px">'+q.status+'</div><p class="notice">'+q.reason+'</p><div class="metrics"><div class="metric"><small>Daily RSI</small><b>'+q.rsi14_daily+'</b></div><div class="metric"><small>From 20d high</small><b>'+pct(q.drawdown_from_20d_high_pct)+'</b></div><div class="metric"><small>MACD</small><b>'+(q.macd_bullish?'Bullish':'Not bullish')+'</b></div></div><p class="notice">Daily close $'+fmt(q.daily_close_usd)+' · EMA20 $'+fmt(q.ema20_daily)+'</p></article>';
   }).join('');
   el('accumulationSignals').innerHTML=cards||'<p class="notice">No BTC/ETH accumulation fields found in the published scan.</p>';
-  if(btc)renderPiCycle(btc.pi_cycle_bottom);
+  if(btc)renderPiCycle(btc.pi_cycle_bottom);else renderPiCycle(null);
+  try{renderPublicMarketData(d.public_market_data,d.derivatives_fallback);}catch(e){showError('positioningCards','Spot and derivatives positioning',e);}
+  try{renderOnchainData(d.marketlight_data);}catch(e){showError('onchainCards','Liquidations',e);}
+  try{renderShadowSignals(d.shadow_signals);}catch(e){showError('shadowSignalCards','Shadow intelligence',e);}
+  try{
+   const history=await fetch('./data/signal_history_summary.json?ts='+Date.now(),{cache:'no-store'});
+   if(history.ok)renderSignalValidation(await history.json());else renderSignalValidation(null);
+  }catch(e){renderSignalValidation(null);console.warn('Signal validation history unavailable',e);}
  }catch(error){
   el('scheduledScan').innerHTML='<p class="error">'+error.message+'. Check the GitHub Actions market-scan workflow.</p>';
   el('accumulationSignals').innerHTML='<p class="notice">Accumulation data could not be loaded until a successful scan is published.</p>';
@@ -298,7 +302,7 @@ async function refresh(){
    const bundle=await response.json(),stamp=new Date(bundle.generated_at).toLocaleString();
    const fallback=(bundle.assets||[]).map(a=>({sym:a.symbol||a.asset+'USDT',price:a.price_usd,score:a.score,direction:a.signal,strength:a.rsi14,momentum:a.momentum_24h_pct,rel:a.relative_volume,e20:a.ema20,e50:a.ema50,atr:a.atr14}));
    if(fallback.length!==3||fallback.some(x=>!Number.isFinite(Number(x.price))))throw Error('Published fallback candles incomplete');
-   renderLive(fallback,'Scheduled Kraken fallback · '+stamp);
+   renderLive(fallback,'Scheduled scan fallback · '+stamp);
    el('radar').insertAdjacentHTML('beforeend','<p class="notice">Live refresh failed ('+error.message+'); showing the last published server scan instead.</p>');
   }catch(fallbackError){
    el('status').textContent='Market data unavailable';
