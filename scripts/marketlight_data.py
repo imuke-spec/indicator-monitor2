@@ -38,6 +38,19 @@ def _get(path: str, params: dict[str, Any], transport: Callable[..., Any]) -> An
         raise ValueError(f"Marketlight {payload.get('error')}: {payload.get('message', 'provider error')}")
     return payload
 
+def _get_external(url: str, transport: Callable[..., Any]) -> dict[str, Any]:
+    """Fetch an independent public JSON endpoint using the injected transport."""
+    try:
+        payload = transport(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT}, timeout=15.0)
+    except TypeError:
+        payload = transport(url)
+    if not isinstance(payload, dict):
+        raise ValueError("External response is not a JSON object")
+    if payload.get("code") not in (None, 0, "0"):
+        raise ValueError(f"External provider code {payload.get('code')}: {payload.get('msg', 'request failed')}")
+    return payload
+
+
 def _number(value: Any) -> float | None:
     if isinstance(value, bool):
         return None
@@ -196,10 +209,8 @@ def fetch_marketlight_snapshots(transport: Callable[..., Any] = _http_get) -> di
         if row.get("long_short") and row["long_short"].get("by_exchange"):
             continue
         try:
-            ratio_payload = _get(
-                "/api/v5/rubik/stat/contracts/long-short-account-ratio",
-                {"ccy": asset, "period": "1H"}, transport
-            )
+            ratio_url = "https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio?" + urlencode({"ccy": asset, "period": "1H"})
+            ratio_payload = _get_external(ratio_url, transport)
             result["request_count"] += 1
             data = _rows(ratio_payload.get("data"))
             latest = data[0] if data else None
