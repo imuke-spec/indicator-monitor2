@@ -109,7 +109,7 @@ def build_shadow_signals(scan: dict[str, Any], now_utc: str | None = None) -> di
                 f"Coinpred labeled exchange-wallet 24h flows: inflows ${inflow:,.0f}, "
                 f"outflows ${outflow:,.0f}, net ${net:,.0f} "
                 f"({'into' if net > 0 else 'out of' if net < 0 else 'no net direction'} exchanges).")
-        else:
+        elif asset in ("BTC", "ETH"):
             accumulation_missing.append("Fresh labeled exchange netflow (Coinpred currently covers BTC/ETH only)")
         if asset in ("BTC", "ETH") and recent_events:
             exchange_in = sum(1 for x in recent_events if str(x.get("kind", "")).lower() == "exchange_in")
