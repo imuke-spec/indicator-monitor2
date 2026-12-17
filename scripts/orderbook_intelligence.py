@@ -10,9 +10,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-ASSETS = {"BTC": ("BTCUSDT", "BTC-USDT", "BTC-USD"),
-          "ETH": ("ETHUSDT", "ETH-USDT", "ETH-USD"),
-          "SOL": ("SOLUSDT", "SOL-USDT", "SOL-USD")}
+ASSETS = {
+    "BTC": {"okx": "BTC-USDT", "coinbase": "BTC-USD", "kraken": "XBTUSD", "gateio": "BTC_USDT"},
+    "ETH": {"okx": "ETH-USDT", "coinbase": "ETH-USD", "kraken": "ETHUSD", "gateio": "ETH_USDT"},
+    "SOL": {"okx": "SOL-USDT", "coinbase": "SOL-USD", "kraken": "SOLUSD", "gateio": "SOL_USDT"},
+}
 
 
 def _get_json(url, timeout=12):
@@ -44,8 +46,12 @@ def normalize_book(provider, payload):
     if provider == "bybit":
         data = payload.get("result") or {}
         return _levels(data.get("b")), _levels(data.get("a"))
-    if provider == "coinbase":
+    if provider == "coinbase" or provider == "gateio":
         return _levels(payload.get("bids")), _levels(payload.get("asks"))
+    if provider == "kraken":
+        result = payload.get("result") or {}
+        book = next((value for key, value in result.items() if key != "last" and isinstance(value, dict)), {})
+        return _levels(book.get("bids")), _levels(book.get("asks"))
     raise ValueError("Unsupported order-book provider: " + str(provider))
 
 
@@ -83,13 +89,13 @@ def summarize_book(bids, asks):
 
 
 def _requests_for(asset):
-    binance, okx, coinbase = ASSETS[asset]
+    markets = ASSETS[asset]
     return [
-        ("binance_spot", "binance", f"https://api.binance.com/api/v3/depth?symbol={binance}&limit=500"),
-        ("okx_spot", "okx", f"https://www.okx.com/api/v5/market/books?instId={okx}&sz=400"),
-        ("okx_swap", "okx", f"https://www.okx.com/api/v5/market/books?instId={okx}-SWAP&sz=400"),
-        ("bybit_linear", "bybit", f"https://api.bybit.com/v5/market/orderbook?category=linear&symbol={binance}&limit=200"),
-        ("coinbase_spot", "coinbase", f"https://api.exchange.coinbase.com/products/{coinbase}/book?level=2"),
+        ("kraken_spot", "kraken", f"https://api.kraken.com/0/public/Depth?pair={markets['kraken']}&count=500"),
+        ("okx_spot", "okx", f"https://www.okx.com/api/v5/market/books?instId={markets['okx']}&sz=400"),
+        ("okx_swap", "okx", f"https://www.okx.com/api/v5/market/books?instId={markets['okx']}-SWAP&sz=400"),
+        ("gateio_spot", "gateio", f"https://api.gateio.ws/api/v4/spot/order_book?currency_pair={markets['gateio']}&limit=500"),
+        ("coinbase_spot", "coinbase", f"https://api.exchange.coinbase.com/products/{markets['coinbase']}/book?level=2"),
     ]
 
 
@@ -119,7 +125,7 @@ def fetch_asset_orderbook(asset, transport=_get_json, now=None):
             "cross_venue_depth_imbalance": round(consensus, 4) if consensus is not None else None,
             "cross_venue_bias": bias, "observations": observations,
             "unavailable": unavailable,
-            "limitations": ["REST snapshots, not a continuous order-book history",
+            "limitations": ["REST snapshots from Kraken, OKX, Gate.io and Coinbase, not a continuous order-book history",
                             "No executed-trade CVD or absorption calculation",
                             "Resting walls can be cancelled or spoofed",
                             "Shadow-only: does not affect market score or BTC rotation"]}
