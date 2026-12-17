@@ -29,9 +29,16 @@ a{color:var(--blue)}footer{margin-top:18px}.error{color:var(--amber)}
 <section class="panel" style="margin-top:14px" id="positioningPanel">
  <div class="asset-top"><h2 style="margin:0">Spot flow &amp; derivatives positioning</h2><span class="pill">Binance public data</span></div>
  <div class="grid" id="positioningCards"><article class="asset">Loading BTC / ETH / SOL positioning…</article></div>
- <h2 style="margin-top:20px">Liquidations &amp; on-chain flows</h2>
- <div class="grid" id="onchainCards"><article class="asset">Waiting for optional Blockmetric / Marketlight data…</article></div>
- <p class="notice">Spot imbalance is Binance-only taker-flow context, not whole-market CVD. Funding and open interest describe positioning, not a directional signal by themselves. Large-holder movement data requires an enabled Blockmetric feed; sampled exchange flows are not proof of accumulation.</p>
+ <h2 style="margin-top:20px">Liquidations</h2>
+ <div class="grid" id="onchainCards"><article class="asset">Loading Marketlight liquidation data…</article></div>
+ <p class="notice">Spot imbalance is Binance-only taker-flow context, not whole-market CVD. Funding and open interest describe positioning, not a directional signal by themselves. Whale activity is research-only and does not affect automated scores.</p>
+</section>
+<section class="panel" style="margin-top:14px" id="whaleResearch">
+ <div class="asset-top"><h2 style="margin:0">Whale &amp; on-chain research</h2><span class="pill">External public dashboards · manual review</span></div>
+ <div class="row"><span><b>Coinpred</b><br><small class="muted">BTC and ETH whale transfers and exchange-flow observations.</small></span><a href="https://coinpred.com/onchain/" target="_blank" rel="noopener">Open dashboard ↗</a></div>
+ <div class="row"><span><b>Crypto Whale Watcher</b><br><small class="muted">BTC, ETH and SOL whale-transaction dashboard.</small></span><a href="https://steliosk98.github.io/CryptoWhaleWatcher/" target="_blank" rel="noopener">Open dashboard ↗</a></div>
+ <div class="row"><span><b>OpenLiquid</b><br><small class="muted">Large Bitcoin transfers.</small></span><a href="https://openliquid.io/tools/bitcoin-whale-tracker/" target="_blank" rel="noopener">Open dashboard ↗</a></div>
+ <p class="notice">These are external research links, not integrated data feeds. Check timestamps, labels and transaction context yourself. A large transfer alone does not establish accumulation or selling. External observations never change the BTC rotation signal or other automated scores.</p>
 </section>
 <section class="panel" style="margin-top:14px" id="aggressiveSignals">
  <div class="asset-top"><h2 style="margin:0">Aggressive intelligence · shadow signals</h2><span class="pill">Shadow only · scores unchanged</span></div>
@@ -177,19 +184,17 @@ function renderPublicMarketData(bundle,fallback){
    '</div><p class="notice">'+notes.join(' · ')+'</p></article>';
  }).join('');
 }
-function renderOnchainData(blockmetric,marketlight){
+function renderOnchainData(marketlight){
  const target=el('onchainCards');if(!target)return;
- const card=(asset,row)=>{
-  const ml=((marketlight||{}).assets||{})[asset]||{},movement=row.movement_summary_24h||{},items=movement.items||[],liq=ml.liquidations_4h,errors=row.unavailable||{};
-  const stat=(label,value,unit='')=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'<span class="amber">UNAVAILABLE</span>':fmt(value)+unit)+'</b></div>';
-  const details=Object.entries(errors).map(([key,value])=>key+': '+value).join(' · ');
-  const status=row.configured?'Blockmetric configured':'No on-chain provider configured';
-  const tiles=stat('Long liquidations · 4h',liq?liq.long_usd:null,' USD')+stat('Short liquidations · 4h',liq?liq.short_usd:null,' USD')+stat('Large movements sampled · 24h',movement.large_movement_count_returned??null)+stat('Labelled exchange inflow',movement.labelled_exchange_inflow_usd??null,' USD')+stat('Labelled exchange outflow',movement.labelled_exchange_outflow_usd??null,' USD')+stat('Net labelled exchange flow',(movement.labelled_exchange_inflow_usd!=null&&movement.labelled_exchange_outflow_usd!=null)?movement.net_labelled_exchange_flow_usd:null,' USD');
-  const note=(liq?'Liquidations: Marketlight aggregated covered exchanges (CC BY 4.0). ':'')+'Large-movement feed: Blockmetric sampled observations, not a complete chain ledger. Exchange flows are not proof of buying, selling or accumulation. '+(details?'Provider notes: '+details:!row.configured?'Blockmetric requires BLOCKMETRIC_API_KEY and confirmed public-display permission.':'');
-  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+status+'</span></div><div class="metrics">'+tiles+'</div><p class="notice">'+note+'</p><div class="notice">'+items.slice(0,4).map(x=>new Date(x.timestamp_utc).toLocaleString()+' · '+x.type+' · '+fmt(x.usd)+' USD').join('<br>')+'</div></article>';
- };
- target.innerHTML=['BTC','ETH','SOL'].map(asset=>card(asset,((blockmetric||{}).assets||{})[asset]||{})).join('');
+ const assets=(marketlight||{}).assets||{};
+ target.innerHTML=['BTC','ETH','SOL'].map(asset=>{
+  const row=assets[asset]||{},liq=row.liquidations_4h||{};
+  const stat=(label,value)=>'<div class="metric"><small>'+label+'</small><b>'+(value==null?'<span class="amber">UNAVAILABLE</span>':money(value))+'</b></div>';
+  const available=liq.long_usd!=null||liq.short_usd!=null;
+  return '<article class="asset"><div class="asset-top"><span class="symbol">'+asset+'</span><span class="pill">'+(available?'Marketlight data':'Unavailable')+'</span></div><div class="metrics">'+stat('Long liquidations · 4h',liq.long_usd)+stat('Short liquidations · 4h',liq.short_usd)+'</div><p class="notice">Covered-exchange aggregate only; not a complete market total.</p></article>';
+ }).join('');
 }
+
 function renderShadowSignals(bundle){
  const target=el('shadowSignalCards'),stamp=el('shadowSignalUpdated');
  if(!target)return;
@@ -215,7 +220,7 @@ async function loadScheduled(){
   if(!response.ok)throw Error('Published scan unavailable (HTTP '+response.status+')');
   const d=await response.json(),stamp=new Date(d.generated_at).toLocaleString();
   renderPublicMarketData(d.public_market_data,d.derivatives_fallback);
-  renderOnchainData(d.blockmetric_data,d.marketlight_data)
+  renderOnchainData(d.marketlight_data)
   renderShadowSignals(d.shadow_signals);
   try{const history=await fetch('./data/signal_history_summary.json?ts='+Date.now(),{cache:'no-store'});if(history.ok)renderSignalValidation(await history.json());else renderSignalValidation(null);}catch(_){renderSignalValidation(null);}
   const assets=Array.isArray(d.assets)?d.assets:[];
