@@ -224,7 +224,7 @@ function renderGlobalM2(d){
  const target=el('globalM2Chart'),metrics=el('globalM2Metrics'),stamp=el('globalM2AsOf');
  if(!d||!Array.isArray(d.years)||!d.years.length)throw Error('Global M2 history missing');
  const years=d.years.filter(x=>Number.isFinite(x.global_m2)&&Number.isFinite(x.bitcoin));
- const latest=d.global_m2_usd_bn, yoy=d.change_1y*100, local=d.change_1y_local_currencies*100;
+ const latest=d.global_m2_usd_bn, yoy=d.change_1y*100, latestYear=d.years[d.years.length-1], local=latestYear.global_m2_local_currencies*100;
  stamp.textContent='Latest observation '+d.month+' · fetched '+d.fetched;
  metrics.innerHTML='<div class="metric"><small>Global M2 · USD</small><b>
  try{
