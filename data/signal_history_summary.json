@@ -1,42 +1,42 @@
 {
-  "observations": 46,
+  "observations": 47,
   "assets": {
     "BTC": {
-      "observations": 46,
+      "observations": 47,
       "horizons": {
         "4h": {
-          "matured": 22,
-          "mean_forward_return_pct": 1.1453,
-          "positive_return_pct": 95.5,
+          "matured": 23,
+          "mean_forward_return_pct": 1.1308,
+          "positive_return_pct": 95.7,
           "directional": {
             "reversal": {
               "samples": 12,
               "hit_rate_pct": 100.0
             },
             "squeeze": {
-              "samples": 5,
-              "hit_rate_pct": 20.0
+              "samples": 6,
+              "hit_rate_pct": 16.7
             }
           }
         },
         "24h": {
-          "matured": 14,
-          "mean_forward_return_pct": -1.0448,
-          "positive_return_pct": 64.3,
+          "matured": 20,
+          "mean_forward_return_pct": 0.7164,
+          "positive_return_pct": 75.0,
           "directional": {
             "squeeze": {
               "samples": 5,
               "hit_rate_pct": 0.0
             },
             "reversal": {
-              "samples": 12,
-              "hit_rate_pct": 16.7
+              "samples": 18,
+              "hit_rate_pct": 44.4
             }
           }
         },
         "72h": {
-          "matured": 12,
-          "mean_forward_return_pct": -5.617,
+          "matured": 13,
+          "mean_forward_return_pct": -5.3365,
           "positive_return_pct": 0.0,
           "directional": {
             "squeeze": {
@@ -44,31 +44,31 @@
               "hit_rate_pct": 100.0
             },
             "reversal": {
-              "samples": 11,
-              "hit_rate_pct": 100.0
+              "samples": 12,
+              "hit_rate_pct": 91.7
             }
           }
         }
       }
     },
     "ETH": {
-      "observations": 46,
+      "observations": 47,
       "horizons": {
         "4h": {
-          "matured": 22,
-          "mean_forward_return_pct": 2.9504,
+          "matured": 23,
+          "mean_forward_return_pct": 2.8881,
           "positive_return_pct": 100.0,
           "directional": {
             "squeeze": {
-              "samples": 5,
+              "samples": 6,
               "hit_rate_pct": 0.0
             }
           }
         },
         "24h": {
-          "matured": 14,
-          "mean_forward_return_pct": -0.6051,
-          "positive_return_pct": 64.3,
+          "matured": 20,
+          "mean_forward_return_pct": 2.6255,
+          "positive_return_pct": 75.0,
           "directional": {
             "squeeze": {
               "samples": 5,
@@ -81,9 +81,9 @@
           }
         },
         "72h": {
-          "matured": 12,
-          "mean_forward_return_pct": -5.2133,
-          "positive_return_pct": 0.0,
+          "matured": 13,
+          "mean_forward_return_pct": -4.5925,
+          "positive_return_pct": 7.7,
           "directional": {
             "squeeze": {
               "samples": 6,
@@ -98,11 +98,11 @@
       }
     },
     "SOL": {
-      "observations": 46,
+      "observations": 47,
       "horizons": {
         "4h": {
-          "matured": 22,
-          "mean_forward_return_pct": 1.9062,
+          "matured": 23,
+          "mean_forward_return_pct": 1.8675,
           "positive_return_pct": 100.0,
           "directional": {
             "reversal": {
@@ -110,37 +110,37 @@
               "hit_rate_pct": 100.0
             },
             "squeeze": {
-              "samples": 5,
+              "samples": 6,
               "hit_rate_pct": 0.0
             }
           }
         },
         "24h": {
-          "matured": 14,
-          "mean_forward_return_pct": -1.1747,
-          "positive_return_pct": 7.1,
+          "matured": 20,
+          "mean_forward_return_pct": 1.3481,
+          "positive_return_pct": 35.0,
           "directional": {
             "squeeze": {
               "samples": 5,
               "hit_rate_pct": 100.0
             },
             "reversal": {
-              "samples": 5,
-              "hit_rate_pct": 60.0
+              "samples": 11,
+              "hit_rate_pct": 81.8
             }
           }
         },
         "72h": {
-          "matured": 12,
-          "mean_forward_return_pct": -4.1693,
-          "positive_return_pct": 0.0,
+          "matured": 13,
+          "mean_forward_return_pct": -3.7649,
+          "positive_return_pct": 7.7,
           "directional": {
             "squeeze": {
               "samples": 6,
               "hit_rate_pct": 100.0
             },
             "reversal": {
-              "samples": 3,
+              "samples": 4,
               "hit_rate_pct": 100.0
             }
           }
