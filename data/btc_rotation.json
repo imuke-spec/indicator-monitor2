@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-18T15:03:31.349651+00:00",
+  "generated_at": "2026-12-18T20:33:37.070246+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
     "entry_candidate": false,
-    "exit_candidate": true,
+    "exit_candidate": false,
     "checks": {
       "daily_trend": false,
       "four_hour_trend": false,
       "positive_24h_momentum": false,
-      "fresh_positive_spot_flow": true,
+      "fresh_positive_spot_flow": false,
       "daily_risk_break": true,
-      "four_hour_risk_break": true,
+      "four_hour_risk_break": false,
       "negative_24h_momentum": true
     },
-    "spot_flow_pct": 1.2168,
-    "spot_flow_age_minutes": 183.3,
-    "price_usd": 44475.6,
+    "spot_flow_pct": -2.2023,
+    "spot_flow_age_minutes": 33.4,
+    "price_usd": 45736.4,
     "daily_close_usd": 44774.6
   },
   "confirmation": {
-    "state": "AMBER \u2014 RISK-OFF WATCH",
-    "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
+    "state": "AMBER \u2014 NO ENTRY",
+    "explanation": "Conditions are mixed or incomplete. Missing data never counts as bullish.",
     "entry_streak": 0,
-    "exit_streak": 1,
-    "consecutive_scan_gap_hours": 2.96
+    "exit_streak": 0,
+    "consecutive_scan_gap_hours": 5.5
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
