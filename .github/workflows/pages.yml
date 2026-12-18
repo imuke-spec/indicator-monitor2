@@ -41,7 +41,7 @@ jobs:
               source = page.read_text(encoding='utf-8')
               for index, match in enumerate(pattern.finditer(source), start=1):
                   attrs, code = match.group(1), match.group(2)
-                  type_match = re.search(r'type=["\\']([^"\\']+)["\\']', attrs, re.I)
+                  type_match = re.search(r'type="([^"]+)"', attrs, re.I)
                   if type_match and type_match.group(1).lower() not in ('text/javascript', 'module'):
                       continue
                   if not code.strip():
