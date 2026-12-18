@@ -1,26 +1,33 @@
-name: Deploy static dashboard to GitHub Pages
+name: Dashboard validation
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: dashboard-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate inline JavaScript
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic Python tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate inline JavaScript on every dashboard page
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -29,9 +36,10 @@ jobs:
           import tempfile
 
           pattern = re.compile(r'<script([^>]*)>(.*?)</script>', re.I | re.S)
+          checked = 0
           for page in sorted(Path('.').glob('*.html')):
               source = page.read_text(encoding='utf-8')
-              for index, match in enumerate(pattern.finditer(source)):
+              for index, match in enumerate(pattern.finditer(source), start=1):
                   attrs, code = match.group(1), match.group(2)
                   type_match = re.search(r'type="([^"]+)"', attrs, re.I)
                   if type_match and type_match.group(1).lower() not in ('text/javascript', 'module'):
@@ -42,23 +50,7 @@ jobs:
                       tmp.write(code)
                       tmp.flush()
                       subprocess.run(['node', '--check', tmp.name], check=True)
-                  print(f'JavaScript OK: {page} inline script {index + 1}')
+                  checked += 1
+                  print(f'JavaScript OK: {page} inline script {index}')
+          print(f'Validated {checked} inline scripts.')
           PY
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: .
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
