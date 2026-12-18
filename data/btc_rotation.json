@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-17T23:39:35.858265+00:00",
+  "generated_at": "2026-12-18T05:27:45.771894+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
     "entry_candidate": false,
-    "exit_candidate": false,
+    "exit_candidate": true,
     "checks": {
       "daily_trend": false,
       "four_hour_trend": false,
-      "positive_24h_momentum": true,
+      "positive_24h_momentum": false,
       "fresh_positive_spot_flow": true,
       "daily_risk_break": true,
-      "four_hour_risk_break": false,
-      "negative_24h_momentum": false
+      "four_hour_risk_break": true,
+      "negative_24h_momentum": true
     },
-    "spot_flow_pct": 15.3751,
-    "spot_flow_age_minutes": 219.4,
-    "price_usd": 45847.5,
-    "daily_close_usd": 43980.8
+    "spot_flow_pct": 8.3406,
+    "spot_flow_age_minutes": 87.5,
+    "price_usd": 44676.5,
+    "daily_close_usd": 44774.6
   },
   "confirmation": {
-    "state": "AMBER \u2014 NO ENTRY",
-    "explanation": "Conditions are mixed or incomplete. Missing data never counts as bullish.",
+    "state": "AMBER \u2014 RISK-OFF WATCH",
+    "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
     "entry_streak": 0,
-    "exit_streak": 0,
-    "consecutive_scan_gap_hours": 5.72
+    "exit_streak": 1,
+    "consecutive_scan_gap_hours": 5.8
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
     "observations": 720,
     "approx_days": 719,
-    "start_close_usd": 94148.9,
-    "end_close_usd": 43980.8,
+    "start_close_usd": 95204.1,
+    "end_close_usd": 44774.6,
     "buy_and_hold": {
-      "total_return_pct": -53.29,
+      "total_return_pct": -52.97,
       "max_drawdown_pct": -65.51
     },
     "rotation_2x_proxy": {
-      "total_return_pct": -54.27,
+      "total_return_pct": -54.36,
       "max_drawdown_pct": -71.77
     },
     "switches": 66,
-    "days_at_2x": 202,
-    "leveraged_day_pct": 28.1,
+    "days_at_2x": 201,
+    "leveraged_day_pct": 28.0,
     "assumptions": {
       "leverage": "Theoretical 2x daily-reset BTC exposure; daily return = 2 \u00d7 BTC daily return, floored at -100%.",
       "entry": "Two consecutive completed daily closes above rising EMA20 with positive 7-day momentum.",
@@ -67,18 +67,18 @@
     "test_days": 519,
     "warmup_days": 200,
     "buy_and_hold": {
-      "total_return_pct": -62.65,
+      "total_return_pct": -62.28,
       "max_drawdown_pct": -65.51,
-      "annualised_return_pct": -49.97
+      "annualised_return_pct": -49.63
     },
     "rotation_2x": {
-      "total_return_pct": -70.08,
+      "total_return_pct": -69.94,
       "max_drawdown_pct": -72.3,
-      "annualised_return_pct": -57.2
+      "annualised_return_pct": -57.06
     },
     "switches": 12,
-    "days_at_2x": 44,
-    "leveraged_day_pct": 8.5,
+    "days_at_2x": 43,
+    "leveraged_day_pct": 8.3,
     "rules": {
       "entry": "Two consecutive completed daily closes where close > SMA200, EMA20 > EMA50, MACD(12,26) > signal(9), and MACD > 0.",
       "exit": "Return to 1x spot when any bullish condition fails on a completed daily close.",
