@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a read-only BTC/ETH/SOL market scan from Kraken public 4-hour candles."""
 import json, math, os, urllib.request
+from functools import lru_cache
 from datetime import datetime, timezone
 
 from scripts.intelligence_primitives import completed_candles, validate_candles
@@ -14,7 +15,9 @@ from scripts.coinpred_onchain import fetch_coinpred_onchain
 ASSETS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
 BASE = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}"
 
+@lru_cache(maxsize=6)
 def get_candles(symbol, interval=240):
+    """Fetch and validate each asset/timeframe snapshot once per scan process."""
     pair = {"BTCUSDT": "XBTUSD", "ETHUSDT": "ETHUSD", "SOLUSDT": "SOLUSD"}[symbol]
     url = BASE.format(pair=pair, interval=interval)
     req = urllib.request.Request(url, headers={"User-Agent": "indicator-monitor2/1.0", "Accept": "application/json"})
