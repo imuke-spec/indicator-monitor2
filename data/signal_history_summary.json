@@ -1,8 +1,8 @@
 {
-  "observations": 49,
+  "observations": 50,
   "assets": {
     "BTC": {
-      "observations": 49,
+      "observations": 50,
       "horizons": {
         "4h": {
           "matured": 25,
@@ -20,13 +20,13 @@
           }
         },
         "24h": {
-          "matured": 43,
-          "mean_forward_return_pct": 0.0893,
-          "positive_return_pct": 53.5,
+          "matured": 44,
+          "mean_forward_return_pct": 0.026,
+          "positive_return_pct": 52.3,
           "directional": {
             "squeeze": {
-              "samples": 9,
-              "hit_rate_pct": 44.4
+              "samples": 10,
+              "hit_rate_pct": 50.0
             },
             "reversal": {
               "samples": 26,
@@ -52,7 +52,7 @@
       }
     },
     "ETH": {
-      "observations": 49,
+      "observations": 50,
       "horizons": {
         "4h": {
           "matured": 25,
@@ -66,12 +66,12 @@
           }
         },
         "24h": {
-          "matured": 43,
-          "mean_forward_return_pct": 2.963,
-          "positive_return_pct": 88.4,
+          "matured": 44,
+          "mean_forward_return_pct": 2.9054,
+          "positive_return_pct": 88.6,
           "directional": {
             "squeeze": {
-              "samples": 9,
+              "samples": 10,
               "hit_rate_pct": 0.0
             },
             "reversal": {
@@ -98,7 +98,7 @@
       }
     },
     "SOL": {
-      "observations": 49,
+      "observations": 50,
       "horizons": {
         "4h": {
           "matured": 25,
@@ -116,12 +116,12 @@
           }
         },
         "24h": {
-          "matured": 43,
-          "mean_forward_return_pct": 0.5765,
-          "positive_return_pct": 34.9,
+          "matured": 44,
+          "mean_forward_return_pct": 0.494,
+          "positive_return_pct": 34.1,
           "directional": {
             "squeeze": {
-              "samples": 9,
+              "samples": 10,
               "hit_rate_pct": 100.0
             },
             "reversal": {
