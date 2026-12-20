@@ -1,8 +1,8 @@
 {
-  "observations": 58,
+  "observations": 59,
   "assets": {
     "BTC": {
-      "observations": 58,
+      "observations": 59,
       "horizons": {
         "4h": {
           "matured": 29,
@@ -20,9 +20,9 @@
           }
         },
         "24h": {
-          "matured": 53,
-          "mean_forward_return_pct": 0.3992,
-          "positive_return_pct": 54.7,
+          "matured": 54,
+          "mean_forward_return_pct": 0.3896,
+          "positive_return_pct": 53.7,
           "directional": {
             "squeeze": {
               "samples": 17,
@@ -52,7 +52,7 @@
       }
     },
     "ETH": {
-      "observations": 58,
+      "observations": 59,
       "horizons": {
         "4h": {
           "matured": 29,
@@ -70,17 +70,17 @@
           }
         },
         "24h": {
-          "matured": 53,
-          "mean_forward_return_pct": 3.0716,
-          "positive_return_pct": 84.9,
+          "matured": 54,
+          "mean_forward_return_pct": 3.028,
+          "positive_return_pct": 85.2,
           "directional": {
             "squeeze": {
               "samples": 14,
               "hit_rate_pct": 0.0
             },
             "reversal": {
-              "samples": 10,
-              "hit_rate_pct": 10.0
+              "samples": 11,
+              "hit_rate_pct": 9.1
             }
           }
         },
@@ -102,7 +102,7 @@
       }
     },
     "SOL": {
-      "observations": 58,
+      "observations": 59,
       "horizons": {
         "4h": {
           "matured": 29,
@@ -120,13 +120,13 @@
           }
         },
         "24h": {
-          "matured": 53,
-          "mean_forward_return_pct": 1.0721,
-          "positive_return_pct": 41.5,
+          "matured": 54,
+          "mean_forward_return_pct": 1.0649,
+          "positive_return_pct": 42.6,
           "directional": {
             "squeeze": {
-              "samples": 19,
-              "hit_rate_pct": 63.2
+              "samples": 20,
+              "hit_rate_pct": 60.0
             },
             "reversal": {
               "samples": 23,
