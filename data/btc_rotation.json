@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:04:37.322902+00:00",
+  "generated_at": "2026-12-20T05:06:26.058247+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -8,41 +8,41 @@
     "checks": {
       "daily_trend": false,
       "four_hour_trend": false,
-      "positive_24h_momentum": true,
-      "fresh_positive_spot_flow": true,
+      "positive_24h_momentum": false,
+      "fresh_positive_spot_flow": false,
       "daily_risk_break": true,
       "four_hour_risk_break": false,
-      "negative_24h_momentum": false
+      "negative_24h_momentum": true
     },
-    "spot_flow_pct": 7.2992,
-    "spot_flow_age_minutes": 184.4,
-    "price_usd": 46889.4,
-    "daily_close_usd": 45700.1
+    "spot_flow_pct": -1.7096,
+    "spot_flow_age_minutes": 66.2,
+    "price_usd": 46472.6,
+    "daily_close_usd": 47040.6
   },
   "confirmation": {
     "state": "AMBER \u2014 NO ENTRY",
     "explanation": "Conditions are mixed or incomplete. Missing data never counts as bullish.",
     "entry_streak": 0,
     "exit_streak": 0,
-    "consecutive_scan_gap_hours": 3.22
+    "consecutive_scan_gap_hours": 6.03
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
     "observations": 720,
     "approx_days": 719,
-    "start_close_usd": 93551.0,
-    "end_close_usd": 45700.1,
+    "start_close_usd": 92611.3,
+    "end_close_usd": 47040.6,
     "buy_and_hold": {
-      "total_return_pct": -51.15,
+      "total_return_pct": -49.21,
       "max_drawdown_pct": -65.51
     },
     "rotation_2x_proxy": {
-      "total_return_pct": -52.53,
+      "total_return_pct": -49.61,
       "max_drawdown_pct": -71.77
     },
     "switches": 66,
-    "days_at_2x": 200,
-    "leveraged_day_pct": 27.8,
+    "days_at_2x": 199,
+    "leveraged_day_pct": 27.7,
     "assumptions": {
       "leverage": "Theoretical 2x daily-reset BTC exposure; daily return = 2 \u00d7 BTC daily return, floored at -100%.",
       "entry": "Two consecutive completed daily closes above rising EMA20 with positive 7-day momentum.",
@@ -67,18 +67,18 @@
     "test_days": 519,
     "warmup_days": 200,
     "buy_and_hold": {
-      "total_return_pct": -61.7,
+      "total_return_pct": -60.14,
       "max_drawdown_pct": -65.51,
-      "annualised_return_pct": -49.08
+      "annualised_return_pct": -47.63
     },
     "rotation_2x": {
-      "total_return_pct": -69.14,
+      "total_return_pct": -67.85,
       "max_drawdown_pct": -72.3,
-      "annualised_return_pct": -56.25
+      "annualised_return_pct": -54.98
     },
     "switches": 12,
-    "days_at_2x": 42,
-    "leveraged_day_pct": 8.1,
+    "days_at_2x": 41,
+    "leveraged_day_pct": 7.9,
     "rules": {
       "entry": "Two consecutive completed daily closes where close > SMA200, EMA20 > EMA50, MACD(12,26) > signal(9), and MACD > 0.",
       "exit": "Return to 1x spot when any bullish condition fails on a completed daily close.",
