@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:10:30.768696+00:00",
+  "generated_at": "2026-12-22T11:40:14.653690+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -14,9 +14,9 @@
       "four_hour_risk_break": true,
       "negative_24h_momentum": true
     },
-    "spot_flow_pct": -6.6768,
-    "spot_flow_age_minutes": 130.3,
-    "price_usd": 44995.7,
+    "spot_flow_pct": -9.5649,
+    "spot_flow_age_minutes": 220.0,
+    "price_usd": 44908.6,
     "daily_close_usd": 44995.7
   },
   "confirmation": {
@@ -24,7 +24,7 @@
     "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
     "entry_streak": 0,
     "exit_streak": 1,
-    "consecutive_scan_gap_hours": 8.23
+    "consecutive_scan_gap_hours": 9.5
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
