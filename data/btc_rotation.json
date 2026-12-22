@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:56:47.927584+00:00",
+  "generated_at": "2026-12-22T02:10:30.768696+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -14,30 +14,30 @@
       "four_hour_risk_break": true,
       "negative_24h_momentum": true
     },
-    "spot_flow_pct": -9.133,
-    "spot_flow_age_minutes": 116.5,
-    "price_usd": 45133.3,
-    "daily_close_usd": 46404.9
+    "spot_flow_pct": -6.6768,
+    "spot_flow_age_minutes": 130.3,
+    "price_usd": 44995.7,
+    "daily_close_usd": 44995.7
   },
   "confirmation": {
     "state": "AMBER \u2014 RISK-OFF WATCH",
     "explanation": "One bearish scan. A second qualifying scan is required to confirm the risk-off state.",
     "entry_streak": 0,
     "exit_streak": 1,
-    "consecutive_scan_gap_hours": 12.19
+    "consecutive_scan_gap_hours": 8.23
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
     "observations": 720,
     "approx_days": 719,
-    "start_close_usd": 93370.9,
-    "end_close_usd": 46404.9,
+    "start_close_usd": 94380.8,
+    "end_close_usd": 44995.7,
     "buy_and_hold": {
-      "total_return_pct": -50.3,
+      "total_return_pct": -52.33,
       "max_drawdown_pct": -65.51
     },
     "rotation_2x_proxy": {
-      "total_return_pct": -50.37,
+      "total_return_pct": -52.39,
       "max_drawdown_pct": -71.77
     },
     "switches": 64,
@@ -67,18 +67,18 @@
     "test_days": 519,
     "warmup_days": 200,
     "buy_and_hold": {
-      "total_return_pct": -60.64,
+      "total_return_pct": -61.65,
       "max_drawdown_pct": -65.51,
-      "annualised_return_pct": -48.1
+      "annualised_return_pct": -49.03
     },
     "rotation_2x": {
-      "total_return_pct": -68.1,
+      "total_return_pct": -68.82,
       "max_drawdown_pct": -72.3,
-      "annualised_return_pct": -55.22
+      "annualised_return_pct": -55.94
     },
-    "switches": 12,
-    "days_at_2x": 40,
-    "leveraged_day_pct": 7.7,
+    "switches": 10,
+    "days_at_2x": 39,
+    "leveraged_day_pct": 7.5,
     "rules": {
       "entry": "Two consecutive completed daily closes where close > SMA200, EMA20 > EMA50, MACD(12,26) > signal(9), and MACD > 0.",
       "exit": "Return to 1x spot when any bullish condition fails on a completed daily close.",
