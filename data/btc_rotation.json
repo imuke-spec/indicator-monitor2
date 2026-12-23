@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T00:31:31.785977+00:00",
+  "generated_at": "2026-12-23T11:30:57.561341+00:00",
   "candidate": {
     "scan_fresh": true,
     "scan_age_hours": 0.0,
@@ -14,9 +14,9 @@
       "four_hour_risk_break": false,
       "negative_24h_momentum": false
     },
-    "spot_flow_pct": 2.3403,
-    "spot_flow_age_minutes": 31.3,
-    "price_usd": 47965.6,
+    "spot_flow_pct": 3.9125,
+    "spot_flow_age_minutes": 210.7,
+    "price_usd": 47384.7,
     "daily_close_usd": 47965.6
   },
   "confirmation": {
@@ -24,7 +24,7 @@
     "explanation": "Conditions are mixed or incomplete. Missing data never counts as bullish.",
     "entry_streak": 0,
     "exit_streak": 0,
-    "consecutive_scan_gap_hours": 5.15
+    "consecutive_scan_gap_hours": 10.99
   },
   "backtest": {
     "status": "EXPLORATORY PROXY \u2014 NOT A VALIDATED STRATEGY",
